@@ -1,0 +1,27 @@
+PR 0 复现说明（不启动业务服务）
+
+基线输入不是干净 Git HEAD；必须保留 git-status-before.txt 中的当前工作区修改，并以 source-hashes-before.json 校验源码。不要 git reset / checkout / clean，也不要在真实工作目录运行会生成 app/web 资源的构建。
+
+环境：Python 3.11 venv；Patchright 与当前锁定环境一致；Chromium 149.0.7827.55 v1228；Node24.16.0 可使用当前 .venv/lib/python3.11/site-packages/patchright/driver/node。默认 Node14 不能运行本项目所选 Node VM 测试。字体清单见 fonts.txt，关键控件实际字体见 styles/*-sources.json。
+
+1. 创建全新的临时目录并仅复制：app、frontend、preview、guide、assets、tests；以及根 package.json、package-lock.json、pytest.ini、conftest.py、config.example.yaml、README.md、requirements.txt。不复制 config.yaml、数据库、账号资料、Profile、日志或运行数据。node_modules 可以链接当前已安装目录，构建时仍保持源码 cwd 在隔离副本。
+2. 使用临时 PLAYWRIGHT_BROWSERS_PATH 安装 patchright chromium；核对版本及 capture-environment.json 中二进制 SHA-256。与基线版本不同必须作为单独环境，不能直接覆盖/比较后声称视觉回归。
+3. 在隔离副本运行 npm run build:ui，保存日志、比较 app/web 产物哈希。若采集“开发前现状”，之后将源工作区 app/web 重新复制回隔离副本，确保拍到的是原工作区资源。不要把隔离构建产物复制回工作区。
+4. 调用（把 ROOT、STAGE、NEW_OUTPUT 替换为实际绝对路径；NEW_OUTPUT 必须是新目录）：
+   PLAYWRIGHT_BROWSERS_PATH="$STAGE/browser-cache" "$ROOT/.venv/bin/python" "$ROOT/ui-baselines/pr0-2026-11-06/capture.py" --repo "$STAGE" --output "$NEW_OUTPUT"
+   脚本自行调用现有 preview builder、追加离线 fixture、绑定随机 localhost 端口并拦截网络；无需且禁止启动真实后端。
+5. 另外采集无遮挡桌面状态：同一命令加 --neutral-desktop，输出到 "$NEW_OUTPUT/neutral"。它通过现有关闭提示按钮关闭 toast，不改 DOM/CSS，不覆盖主矩阵。--smoke 可在另一新目录采 21 张用于快速检查。
+6. 正式基线有 172 张主矩阵、36 张补充图。index.json 保存主矩阵，neutral/index.json 保存补充图。build_index.py 生成完整 all-images.json 和可直接打开的 index.html；该脚本仅用于本证据目录，包含原工作区哈希核对，不要误当通用截图迁移工具。
+
+复跑离线测试（cwd 必须是 STAGE；不设置真实服务变量）：
+ PATH="$ROOT/.venv/lib/python3.11/site-packages/patchright/driver:$PATH" "$ROOT/.venv/bin/python" -m pytest -q tests/test_web_optimizations.py tests/test_web_appearance.py tests/test_web_status_labels.py tests/test_preview_screenshots.py
+ 当前预期 58 passed / 1 failed（login-view.js 未被预览 builder 包含），不是全绿。
+
+复跑浏览器测试：
+ PLAYWRIGHT_BROWSERS_PATH="$STAGE/browser-cache" CREATORHUB_RUN_LOCAL_CDP=1 PYTHONPATH="$ROOT/ui-baselines/pr0-2026-11-06:$STAGE" PATH="$ROOT/.venv/lib/python3.11/site-packages/patchright/driver:$PATH" "$ROOT/.venv/bin/python" -m pytest -q -p pytest_browser_adapter tests/test_web_appearance_browser.py tests/test_watch_record_browser.py tests/test_content_provenance_browser.py tests/test_monitor_intervals_browser.py
+ 当前 47 passed / 2 failed，详细失败见 REPORT.txt。插件仅替换浏览器启动路径、为已有 route handler 加网络限制；不修改测试断言或生产代码。
+
+附加现有脚本：
+ "$ROOT/.venv/lib/python3.11/site-packages/patchright/driver/node" tests/web_dm_history.cjs
+
+差异比较：按 platform/theme/density/width/scene/full_page/scroll 匹配；先核对截图配置及 fixture hash，再对 PNG 做像素或 SHA-256 比较。当前两次独立采集中重叠的 21 张 SHA-256 全部相同（reproducibility.json）。CSS 匹配规则中的随机 localhost 端口、CDP stylesheet ID 不作为视觉差异。不要通过改旧基线、放宽断言或隐藏元素接受失败。

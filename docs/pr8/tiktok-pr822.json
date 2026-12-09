@@ -1,0 +1,76 @@
+{
+  "release": "PR8.2.2",
+  "recorded_at": "2026-11-18T03:42:26.310915+00:00",
+  "branch": "main",
+  "starting_head": "bc3825949d298cdd32ad11b05a166f08e559411d",
+  "changes": [
+    "Only TikTok interactive login main window and its OAuth children are resized. Native window state remains normal, centered inside 85% of the available monitor work area, including monitor offsets.",
+    "Main window capped at 1280x900, OAuth child capped at 1100x900; no maximization, fullscreen, viewport/UA/Profile rewriting or third-party page CSS override.",
+    "TikTok-only remote login image forwards bounded/coalesced wheel deltaX/deltaY, line/page delta modes and Shift+wheel. Ctrl+wheel keeps browser zoom behavior.",
+    "Reuse existing optional remote login view and its per-task lock. Completed tasks and other platforms cannot use the wheel endpoint. Old frame coordinates are invalidated after scrolling; uncertain wheel requests are not replayed."
+  ],
+  "real_validation": {
+    "actual_entry": "localhost:18000 -> TikTok -> platform accounts -> add account -> manual login",
+    "main_window": {
+      "width": 1280,
+      "height": 895,
+      "left": 320,
+      "top": 106,
+      "maximized": false,
+      "fullscreen": false
+    },
+    "google_window": {
+      "width": 1100,
+      "height": 895,
+      "left": 410,
+      "top": 106,
+      "maximized": false,
+      "fullscreen": false
+    },
+    "main_before": "Previous actual screenshot was 913x904 content; new main has wider usable content (1248x766), with normal browser chrome preserved.",
+    "google_content": "Email input, Next, authorization information and bottom links all visible without clipping.",
+    "google_vertical_scroll": "Actual CreatorHub preview wheel scrolled Google language list downward and upward; before/after screenshots recorded. No language selected.",
+    "horizontal_and_overflow": "Real headed Chromium integration with a local overflow page verified left/right/up/down, Shift+wheel, native wheel and footer Next/link visibility. Google current responsive page has no horizontal overflow to scroll; no artificial production-page overflow added.",
+    "physical_trackpad": "No physical hardware test; Chromium wheel deltaX/deltaY path exercised.",
+    "close": "Both exact owned native windows accepted normal WM_DELETE_WINDOW close and disappeared; task reports closed_by_browser_or_user, authentication_confirmed=false.",
+    "health": 200,
+    "authenticated": false,
+    "artifacts": [
+      "artifacts/pr822-live-diagnostics.json",
+      "artifacts/pr822-windows.json",
+      "artifacts/pr822-main-window.png",
+      "artifacts/pr822-google-window.png",
+      "artifacts/pr822-google-list-before.png",
+      "artifacts/pr822-google-list-after.png",
+      "artifacts/pr822-final-login.json"
+    ]
+  },
+  "tests": {
+    "offline_tiktok_login_regression": "163 passed, 1 existing deprecation warning",
+    "real_browser_integration": "2 passed: new wheel overflow/native window test and existing remote keyboard test; 2 dependency deprecation warnings",
+    "staged_sources": "104 passed using staged application sources; original optional remote view remains installed locally",
+    "frontend": "npm run build:ui; node --check app/web/tiktok-login-scroll.js and app/web/app.js; node tests/web_tiktok.cjs passed",
+    "baseline": "No full historical suite run; previous baseline failures are not counted as this change."
+  },
+  "protection": {
+    "preexisting_tracked_changes_preserved": "12 files, 390 insertions / 61 deletions",
+    "preexisting_untracked_files": "SHA256 checked unchanged; optional login_view.py/login-view.js not included in this commit",
+    "proxy_config_changed": false,
+    "existing_account_profiles_rewritten_or_deleted": false,
+    "account_authentication_or_social_writes": false,
+    "collection_monitor_interaction_business_logic_changed": false,
+    "new_worktree_or_backup_directory": false,
+    "github_push": false
+  },
+  "files": [
+    "app/browser/login.py",
+    "app/browser/tiktok_login.py",
+    "app/main.py",
+    "app/web/app.js",
+    "app/web/index.html",
+    "app/web/tiktok-login-scroll.js",
+    "tests/test_tiktok_login_navigation.py",
+    "tests/test_tiktok_login_scroll_browser.py",
+    "tests/test_tiktok_login_window.py"
+  ]
+}

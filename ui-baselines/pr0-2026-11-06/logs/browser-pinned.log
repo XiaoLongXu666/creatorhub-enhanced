@@ -1,0 +1,68 @@
+........F..............F.........................                        [100%]
+=================================== FAILURES ===================================
+__________ test_workbench_ios_editor_retry_validation_and_fingerprint __________
+
+ui = (<Page url='http://127.0.0.1:33125/#monitors'>, [])
+
+    def test_workbench_ios_editor_retry_validation_and_fingerprint(ui):
+        page, errors = ui
+        page.emulate_media(reduced_motion="no-preference")
+        page.evaluate("document.documentElement.dataset.fixtureEditors = 'true'")
+        open_legacy_editor(page, "monitors")
+        page.locator("#em-alias").fill("失败后仍保留的别名")
+        page.evaluate("Object.assign(document.documentElement.dataset, {fixtureEditFail:'true',fixtureEditSlow:'true'})")
+        width = page.locator("#ui-ok").bounding_box()["width"]
+        page.locator("#ui-ok").click()
+        page.locator("#ui-ok").evaluate("el=>el.click()")
+        assert page.locator("#uimodal").get_attribute("aria-busy") == "true"
+        assert page.locator("#ui-body").evaluate("el=>el.inert")
+>       assert abs(page.locator("#ui-ok").bounding_box()["width"] - width) <= 1
+E       assert 1.7216796875 <= 1
+E        +  where 1.7216796875 = abs((104 - 102.2783203125))
+
+tests/test_web_appearance_browser.py:217: AssertionError
+______________ test_workbench_other_composers_and_settings_draft _______________
+
+ui = (<Page url='http://127.0.0.1:39773/#settings'>, [])
+
+    def test_workbench_other_composers_and_settings_draft(ui):
+        page, errors = ui
+        for tab, field, account, action in (
+            ('monitors', 't-url', 't-acc', '开始监控'),
+            ('comments', 'w-url', 'w-acc', '开始监控评论'),
+            ('danmaku', 'd-w-url', 'd-w-acc', '开始监控弹幕'),
+            ('autocomment', 'ac-templates', 'ac-acc', '创建规则(默认关闭)'),
+            ('notifications', 'n-name', None, '添加通知渠道'),
+        ):
+            navigate(page, tab)
+            page.locator('#wb-create').click()
+            page.keyboard.press('Control+k')
+            assert not page.locator('#command-dialog').evaluate('el => el.open')
+            page.keyboard.press('Shift+Tab')
+            assert page.locator('.wb-sheet').evaluate('el => el.contains(document.activeElement)')
+            page.locator('#' + field).fill('本地交互测试')
+            if account:
+                page.locator('#' + account).select_option('1', force=True)
+            if tab == 'notifications':
+                page.locator('#n-config').fill('{')
+                page.get_by_role('button', name=action, exact=True).click()
+                assert page.locator('#n-config').get_attribute('aria-invalid') == 'true'
+                page.locator('#n-config').fill('{"key":"fixture"}')
+            page.get_by_role('button', name=action, exact=True).click()
+            page.locator('.wb-sheet').wait_for(state='hidden')
+            page.wait_for_function("document.activeElement.id === 'wb-create'")
+        # A reconnect/read retry must not replace a user's unsaved settings.
+        navigate(page, 'settings')
+        page.get_by_role('tab', name='外观与体验', exact=True).focus()
+        page.keyboard.press('ArrowRight')
+>       assert page.get_by_role('tab', name='下载设置', exact=True).get_attribute('aria-selected') == 'true'
+E       AssertionError: assert 'false' == 'true'
+E         
+E         - true
+E         + false
+
+tests/test_web_appearance_browser.py:854: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_web_appearance_browser.py::test_workbench_ios_editor_retry_validation_and_fingerprint
+FAILED tests/test_web_appearance_browser.py::test_workbench_other_composers_and_settings_draft
+2 failed, 47 passed in 179.91s (0:02:59)

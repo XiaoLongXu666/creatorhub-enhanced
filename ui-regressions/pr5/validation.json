@@ -1,0 +1,88 @@
+{
+  "parent": "291705f",
+  "scope": "interaction draft and review UI only; no dispatch or release",
+  "environment": {
+    "chromium": "149.0.7827.55",
+    "node": "24 (Patchright bundled)",
+    "network": "non-local traffic and /api network routes blocked; fixture fetch and temporary DB only"
+  },
+  "isolated_index": {
+    "backend_node_api": {
+      "passed": 128,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 74,
+      "failed": 5,
+      "new_tests_passed": 30,
+      "legacy_passed": 44
+    },
+    "build": "passed; reproducible workbench.js; existing standalone license inventory drift excluded"
+  },
+  "workspace": {
+    "backend_node_api": {
+      "passed": 127,
+      "failed": 1,
+      "reason": "pre-existing uncommitted login-view.js reference missing in static preview"
+    }
+  },
+  "before_control": {
+    "browser_passed": 42,
+    "browser_failed": 7,
+    "source": "291705f plus preserved pre-existing workspace edits, copied into temporary directory"
+  },
+  "known_browser_failures": [
+    "test_workbench_ios_editor_retry_validation_and_fingerprint",
+    "test_workbench_other_composers_and_settings_draft"
+  ],
+  "additional_initial_browser_failures": [
+    "test_workbench_lists_drafts_menus_and_back (immediate post-Escape visibility assertion)",
+    "test_workbench_watch_record_scope_and_layout[812-375-light-comment] (record still loading)",
+    "test_workbench_record_task_scope_and_layout[xhs-1440-960-dark] (record still loading)"
+  ],
+  "notes": [
+    "Unchanged read-completion race also reproduced in pre-PR5 control for comment/danmaku/content scope tests.",
+    "No old assertions, CSS, PR0 images or baseline files modified.",
+    "Original 18 dirty files preserved; overlapping main.py/app.js/index.html staged by exact PR5 delta only."
+  ],
+  "final_recheck": {
+    "passed": 33,
+    "failed": 0,
+    "scope": "30 new browser tests and all 3 additional intermittent legacy failures"
+  },
+  "final_contract_recheck": {
+    "passed": 2,
+    "failed": 0
+  },
+  "pr0_comparison": [
+    {
+      "name": "xhs-dark-compact-599x960-comments-selected",
+      "style_differences": [],
+      "before_overflow": false,
+      "after_overflow": false
+    },
+    {
+      "name": "douyin-light-comfortable-1440x960-comments-selected",
+      "style_differences": [],
+      "before_overflow": false,
+      "after_overflow": false
+    }
+  ],
+  "changed_code_files": [
+    "app/interaction_api.py",
+    "app/interaction_service.py",
+    "app/main.py",
+    "app/web/app.js",
+    "app/web/index.html",
+    "app/web/interactions.js",
+    "app/web/submissions.js",
+    "app/web/workbench.js",
+    "frontend/ui/primitives.jsx",
+    "frontend/workbench.jsx",
+    "preview/build_preview.py",
+    "tests/fixtures/interactions-api.js",
+    "tests/test_interaction_ui_contract.py",
+    "tests/test_interactions_browser.py",
+    "tests/web_interactions.cjs"
+  ]
+}

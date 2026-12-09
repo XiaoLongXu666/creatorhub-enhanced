@@ -1,0 +1,750 @@
+FFFFFFFFFFFFFFFFFF.............F...........................              [100%]
+=================================== FAILURES ===================================
+________ test_ui_behavior_offline[web_optimizations.cjs-Asia/Shanghai] _________
+
+zone = 'Asia/Shanghai', script = 'web_optimizations.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_optimizations.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_optimizations.cjs'], returncode=1, std....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_______ test_ui_behavior_offline[web_optimizations.cjs-America/New_York] _______
+
+zone = 'America/New_York', script = 'web_optimizations.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_optimizations.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_optimizations.cjs'], returncode=1, std....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_________ test_ui_behavior_offline[web_submissions.cjs-Asia/Shanghai] __________
+
+zone = 'Asia/Shanghai', script = 'web_submissions.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_submissions.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_submissions.cjs'], returncode=1, stdou....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+________ test_ui_behavior_offline[web_submissions.cjs-America/New_York] ________
+
+zone = 'America/New_York', script = 'web_submissions.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_submissions.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_submissions.cjs'], returncode=1, stdou....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+__________ test_ui_behavior_offline[web_appearance.cjs-Asia/Shanghai] __________
+
+zone = 'Asia/Shanghai', script = 'web_appearance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_appearance.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_appearance.cjs'], returncode=1, stdout....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+________ test_ui_behavior_offline[web_appearance.cjs-America/New_York] _________
+
+zone = 'America/New_York', script = 'web_appearance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_appearance.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_appearance.cjs'], returncode=1, stdout....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_______ test_ui_behavior_offline[web_engine_settings.cjs-Asia/Shanghai] ________
+
+zone = 'Asia/Shanghai', script = 'web_engine_settings.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_engine_settings.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_engine_settings.cjs'], returncode=1, s....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+______ test_ui_behavior_offline[web_engine_settings.cjs-America/New_York] ______
+
+zone = 'America/New_York', script = 'web_engine_settings.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_engine_settings.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_engine_settings.cjs'], returncode=1, s....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+______ test_ui_behavior_offline[web_monitor_intervals.cjs-Asia/Shanghai] _______
+
+zone = 'Asia/Shanghai', script = 'web_monitor_intervals.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_monitor_intervals.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_monitor_intervals.cjs'], returncode=1,....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_____ test_ui_behavior_offline[web_monitor_intervals.cjs-America/New_York] _____
+
+zone = 'America/New_York', script = 'web_monitor_intervals.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_monitor_intervals.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_monitor_intervals.cjs'], returncode=1,....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+______ test_ui_behavior_offline[web_content_provenance.cjs-Asia/Shanghai] ______
+
+zone = 'Asia/Shanghai', script = 'web_content_provenance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_content_provenance.cjs:1:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_content_provenance.cjs'], returncode=1....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+____ test_ui_behavior_offline[web_content_provenance.cjs-America/New_York] _____
+
+zone = 'America/New_York', script = 'web_content_provenance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_content_provenance.cjs:1:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_content_provenance.cjs'], returncode=1....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_______ test_ui_behavior_offline[web_watch_provenance.cjs-Asia/Shanghai] _______
+
+zone = 'Asia/Shanghai', script = 'web_watch_provenance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_watch_provenance.cjs:1:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_watch_provenance.cjs'], returncode=1, ....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_____ test_ui_behavior_offline[web_watch_provenance.cjs-America/New_York] ______
+
+zone = 'America/New_York', script = 'web_watch_provenance.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_watch_provenance.cjs:1:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_watch_provenance.cjs'], returncode=1, ....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+___________ test_ui_behavior_offline[web_preview.cjs-Asia/Shanghai] ____________
+
+zone = 'Asia/Shanghai', script = 'web_preview.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_preview.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_preview.cjs'], returncode=1, stdout=''....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+__________ test_ui_behavior_offline[web_preview.cjs-America/New_York] __________
+
+zone = 'America/New_York', script = 'web_preview.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_preview.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_preview.cjs'], returncode=1, stdout=''....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+__________ test_ui_behavior_offline[web_douyin_dm.cjs-Asia/Shanghai] ___________
+
+zone = 'Asia/Shanghai', script = 'web_douyin_dm.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_douyin_dm.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_douyin_dm.cjs'], returncode=1, stdout=....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_________ test_ui_behavior_offline[web_douyin_dm.cjs-America/New_York] _________
+
+zone = 'America/New_York', script = 'web_douyin_dm.cjs'
+
+    @pytest.mark.parametrize("zone", ["Asia/Shanghai", "America/New_York"])
+    @pytest.mark.parametrize("script", ["web_optimizations.cjs", "web_submissions.cjs", "web_appearance.cjs", "web_engine_settings.cjs", "web_monitor_intervals.cjs", "web_content_provenance.cjs", "web_watch_provenance.cjs", "web_preview.cjs", "web_douyin_dm.cjs"])
+    def test_ui_behavior_offline(zone, script):
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("Node is not installed")
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [node, str(root / "tests" / script)],
+            cwd=root, env={**os.environ, "TZ": zone}, capture_output=True,
+            text=True, encoding="utf-8", timeout=30,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: internal/modules/cjs/loader.js:781
+E               throw new ERR_UNKNOWN_BUILTIN_MODULE(filename);
+E               ^
+E         
+E         Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:assert/strict
+E             at new NodeError (internal/errors.js:322:7)
+E             at Function.Module._load (internal/modules/cjs/loader.js:781:13)
+E             at Module.require (internal/modules/cjs/loader.js:1003:19)
+E             at require (internal/modules/cjs/helpers.js:107:18)
+E             at Object.<anonymous> (/tmp/creatorhub-pr0-4fvryg52/tests/web_douyin_dm.cjs:2:16)
+E             at Module._compile (internal/modules/cjs/loader.js:1114:14)
+E             at Object.Module._extensions..js (internal/modules/cjs/loader.js:1143:10)
+E             at Module.load (internal/modules/cjs/loader.js:979:32)
+E             at Function.Module._load (internal/modules/cjs/loader.js:819:12)
+E             at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {
+E           code: 'ERR_UNKNOWN_BUILTIN_MODULE'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/node', '/tmp/creatorhub-pr0-4fvryg52/tests/web_douyin_dm.cjs'], returncode=1, stdout=....executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12) {\n  code: 'ERR_UNKNOWN_BUILTIN_MODULE'\n}\n").returncode
+
+tests/test_web_optimizations.py:22: AssertionError
+_________________ test_preview_includes_all_appearance_assets __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-zhike/pytest-120/test_preview_includes_all_appe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7db394fe0b10>
+
+    def test_preview_includes_all_appearance_assets(tmp_path, monkeypatch):
+        from preview import build_preview
+        shutil.copytree(build_preview.ROOT / "assets" / "screenshots", tmp_path / "assets" / "screenshots")
+        monkeypatch.setattr(build_preview, "ROOT", tmp_path)
+        output = tmp_path / "site"
+        build_preview.build(output)
+        html = (output / "index.html").read_text(encoding="utf-8")
+>       assert "/static/" not in html
+E       assert '/static/' not in '<!DOCTYPE h...>\n</html>\n'
+E         
+E         '/static/' is contained here:
+E           ript src="/static/login-view.js"></script>
+E         ?           ++++++++
+E           <script src="./demo-api.js"></script>
+E           <script src="./app.js"></script>
+E           <script src="./workspace-ui.js"></script>...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_web_appearance.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_optimizations.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_optimizations.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_submissions.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_submissions.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_appearance.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_appearance.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_engine_settings.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_engine_settings.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_monitor_intervals.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_monitor_intervals.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_content_provenance.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_content_provenance.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_watch_provenance.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_watch_provenance.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_preview.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_preview.cjs-America/New_York]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_douyin_dm.cjs-Asia/Shanghai]
+FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_douyin_dm.cjs-America/New_York]
+FAILED tests/test_web_appearance.py::test_preview_includes_all_appearance_assets
+19 failed, 40 passed in 0.59s

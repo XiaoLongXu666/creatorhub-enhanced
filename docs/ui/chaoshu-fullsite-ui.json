@@ -1,0 +1,509 @@
+{
+  "status": "validated-with-preexisting-test-failure",
+  "starting_head": "16d13990b75d4ee9c36ffca7bb523886471f1b24",
+  "platforms": [
+    "douyin",
+    "xhs",
+    "tiktok",
+    "kuaishou",
+    "shipinhao"
+  ],
+  "main_routes": [
+    "overview",
+    "accounts",
+    "monitors",
+    "collections",
+    "comments",
+    "danmaku",
+    "hub",
+    "queue",
+    "publish",
+    "autocomment",
+    "share-download",
+    "notifications",
+    "settings",
+    "risk-control"
+  ],
+  "legacy_dialogs": [
+    "preview",
+    "repost",
+    "collection-comments-modal",
+    "wcmodal",
+    "interaction-modal",
+    "uimodal",
+    "risk-event-modal",
+    "command-dialog"
+  ],
+  "react_surfaces": [
+    "composer sheets",
+    "account inspector",
+    "action menus",
+    "section tabs",
+    "onboarding",
+    "publish preview"
+  ],
+  "desktop_routes": [
+    "workspace",
+    "activity",
+    "guides",
+    "settings"
+  ],
+  "desktop_drawers": [
+    "data",
+    "diagnostics",
+    "event",
+    "update details",
+    "confirmation",
+    "command search"
+  ],
+  "guides": [
+    "index",
+    "douyin",
+    "xhs",
+    "kuaishou",
+    "shipinhao"
+  ],
+  "excluded": [
+    "third-party TikTok/Google/platform login documents",
+    "user-supplied standalone visual reference files (not product routes)",
+    "Remote GitHub Pages publication: no push authorized; local source/build updated.",
+    "TikTok standalone guide: no such guide exists in the current product."
+  ],
+  "release": "潮枢智能 / CreatorHub 全站 UI 品牌化",
+  "date": "2026-11-21",
+  "page_labels": {
+    "overview": "首页 / 工作概览",
+    "accounts": "账号、运行时、代理入口、聚合私信",
+    "hub": "作品、关注、粉丝、私信、数据",
+    "collections": "关键词采集",
+    "monitors": "作品监控",
+    "comments": "评论监控、记录、互动",
+    "danmaku": "弹幕监控",
+    "autocomment": "自动评论规则、任务",
+    "publish": "发布编辑、记录、小红书已发布",
+    "share-download": "链接下载",
+    "queue": "任务、互动草稿、批次",
+    "notifications": "通知",
+    "risk-control": "风控状态、规则",
+    "settings": "外观、下载、AI、引擎"
+  },
+  "platform_visible_routes": {
+    "douyin": [
+      "overview",
+      "accounts",
+      "hub",
+      "collections",
+      "monitors",
+      "comments",
+      "danmaku",
+      "autocomment",
+      "publish",
+      "share-download",
+      "queue",
+      "notifications",
+      "risk-control",
+      "settings"
+    ],
+    "xhs": [
+      "overview",
+      "accounts",
+      "hub",
+      "collections",
+      "monitors",
+      "comments",
+      "autocomment",
+      "publish",
+      "share-download",
+      "queue",
+      "notifications",
+      "risk-control",
+      "settings"
+    ],
+    "tiktok": [
+      "overview",
+      "accounts",
+      "hub",
+      "collections",
+      "monitors",
+      "comments",
+      "queue",
+      "notifications",
+      "risk-control",
+      "settings"
+    ],
+    "kuaishou": [
+      "overview",
+      "accounts",
+      "hub",
+      "monitors",
+      "comments",
+      "autocomment",
+      "publish",
+      "share-download",
+      "queue",
+      "notifications",
+      "risk-control",
+      "settings"
+    ],
+    "shipinhao": [
+      "overview",
+      "accounts",
+      "hub",
+      "publish",
+      "share-download",
+      "queue",
+      "notifications",
+      "risk-control",
+      "settings"
+    ]
+  },
+  "subpages": {
+    "accounts": [
+      "accounts",
+      "runtime",
+      "proxies",
+      "aggregate DM inbox"
+    ],
+    "hub": [
+      "myworks",
+      "following",
+      "fans",
+      "dm",
+      "stats"
+    ],
+    "settings": [
+      "appearance",
+      "downloads",
+      "ai",
+      "engine"
+    ],
+    "monitors/comments/danmaku": [
+      "targets",
+      "records"
+    ],
+    "autocomment": [
+      "rules",
+      "tasks"
+    ],
+    "publish": [
+      "editor",
+      "records",
+      "published (xhs only)"
+    ],
+    "risk-control": [
+      "status",
+      "rules"
+    ]
+  },
+  "interaction_surfaces": [
+    "comment-source selection",
+    "public reply draft",
+    "first DM draft",
+    "AI generation / partial errors",
+    "manual edit / review",
+    "batch confirmation / version conflict",
+    "task status / failure details"
+  ],
+  "additional_surfaces": [
+    "native Tk fallback launcher",
+    "locally generated static demo (existing isolated fixture only)"
+  ],
+  "omissions": [],
+  "architecture": {
+    "entry": "Existing index.html + app.js/interactions.js/submissions.js, enhanced through CreatorHubBridge React portals",
+    "css_order": [
+      "index.html inline",
+      "appearance.css",
+      "workbench.css",
+      "chaoshu-tokens.css",
+      "chaoshu.css"
+    ],
+    "token_source": "frontend/ui/chaoshu-tokens.css; UI build emits app/web and guide copies; desktop imports the same source",
+    "shared_components": [
+      "deep sea shell, cyan accents, restrained existing earth asset",
+      "buttons, inputs, tables, status badges, tabs, drawers, dialogs, focus rings",
+      "existing light/dark/system and density preferences retained"
+    ],
+    "layouts": [
+      "Navigation grouped into workspace, content/engagement, operations.",
+      "Overview earth hero; compact headers on list pages.",
+      "Comment summary mirrors actual existing count/selection.",
+      "Publishing editor with preview; downloads split input/options.",
+      "DM list/thread; single column on small screens.",
+      "Queue metrics and filter areas.",
+      "Desktop service hero, entries and shared dialogs.",
+      "Guide reading column and responsive table of contents."
+    ],
+    "presentation_component": "frontend/chaoshu-workspace.jsx: MutationObserver reads original rendered controls; no fetch or business mutations",
+    "superseded": [
+      "app/web/douyin-engagement.css",
+      "frontend/douyin-engagement.jsx"
+    ],
+    "earth_source": "Existing app/web/douyin-earth.webp from supplied visual standard; desktop build embeds data URL without changing asset whitelist.",
+    "licenses": "Original LICENSE and third-party notices retained; sidebar exposes workbench-licenses.txt."
+  },
+  "validation": {
+    "build": {
+      "commands": [
+        "npm run build:ui",
+        "npm run build:desktop",
+        "node --check app/web/workbench.js",
+        "node --check desktop/web/app.js",
+        "git diff --check",
+        "git diff --cached --check"
+      ],
+      "result": "passed",
+      "node": "project .venv/node/bin/node"
+    },
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "running_service_browser": {
+      "route_visits": 232,
+      "platforms": 5,
+      "route_counts_per_viewport": {
+        "douyin": 14,
+        "xhs": 13,
+        "tiktok": 10,
+        "kuaishou": 12,
+        "shipinhao": 9
+      },
+      "errors": [],
+      "http_errors": [],
+      "non_get_requests": 0,
+      "network_policy": "Only same-origin GET; block every non-GET/external request.",
+      "external_assets_blocked": 109,
+      "external_asset_note": "Some remote avatars are intentionally absent in audit screenshots; production image handling unchanged.",
+      "log": "artifacts/chaoshu-live-audit.json"
+    },
+    "suites": [
+      {
+        "suite": "test_web_appearance_browser.py",
+        "passed": 24,
+        "failed": 1,
+        "failure_classification": "preexisting, reproduced before changes",
+        "log": "artifacts/chaoshu-appearance-final.log"
+      },
+      {
+        "suite": "test_douyin_ui_browser.py",
+        "passed": 13,
+        "log": "artifacts/chaoshu-group2-tests.log"
+      },
+      {
+        "suite": "test_interactions_browser.py",
+        "passed": 31,
+        "deselected_preexisting_fixture_failures": 3,
+        "log": "artifacts/chaoshu-interaction-regression.log"
+      },
+      {
+        "suite": "test_chaoshu_surfaces_browser.py",
+        "passed": 12,
+        "log": "artifacts/chaoshu-surfaces-final.log"
+      },
+      {
+        "suite": "TikTok login window/navigation/scroll + cross-origin keyboard",
+        "passed": 37,
+        "log": "artifacts/chaoshu-login-regression.log"
+      },
+      {
+        "suite": "test_guide_site.py",
+        "passed": 6,
+        "skipped": 1
+      },
+      {
+        "suite": "test_desktop_ui.py",
+        "passed": 4
+      }
+    ],
+    "node_suites": {
+      "passed": [
+        "web_submissions.cjs",
+        "web_task_queue_drafts.cjs",
+        "web_tiktok.cjs",
+        "web_dm_history.cjs",
+        "web_engine_settings.cjs"
+      ],
+      "log": "artifacts/chaoshu-offline-final.log"
+    },
+    "baseline": {
+      "before_changes": "7 passed, 1 failed, 17 deselected",
+      "log": "artifacts/chaoshu-baseline-browser.log",
+      "unchanged_failure": "test_workbench_other_composers_and_settings_draft: ArrowRight does not select 下载设置 (aria-selected=false).",
+      "prior_pilot_known_fixture_failures": [
+        "test_interaction_ai_partial_failure_manual_buffer_and_review: missing review_eligible",
+        "test_interaction_network_edit_ai_success_reject_and_platform_clear: missing review_eligible / old status wording",
+        "test_interaction_restricted_and_dm_same_author_dedup: older capability expectation"
+      ],
+      "prior_backend_failures_not_rerun": "See docs/douyin-ui-pilot.json: first_dm uncertain/not_submitted and interaction projection/old wording; backend unchanged."
+    },
+    "new_business_regressions": 0,
+    "ui_issues_fixed": [
+      "list header excessive height",
+      "mobile DM actions overflow",
+      "mobile sheet scrollbar-gutter clipping",
+      "light-theme primary hover contrast"
+    ],
+    "visual_test_contract_updates": [
+      "old red/pink platform assertions replaced with shared brand contract",
+      "mobile focus trap last item is added license link",
+      "route enumeration respects actual CSS/platform visibility",
+      "pilot isolation checks replaced by unified brand and unchanged login geometry"
+    ],
+    "runtime": "Project Chromium 1228 / Patchright; obsolete system-Chrome channel removed in-memory by runner.",
+    "limits": [
+      "Full historical backend suite not run.",
+      "Live service tested read-only; write flows exercised only with isolated fixtures.",
+      "No real TikTok/Google login or account session modified.",
+      "Desktop renderer tested against isolated actual desktop control server in stopped state.",
+      "No business workaround applied for preexisting failures."
+    ]
+  },
+  "protection": {
+    "preexisting_files_preserved": 22,
+    "hash_verification": "21 files byte-identical; index reconstructed from 3 original login hunks matches initial SHA256.",
+    "proof": "artifacts/chaoshu-preservation.json",
+    "existing_dom_ids_preserved": 669,
+    "existing_inline_event_bindings_preserved": 280,
+    "business_scripts_modified_this_task": false,
+    "database_proxy_cookie_profile_capabilities_queues_modified": false,
+    "real_sends_or_publishing": false,
+    "new_worktree_or_backup": false,
+    "github_push": false
+  },
+  "deployment": {
+    "url": "http://127.0.0.1:18000",
+    "http_status": 200,
+    "restart": false,
+    "reason": "Existing service reads current static assets directly; live browser verified new UI.",
+    "desktop_note": "Renderer and native fallback updated in checkout; no installer or remote release published."
+  },
+  "screenshots": {
+    "running_main_service": [
+      "artifacts/chaoshu-live-douyin-overview-1920.png",
+      "artifacts/chaoshu-live-xhs-overview-1920.png",
+      "artifacts/chaoshu-live-tiktok-overview-1920.png",
+      "artifacts/chaoshu-live-kuaishou-overview-1920.png",
+      "artifacts/chaoshu-live-shipinhao-overview-1920.png",
+      "artifacts/chaoshu-live-douyin-overview-1440.png",
+      "artifacts/chaoshu-live-douyin-accounts-1440.png",
+      "artifacts/chaoshu-live-douyin-hub-1440.png",
+      "artifacts/chaoshu-live-douyin-dm-1440.png",
+      "artifacts/chaoshu-live-douyin-collections-1440.png",
+      "artifacts/chaoshu-live-douyin-collections-form-1440.png",
+      "artifacts/chaoshu-live-douyin-monitors-1440.png",
+      "artifacts/chaoshu-live-douyin-monitors-form-1440.png",
+      "artifacts/chaoshu-live-douyin-comments-1440.png",
+      "artifacts/chaoshu-live-douyin-comments-form-1440.png",
+      "artifacts/chaoshu-live-douyin-danmaku-1440.png",
+      "artifacts/chaoshu-live-douyin-autocomment-1440.png",
+      "artifacts/chaoshu-live-douyin-publish-1440.png",
+      "artifacts/chaoshu-live-douyin-share-download-1440.png",
+      "artifacts/chaoshu-live-douyin-queue-1440.png",
+      "artifacts/chaoshu-live-douyin-notifications-1440.png",
+      "artifacts/chaoshu-live-douyin-notifications-form-1440.png",
+      "artifacts/chaoshu-live-douyin-risk-control-1440.png",
+      "artifacts/chaoshu-live-douyin-settings-1440.png",
+      "artifacts/chaoshu-live-xhs-overview-1440.png",
+      "artifacts/chaoshu-live-xhs-accounts-1440.png",
+      "artifacts/chaoshu-live-xhs-hub-1440.png",
+      "artifacts/chaoshu-live-xhs-dm-1440.png",
+      "artifacts/chaoshu-live-xhs-comments-1440.png",
+      "artifacts/chaoshu-live-tiktok-overview-1440.png",
+      "artifacts/chaoshu-live-tiktok-accounts-1440.png",
+      "artifacts/chaoshu-live-tiktok-hub-1440.png",
+      "artifacts/chaoshu-live-tiktok-comments-1440.png",
+      "artifacts/chaoshu-live-kuaishou-overview-1440.png",
+      "artifacts/chaoshu-live-kuaishou-accounts-1440.png",
+      "artifacts/chaoshu-live-kuaishou-hub-1440.png",
+      "artifacts/chaoshu-live-kuaishou-dm-1440.png",
+      "artifacts/chaoshu-live-kuaishou-comments-1440.png",
+      "artifacts/chaoshu-live-shipinhao-overview-1440.png",
+      "artifacts/chaoshu-live-shipinhao-accounts-1440.png",
+      "artifacts/chaoshu-live-shipinhao-hub-1440.png",
+      "artifacts/chaoshu-live-douyin-overview-1280.png",
+      "artifacts/chaoshu-live-xhs-overview-1280.png",
+      "artifacts/chaoshu-live-tiktok-overview-1280.png",
+      "artifacts/chaoshu-live-kuaishou-overview-1280.png",
+      "artifacts/chaoshu-live-shipinhao-overview-1280.png",
+      "artifacts/chaoshu-live-douyin-overview-390.png",
+      "artifacts/chaoshu-live-douyin-accounts-390.png",
+      "artifacts/chaoshu-live-douyin-hub-390.png",
+      "artifacts/chaoshu-live-douyin-dm-390.png",
+      "artifacts/chaoshu-live-douyin-collections-390.png",
+      "artifacts/chaoshu-live-douyin-collections-form-390.png",
+      "artifacts/chaoshu-live-douyin-monitors-390.png",
+      "artifacts/chaoshu-live-douyin-monitors-form-390.png",
+      "artifacts/chaoshu-live-douyin-comments-390.png",
+      "artifacts/chaoshu-live-douyin-comments-form-390.png",
+      "artifacts/chaoshu-live-douyin-danmaku-390.png",
+      "artifacts/chaoshu-live-douyin-autocomment-390.png",
+      "artifacts/chaoshu-live-douyin-publish-390.png",
+      "artifacts/chaoshu-live-douyin-share-download-390.png",
+      "artifacts/chaoshu-live-douyin-queue-390.png",
+      "artifacts/chaoshu-live-douyin-notifications-390.png",
+      "artifacts/chaoshu-live-douyin-notifications-form-390.png",
+      "artifacts/chaoshu-live-douyin-risk-control-390.png",
+      "artifacts/chaoshu-live-douyin-settings-390.png",
+      "artifacts/chaoshu-live-xhs-overview-390.png",
+      "artifacts/chaoshu-live-xhs-dm-390.png",
+      "artifacts/chaoshu-live-tiktok-overview-390.png",
+      "artifacts/chaoshu-live-kuaishou-overview-390.png",
+      "artifacts/chaoshu-live-kuaishou-dm-390.png",
+      "artifacts/chaoshu-live-shipinhao-overview-390.png"
+    ],
+    "desktop_control_server": [
+      "artifacts/chaoshu-desktop-workspace-1440.png",
+      "artifacts/chaoshu-desktop-workspace-390.png"
+    ],
+    "guide": [
+      "artifacts/chaoshu-guide-index-1440.png",
+      "artifacts/chaoshu-guide-index-390.png"
+    ],
+    "location_note": "Local artifacts; actual account screenshots are not staged/published."
+  },
+  "changed_files": [
+    "app/web/chaoshu-tokens.css",
+    "app/web/chaoshu.css",
+    "app/web/douyin-engagement.css",
+    "app/web/index.html",
+    "app/web/workbench.js",
+    "desktop/ui.py",
+    "desktop/web/app.css",
+    "desktop/web/app.js",
+    "desktop/web/index.html",
+    "frontend/build.mjs",
+    "frontend/chaoshu-workspace.jsx",
+    "frontend/desktop/app.jsx",
+    "frontend/desktop/build.mjs",
+    "frontend/desktop/chaoshu.css",
+    "frontend/desktop/index.html",
+    "frontend/douyin-engagement.jsx",
+    "frontend/ui/chaoshu-tokens.css",
+    "frontend/workbench.jsx",
+    "guide/chaoshu-tokens.css",
+    "guide/guide.css",
+    "guide/index.html",
+    "preview/build_preview.py",
+    "tests/chaoshu_fullsite_live.py",
+    "tests/test_chaoshu_surfaces_browser.py",
+    "tests/test_douyin_ui_browser.py",
+    "tests/test_guide_site.py",
+    "tests/test_web_appearance_browser.py",
+    "docs/ui/chaoshu-fullsite-ui.json"
+  ]
+}

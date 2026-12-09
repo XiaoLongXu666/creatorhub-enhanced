@@ -1,0 +1,9 @@
+{
+  "source_root": "/media/zhike/TiPlus7100/xl/creatorhub",
+  "staging": "/tmp/creatorhub-pr0-4fvryg52",
+  "commit": "737b52bedb29c9e3c17238c7bde9bce89e9d5320",
+  "python": "/media/zhike/TiPlus7100/xl/creatorhub/.venv/bin/python",
+  "node_default": "v14.21.3",
+  "node_compatible": "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/driver/node",
+  "browser_cache": "/tmp/creatorhub-pr0-4fvryg52/browser-cache"
+}

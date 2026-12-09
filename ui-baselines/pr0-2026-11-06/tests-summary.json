@@ -1,0 +1,147 @@
+[
+  {
+    "log": "logs/browser-default.xml",
+    "tests": 1,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "name": "test_preference_persistence_system_and_keyboard",
+        "class": "tests.test_web_appearance_browser"
+      }
+    ]
+  },
+  {
+    "log": "logs/browser-failures-recheck.xml",
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "name": "test_workbench_ios_editor_retry_validation_and_fingerprint",
+        "class": "tests.test_web_appearance_browser"
+      },
+      {
+        "name": "test_workbench_other_composers_and_settings_draft",
+        "class": "tests.test_web_appearance_browser"
+      }
+    ]
+  },
+  {
+    "log": "logs/browser-pinned.xml",
+    "tests": 49,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "name": "test_workbench_ios_editor_retry_validation_and_fingerprint",
+        "class": "tests.test_web_appearance_browser"
+      },
+      {
+        "name": "test_workbench_other_composers_and_settings_draft",
+        "class": "tests.test_web_appearance_browser"
+      }
+    ]
+  },
+  {
+    "log": "logs/offline-default.xml",
+    "tests": 59,
+    "failures": 19,
+    "errors": 0,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "name": "test_ui_behavior_offline[web_optimizations.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_optimizations.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_submissions.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_submissions.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_appearance.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_appearance.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_engine_settings.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_engine_settings.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_monitor_intervals.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_monitor_intervals.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_content_provenance.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_content_provenance.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_watch_provenance.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_watch_provenance.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_preview.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_preview.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_douyin_dm.cjs-Asia/Shanghai]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_ui_behavior_offline[web_douyin_dm.cjs-America/New_York]",
+        "class": "tests.test_web_optimizations"
+      },
+      {
+        "name": "test_preview_includes_all_appearance_assets",
+        "class": "tests.test_web_appearance"
+      }
+    ]
+  },
+  {
+    "log": "logs/offline-node24.xml",
+    "tests": 59,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "name": "test_preview_includes_all_appearance_assets",
+        "class": "tests.test_web_appearance"
+      }
+    ]
+  }
+]

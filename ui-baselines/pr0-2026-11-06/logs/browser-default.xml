@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.665" timestamp="2026-11-06T16:14:58.208285+08:00" hostname="zhike-Z790-GAMING-X-AX"><testcase classname="tests.test_web_appearance_browser" name="test_preference_persistence_system_and_keyboard" time="0.509"><error message="failed on setup with &quot;patchright._impl._errors.Error: BrowserType.launch: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome&#10;Run &quot;patchright install chrome&quot;&quot;">tmp_path = PosixPath('/tmp/pytest-of-zhike/pytest-121/test_preference_persistence_sy0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x77bc2d2e7350&gt;
+request = &lt;SubRequest 'ui' for &lt;Function test_preference_persistence_system_and_keyboard&gt;&gt;
+
+    @pytest.fixture
+    def ui(tmp_path, monkeypatch, request):
+        from preview import build_preview
+        shutil.copytree(build_preview.ROOT / "assets" / "screenshots", tmp_path / "assets" / "screenshots")
+        monkeypatch.setattr(build_preview, "ROOT", tmp_path)
+        site = tmp_path / "site"
+        build_preview.build(site)
+        if request.node.name.startswith("test_workbench"):
+            api_fixture = Path(__file__).parent / "fixtures" / "workbench-api.js"
+            with (site / "demo-api.js").open("a", encoding="utf-8") as script:
+                script.write("\n" + api_fixture.read_text(encoding="utf-8"))
+    
+        class QuietHandler(SimpleHTTPRequestHandler):
+            def log_message(self, *_args):
+                pass
+    
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(site)))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        origin = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as playwright:
+&gt;               browser = playwright.chromium.launch(channel="chrome", headless=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web_appearance_browser.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/sync_api/_generated.py:16212: in launch
+    self._sync(
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_browser_type.py:82: in launch
+    await self._channel.send(
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py:52: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;patchright._impl._connection.Connection object at 0x77bc2d3c9fd0&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x77bc2d5a4360&gt;
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        st: List[inspect.FrameInfo] = getattr(
+            task, "__pw_stack__", None
+        ) or inspect.stack(0)
+        parsed_st = _extract_stack_trace_information_from_stack(st, is_internal, title)
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           patchright._impl._errors.Error: BrowserType.launch: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome
+E           Run "patchright install chrome"
+
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py:504: Error</error></testcase></testsuite></testsuites>

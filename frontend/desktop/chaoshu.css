@@ -1,0 +1,61 @@
+/* Shared palette, desktop-specific composition. Lifecycle actions stay intact. */
+:root, :root[data-theme] {
+  --bg:var(--cs-bg); --surface:var(--cs-panel); --sidebar:#031923;
+  --raised:var(--cs-raised); --subtle-bg:var(--cs-panel-2);
+  --fg:var(--cs-text); --muted:var(--cs-muted); --faint:var(--cs-faint);
+  --line:var(--cs-line); --line-soft:var(--cs-line-soft);
+  --accent:var(--cs-accent); --accent-hover:var(--cs-solid); --on-accent:var(--cs-on-accent);
+  --accent-soft:color-mix(in srgb,var(--cs-accent) 12%,transparent);
+  --success:var(--cs-success); --warning:var(--cs-warning); --danger:var(--cs-danger);
+  --success-bg:color-mix(in srgb,var(--cs-success) 12%,transparent);
+  --warning-bg:color-mix(in srgb,var(--cs-warning) 12%,transparent);
+  --danger-bg:color-mix(in srgb,var(--cs-danger) 12%,transparent);
+  --shadow:var(--cs-float); --scrim:var(--cs-scrim); --focus:var(--cs-accent); --cyan:var(--cs-cyan);
+  font-family:var(--cs-font);
+}
+body { font-size:16px; }
+.sidebar { --fg:#eaf7f8; --muted:#a4c2c9; --faint:#8bb0bb; --accent:#70eee2; --line-soft:#16404e; --subtle-bg:#0a3040; color:#eaf7f8; background:linear-gradient(#031923,#02121b); }
+.brand { letter-spacing:1px; margin-bottom:32px; }
+.brand small { font-size:11px; letter-spacing:0; color:#a4c2c9; margin-top:6px; }
+.brand-mark { color:#70eee2; background:#0b3b48; border:1px solid #256570; border-radius:10px; filter:none; }
+.sidebar nav a { font-size:14px; min-height:44px; }
+.topbar { background:var(--surface); border-color:var(--line-soft); }
+.content { max-width:1500px; padding:28px 40px; margin:auto; }
+.page-heading { margin-bottom:24px; }
+.page-heading h1 { font-size:28px; letter-spacing:0; }
+.eyebrow { color:var(--accent); letter-spacing:.12em; font-size:11px; }
+.service-zone { padding:28px; min-height:240px; border:1px solid #205160; border-radius:16px; background:linear-gradient(90deg,#031b29 0%,#031b29e8 45%,#031b2955 100%),url('../../app/web/douyin-earth.webp') center 57% / cover; color:#eaf7f8; }
+.service-copy h2 { font-size:32px; letter-spacing:0; }
+.service-description { color:#b6d3d9; font-size:14px; max-width:520px; }
+.service-actions .button { font-size:14px; }
+.service-actions .primary { color:#032a35; background:#19c9c6; }
+.service-actions .ghost { color:#a4c2c9; }
+.signal-art { opacity:.55; transform:scale(.8); }
+.service-strip { margin-top:16px; padding:16px 20px; background:var(--surface); border:1px solid var(--line-soft); border-radius:10px; }
+.object-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.object-row { flex-wrap:wrap; padding:20px; background:var(--surface); border:1px solid var(--line-soft); border-radius:12px; align-content:start; }
+.object-row:last-child { border-bottom:1px solid var(--line-soft); }
+.object-icon { color:var(--accent); background:var(--accent-soft); }
+.object-copy { flex-basis:100%; }
+.object-copy b { font-size:16px; }
+.object-copy > span, .object-action { font-size:13px; }
+.button { min-height:40px; font-size:14px; border-radius:8px; }
+.button.primary { background:var(--cs-solid); color:var(--cs-on-accent); }
+.dialog, .sheet, .menu, .command-dialog { border-radius:14px; border-color:var(--line); }
+.dialog-heading h2, .sheet h2 { font-size:22px; }
+.sheet-body { font-size:15px; }
+.settings-section, .guide-layout, .activity-list { background:var(--surface); border:1px solid var(--line-soft); border-radius:12px; padding:22px; }
+.activity-row { font-size:14px; }
+.guide-note { border:1px solid var(--line); background:var(--subtle-bg); }
+.settings-row { gap:18px; }
+@media(max-width:1100px) { .content { padding:24px; } .object-list { grid-template-columns:1fr; } .object-copy { flex-basis:0; } }
+@media(max-width:700px) {
+  .content { padding:18px 14px; }
+  .service-zone { padding:22px 18px; min-height:220px; }
+  .service-copy h2 { font-size:26px; }
+  .service-description { max-width:none; }
+  .button { min-height:44px; }
+  .object-list { gap:10px; }
+  .object-row { padding:16px; }
+  .settings-section, .guide-layout, .activity-list { padding:16px; }
+}

@@ -1,0 +1,59 @@
+{
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "documentWidth": 1430,
+  "styles": {
+    "#comment-selall-btn": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "12px",
+      "borderRadius": "7px",
+      "color": "rgb(51, 51, 56)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "padding": "5px 10px",
+      "gap": "6px",
+      "height": "32px"
+    },
+    "#comment-batchbtn": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "12px",
+      "borderRadius": "7px",
+      "color": "rgb(190, 36, 64)",
+      "backgroundColor": "color(srgb 0.745098 0.141176 0.25098 / 0.09)",
+      "padding": "5px 10px",
+      "gap": "6px",
+      "height": "32px"
+    },
+    "#comment-query": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "13px",
+      "borderRadius": "10px",
+      "color": "rgb(51, 51, 56)",
+      "backgroundColor": "rgb(250, 250, 251)",
+      "padding": "9px 12px 9px 38px",
+      "gap": "normal",
+      "height": "44px"
+    },
+    ".toolbar-actions": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "14px",
+      "borderRadius": "0px",
+      "color": "rgb(51, 51, 56)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "0px",
+      "gap": "8px",
+      "height": "auto"
+    }
+  },
+  "name": "douyin-light-comfortable-1440x960-comments-selected",
+  "browser": "149.0.7827.55",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "fixture": "ui-baselines/pr0-2026-11-06/fixture.js",
+  "before": "../../ui-baselines/pr0-2026-11-06/screenshots/douyin-light-comfortable-1440x960-comments-selected.png"
+}

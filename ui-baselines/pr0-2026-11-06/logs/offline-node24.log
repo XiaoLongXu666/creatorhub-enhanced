@@ -1,0 +1,30 @@
+...............................F...........................              [100%]
+=================================== FAILURES ===================================
+_________________ test_preview_includes_all_appearance_assets __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-zhike/pytest-122/test_preview_includes_all_appe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x789bfbe95a50>
+
+    def test_preview_includes_all_appearance_assets(tmp_path, monkeypatch):
+        from preview import build_preview
+        shutil.copytree(build_preview.ROOT / "assets" / "screenshots", tmp_path / "assets" / "screenshots")
+        monkeypatch.setattr(build_preview, "ROOT", tmp_path)
+        output = tmp_path / "site"
+        build_preview.build(output)
+        html = (output / "index.html").read_text(encoding="utf-8")
+>       assert "/static/" not in html
+E       assert '/static/' not in '<!DOCTYPE h...>\n</html>\n'
+E         
+E         '/static/' is contained here:
+E           ript src="/static/login-view.js"></script>
+E         ?           ++++++++
+E           <script src="./demo-api.js"></script>
+E           <script src="./app.js"></script>
+E           <script src="./workspace-ui.js"></script>...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_web_appearance.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_web_appearance.py::test_preview_includes_all_appearance_assets
+1 failed, 58 passed in 0.75s

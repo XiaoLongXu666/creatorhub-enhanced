@@ -1,0 +1,35 @@
+{
+  "browser": "149.0.7827.55",
+  "browser_executable": "/tmp/creatorhub-pr0-4fvryg52/browser-cache/chromium-1228/chrome-linux64/chrome",
+  "browser_sha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801",
+  "fixed_time": "2026-09-09T02:00:00+00:00",
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-CN",
+  "device_scale_factor": 1,
+  "height": 960,
+  "widths": [
+    1440,
+    1101,
+    1099,
+    861,
+    859,
+    601,
+    599
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "densities": [
+    "comfortable",
+    "compact"
+  ],
+  "platforms": [
+    "douyin",
+    "xhs"
+  ],
+  "motion": "reduced",
+  "host": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+  "fixture_sha256": "65ee72c0a58a5bc387be81f1540857594a4d9f00030531303a5ebaacb01b14bf",
+  "note": "Original app/web assets; existing preview builder retained including known login-view.js 404. No UI CSS/DOM patches."
+}

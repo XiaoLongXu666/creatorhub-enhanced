@@ -1,0 +1,171 @@
+{
+  "base_commit": "ddd47dd9ad101be1887d3e9f41daf4ed78351f67",
+  "branch": "pr8/tiktok-web",
+  "upstream": {
+    "repository": "https://github.com/3441293738/creatorhub",
+    "commit": "50510ea6c674264fccee1f90b0705ca84657f3c3",
+    "commit_date": "2026-11-12T20:26:30+08:00",
+    "modules": [
+      {
+        "path": "app/browser/tiktok_fetcher.py",
+        "upstream_blob": "76bb10e8595c94d8e47e35eae1657941236cac0f"
+      },
+      {
+        "path": "app/platforms/tiktok/extract.py",
+        "upstream_blob": "27ebe7a4f29f25634a173e4d5a150680b87f8c59"
+      },
+      {
+        "path": "app/platforms/tiktok/urls.py",
+        "upstream_blob": "9f664c7f50b143a9c115b556c86f959ead7e5904"
+      },
+      {
+        "path": "app/platforms/tiktok/protocol.py",
+        "upstream_blob": "4d8dfcbb3c387f9562e13cac737595e4e34a078f"
+      },
+      {
+        "path": "app/browser/login.py",
+        "upstream_blob": "4a75b902018429da4d59394e83b924b5853bba75"
+      },
+      {
+        "path": "app/browser/account_hub.py",
+        "upstream_blob": "2cacf5f00fb61245e66e7e1f4c3b4a991ef4316f"
+      },
+      {
+        "path": "app/main.py",
+        "upstream_blob": "1519f1746cec550198f28e80512ae1b4d53d6ef5"
+      },
+      {
+        "path": "app/engine/monitor.py",
+        "upstream_blob": "8993739fa265eb1e26bca5696989b05cdbb76006"
+      }
+    ]
+  },
+  "scope": [
+    "平台注册与账号独立浏览器登录；登录成功要求页面身份包含 UID 和 uniqueId",
+    "本人身份映射到已有账号字段；作品进入 AccountWork，评论进入 CommentRecord",
+    "评论保留 UID、secUid、uniqueId、主页链接及父/root ID；身份为 observed，不代表私信接收者已验证",
+    "现有 UI 的 TikTok 切换、账号与本人作品/评论入口；规范作品链接",
+    "复用 guarded_read_pair、账号锁、风控、upsert 与评论去重；没有新建任务系统"
+  ],
+  "not_ported": [
+    "上游 tiktok_actions.py 评论、关注和私信写入",
+    "client.py/offline_sign.py 原生直连接口",
+    "publish.py/selectors.py 发布实现",
+    "周期作品/评论监控、关键词采集和下载编排"
+  ],
+  "gates": {
+    "default": "engine.tiktok_web_enabled=false",
+    "validation_opt_in": "仅在隔离测试部署中显式开启；不是账户能力已验证",
+    "writes": "HTTP 禁用不在白名单内的 TikTok 操作；调度与立即执行统一拒绝 TikTok 自动任务；旧 DM/follow helpers 不回退抖音",
+    "capability": "comments.read/browser 为 implemented，enabled=false；所有写操作未实现、未验证",
+    "periodic_health": "暂停 TikTok 周期账号探测，防止旧默认分支进入抖音"
+  },
+  "local_adaptations": [
+    "页面数据明确未登录时不接受为登录成功；Cookie 存在不代表登录成功",
+    "链接只接受 HTTPS TikTok 官方域名；无作者不生成占位视频链接",
+    "评论响应必须来自 TikTok 域名并匹配作品 ID；区分无响应、业务错误和有效空评论",
+    "作品过滤作者 uniqueId，读取失败不把部分不明结果报告为成功",
+    "规范作品链接保存到已有 raw_json，不变更数据库 schema"
+  ],
+  "protection": {
+    "backup": "/media/zhike/TiPlus7100/xl/creatorhub-pr8-backup-20261114-213843",
+    "contents": [
+      "baseline.bundle",
+      "tracked.patch",
+      "staged.patch",
+      "untracked.tar.gz",
+      "status.txt",
+      "refs.txt",
+      "manifest.json"
+    ],
+    "prior_backups": [
+      "artifacts/pr7-snapshot-20261111-142704",
+      "artifacts/pr7-snapshot-20261111-161540",
+      "artifacts/pr7-android-worker.bundle",
+      "artifacts/pr71/pr71-login.bundle"
+    ],
+    "main_snapshot_hashes": "unchanged",
+    "runtime": "未启动新服务；未读取/写入现有数据库或配置；未启动真实浏览器；未改动 Profile、账号或 PR7 目录",
+    "remote": "只拉取上游，没有合并、推送或部署"
+  },
+  "pr8_1": [
+    "先在隔离部署用授权 TikTok 账号验证登录、本人 UID/secUid/uniqueId、分页与评论父子关系；保存脱敏证据",
+    "实现账号作用域 TikTok interaction adapter；绑定 work ID/comment ID 精准回复，禁止按昵称或文本模糊命中",
+    "首次私信必须核验 UID/secUid/uniqueId 与目标主页一致、消息接收权限与会话对象",
+    "写入使用现有审核、任务去重、submission journal 与不确定结果对账；验证真实业务回执后才 confirmed，禁止盲重试",
+    "按账号/操作/传输授予能力验证记录；逐项替换 PR8 禁用门禁，未验证项目继续关闭"
+  ],
+  "tests": {
+    "tiktok_final": "29 passed; tests/test_tiktok_web.py",
+    "final_related_regression": "342 passed, 3 deselected, 4 subtests passed; subsequent account-ID/reply-parent gate changes passed the final 29-test TikTok suite",
+    "excluded_baseline_cases": [
+      "test_douyin_im_response.py::test_dynamic_envelope_matches_first_party_browser_capture_byte_for_byte (missing ignored capture fixture)",
+      "test_douyin_im_response.py::test_create_request_matches_first_party_browser_capture_byte_for_byte (missing ignored capture fixture)",
+      "test_interaction_contract.py::test_first_dm_wraps_existing_function_once[douyin] (reproduced on ddd47dd)"
+    ],
+    "queue_write_gates": "78 passed",
+    "access_and_submissions": "55 passed",
+    "frontend": [
+      "npm run build:ui passed",
+      "node --check app/web/app.js passed",
+      "node tests/web_tiktok.cjs passed"
+    ],
+    "full_suite_initial": "47 failed, 1973 passed, 103 skipped, 103 subtests passed; not a green suite",
+    "baseline_full_suite": "41 failed, 1975 passed, 103 skipped, 107 subtests passed on isolated git archive of ddd47dd",
+    "candidate_only_resolution": [
+      "1 expected matrix row-count assertion updated from four to five platforms and passed",
+      "5 source-introspection failures resulted from source edits during the initial suite; all passed when rerun against stable final files"
+    ],
+    "baseline_failures": [
+      "FAILED tests/test_desktop_lifecycle.py::DesktopLifecycleTests::test_parent_loss_stops_child_and_duplicate_service_is_rejected",
+      "FAILED tests/test_desktop_ui.py::DesktopViewTests::test_failure_and_shutdown_are_distinct",
+      "FAILED tests/test_desktop_ui.py::DesktopViewTests::test_ready_hides_progress_and_keeps_address",
+      "FAILED tests/test_desktop_ui.py::DesktopViewTests::test_requested_layout_fits_default_size",
+      "FAILED tests/test_desktop_ui.py::DesktopViewTests::test_web_theme_and_primary_action",
+      "FAILED tests/test_douyin_im_response.py::test_dynamic_envelope_matches_first_party_browser_capture_byte_for_byte",
+      "FAILED tests/test_douyin_im_response.py::test_create_request_matches_first_party_browser_capture_byte_for_byte",
+      "FAILED tests/test_interaction_contract.py::test_first_dm_wraps_existing_function_once[douyin]",
+      "FAILED tests/test_interaction_drafts.py::test_same_user_many_comments_reply_and_dm_deduplicate_separately",
+      "FAILED tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[douyin-comments.reply_exact]",
+      "FAILED tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[xhs-dm.send_first]",
+      "FAILED tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[kuaishou-comments.reply_exact]",
+      "FAILED tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[shipinhao-comments.reply_exact]",
+      "FAILED tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[bilibili-comments.reply_exact]",
+      "FAILED tests/test_interaction_drafts.py::test_external_binding_changes_invalidate_review[canceled]",
+      "FAILED tests/test_interaction_drafts.py::test_risk_check_is_read_only_inside_review_transaction",
+      "FAILED tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[manual]",
+      "FAILED tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[hybrid]",
+      "FAILED tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[browser]",
+      "FAILED tests/test_interaction_ui_contract.py::test_interaction_ui_node - Asse...",
+      "FAILED tests/test_interaction_ui_contract.py::test_ui_projections_exact_source_counts_and_holds",
+      "FAILED tests/test_risk_api_gates.py::RiskApiGateTests::test_creator_check_default_contract_and_detailed_raw_error",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_optimizations.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_optimizations.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_submissions.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_submissions.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_appearance.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_appearance.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_engine_settings.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_engine_settings.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_monitor_intervals.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_monitor_intervals.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_content_provenance.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_content_provenance.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_watch_provenance.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_watch_provenance.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_preview.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_preview.cjs-America/New_York]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_douyin_dm.cjs-Asia/Shanghai]",
+      "FAILED tests/test_web_optimizations.py::test_ui_behavior_offline[web_douyin_dm.cjs-America/New_York]",
+      "FAILED tests/test_xhs_publish_resources.py::test_real_curl_streams_raw_body_without_account_cookies"
+    ],
+    "baseline_environment_notes": [
+      "System Node 14 lacks node:assert/strict; focused checks used installed Patchright Node 24",
+      "Node 24 still reproduces the legacy interaction UI text assertion mismatch on baseline",
+      "Two Douyin protobuf captures are ignored local files and were not copied from production data",
+      "No claim that existing full suite is green"
+    ],
+    "logs": "/media/zhike/TiPlus7100/xl/creatorhub-pr8-backup-20261114-213843/test-results",
+    "live_validation": "Not performed. No real comment, DM, publish, login or collection was executed."
+  }
+}

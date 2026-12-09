@@ -1,0 +1,79 @@
+{
+  "release": "PR8.2.1",
+  "recorded_at": "2026-11-16T09:32:21.333065+00:00",
+  "branch": "main",
+  "starting_head": "526d95409da0c83b23eef3937dd3259717d43be8",
+  "network": {
+    "active_tun_core": "DOVE dove-core, Mihomo Meta main-eb23163 (Apr 17 2026)",
+    "active_tun": "DOVE; policy route table 2022; unchanged",
+    "controller": "Existing local Unix socket; authenticated in memory; no public endpoint added",
+    "mixed_listener": "127.0.0.1:17897",
+    "tiktok_policy": "节点列表 (Selector)",
+    "selected_leaf": "美国原生节点7",
+    "selection": "Retained already-selected working leaf after five per-node TikTok HTTPS expected-200 probes. Shared group was not switched; no subscription/rule/TUN mutation.",
+    "url_test_group": "DOVE URLTest exists but is not the TikTok policy route; not repurposed.",
+    "other_core": "Existing verge-mihomo v1.19.13, localhost:7892; not used explicitly by CreatorHub and not changed.",
+    "service_ambient_proxy": false,
+    "browser_explicit_proxy": false,
+    "verified_routes": "Actual login Chromium TikTok/CDN and Google connections traversed selected DOVE chain; native read also returned HTTP 200.",
+    "automatic_failover": "No runtime IP rotation added. A dedicated TikTok policy would require separately agreed configuration if independent automatic selection is wanted."
+  },
+  "findings": {
+    "historical_timeout": "Original DOMContentLoaded timeout lacked request-level evidence; exact historical network cause remains unproven. Old exception path closed the browser and removed a new temporary Profile.",
+    "google_no_response": "Remote login view previously stayed attached to the TikTok parent, hiding OAuth popup; now follows only popups from the owned login task and restores parent on close.",
+    "popup_size": "Only TikTok OAuth windows resize to 90% of available screen, capped at 1100x900. Actual window resized to 1100x900; Google input, Next and footer all visible.",
+    "account_reopen": "TikTok homepage, gate allowance and hydrated matching-UID check added to existing open-browser route; no verified-login claim without matching identity."
+  },
+  "real_validation": {
+    "source": "Actual CreatorHub UI: platform accounts -> add TikTok -> local native browser -> existing transparent TUN",
+    "browser": "Headed Patchright Chromium 149 with persistent isolated Profile, existing browser binary",
+    "latest_document_http": 200,
+    "latest_document_response_ms": 1640,
+    "latest_domcontentloaded_ms": 3783,
+    "tiktok_login_visible": true,
+    "google_oauth_visible": true,
+    "google_user_confirmed": true,
+    "popup_resize_verified": {
+      "width": 1100,
+      "height": 900
+    },
+    "human_authentication": "Deferred by user: Google page normal; do not log in yet",
+    "authenticated_profile_persistence": "Not tested: human authentication deferred",
+    "own_account_profile_read": "Not tested: human authentication deferred",
+    "no_social_writes": true
+  },
+  "implementation": [
+    "One TikTok commit navigation with 15-second bound, then independent visible UI wait up to 12 seconds; no retry or IP switching.",
+    "Separate 15-minute manual login window; navigation timeout never counts as authentication.",
+    "Allowlisted bounded document/redirect/failure/console categories, final URL and readyState diagnostics without tokens/query values/page text.",
+    "Preserve TikTok cookies and Profile on reauthentication, failed login and timeout.",
+    "Reuse existing remote login view where available; its prior untracked implementation remains outside this commit."
+  ],
+  "tests": {
+    "final_tiktok_and_login_regression": "147 passed, 1 skipped (opt-in local CDP test), 1 deprecation warning",
+    "related_regression": "137 passed, 6 subtests passed earlier in this task; no unrelated platform execution logic changed afterwards",
+    "staged_source_isolation": "88 passed using index sources in memory, excluding original dirty tracked code",
+    "frontend": "npm run build:ui, node --check app/web/app.js, tests/web_tiktok.cjs passed",
+    "historical_failures": "Full suite not rerun; previous reported 41 baseline failures are not claimed fixed or counted as new."
+  },
+  "preservation": {
+    "original_dirty_tracked_files": 12,
+    "original_dirty_insertions": 390,
+    "original_dirty_deletions": 61,
+    "original_untracked_files_preserved": true,
+    "database_schema_migration": false,
+    "account_config_or_profile_deleted": false,
+    "proxy_config_changed": false,
+    "new_worktree_or_backup_directory": false,
+    "push": false
+  },
+  "files": [
+    "app/browser/login.py",
+    "app/browser/tiktok_login.py",
+    "app/main.py",
+    "app/platforms/tiktok/gates.py",
+    "app/web/app.js",
+    "tests/test_tiktok_login_navigation.py"
+  ],
+  "service_health": 200
+}

@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "fbe2015d93ee5da2f625f2bfdd4a80396d45789d",
+  "manual_entry_fix_commit": "5be15c450a51ff7f0db2de6ea6d7725750fdaab8",
+  "integration": {
+    "method": "fast-forward main from ddd47dd through fbe2015 to 5be15c4; stash apply --index restored original tracked changes without conflict",
+    "preserved_stash": "f4d1b4a64b68a5de9e903716d6fc5bec629e41fa",
+    "three_way_preflight": "6 overlapping files clean; resulting file hashes matched preflight",
+    "new_worktrees": 0,
+    "new_backup_directories": 0,
+    "push_or_upstream_merge": false
+  },
+  "upstream": {
+    "sha": "50510ea6c674264fccee1f90b0705ca84657f3c3",
+    "object_present": true,
+    "ancestor_of_main_or_pr8": false,
+    "role": "selective source reference, not a missing runtime dependency"
+  },
+  "service": {
+    "original_pid": 340105,
+    "original_parent_pid": 340093,
+    "current_pid": 3771660,
+    "cwd": "/media/zhike/TiPlus7100/xl/creatorhub",
+    "command": ".venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18000",
+    "configuration": "original config.yaml unchanged; original process environment reused",
+    "database": "data/creatorhub.db",
+    "profiles": "data/profiles",
+    "health_http": 200,
+    "health_status": "ok",
+    "stop": "SIGTERM stopped listener but SSE/background connections held shutdown; SIGINT sent only to confirmed CreatorHub PID to finish shutdown"
+  },
+  "directories": {
+    "creatorhub": "active main checkout, application code and existing database/config/profile resources",
+    "creatorhub-pr8-tiktok": "existing registered pr8/tiktok-web worktree",
+    "creatorhub-runtime": "non-Git PR7 Android device locks, images, QEMU/ADB and diagnostics; not the Web service source",
+    "creatorhub-tmp": "non-Git temporary directories including ADB log; not a running application copy",
+    "pr7_preserved": [
+      {
+        "path": ".worktrees/pr7-android",
+        "branch": "pr7/android-preflight",
+        "head": "ddd47dd9ad101be1887d3e9f41daf4ed78351f67"
+      },
+      {
+        "path": ".worktrees/pr7-android-20261111-1616",
+        "branch": "fix/redroid-fcntl-applied",
+        "head": "597e3dca94cd6275ff754876d2bdbb54f5edf6a3"
+      }
+    ]
+  },
+  "cause": "18000 served main/ddd47dd plus local changes, whereas TikTok existed only in the separate PR8 worktree; live HTML lacked its tab and /api/tiktok/status returned 404. PR8 also default-disabled manual login/read.",
+  "capabilities": {
+    "platform_visible": true,
+    "manual_login_enabled": true,
+    "manual_reads_enabled": true,
+    "writes_enabled": false,
+    "automatic_monitor_download_publish_reply_dm_enabled": false,
+    "account_verified": false,
+    "login_view": "new TikTok login page attaches to the existing optional task-scoped login preview"
+  },
+  "database_review": {
+    "pr8_schema_changes": false,
+    "missing_model_columns": {},
+    "quick_check_before": "ok",
+    "quick_check_after": "ok",
+    "active_monitors_and_rules": 0,
+    "pending_or_running_write_tasks": 0,
+    "new_tiktok_accounts": 0
+  },
+  "live_browser": {
+    "hub_title": "我的内容 · TikTok | CreatorHub",
+    "platform_visible": true,
+    "manual_login_enabled": true,
+    "login_start_http": 200,
+    "task_id": "185a9085871146e18b53001a7b5aeebe",
+    "start_status": "opening",
+    "login_status_text": "出错: Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://www.tiktok.com/ Call log: - navigating to \"https://www.tiktok.com/\", waiting until \"domcontentloaded\"",
+    "page_errors": [],
+    "new_browser_profiles": {}
+  },
+  "network_limit": {
+    "direct": "ERR_CONNECTION_CLOSED navigating https://www.tiktok.com/",
+    "proxy_pool_count": 0,
+    "existing_local_proxy": "127.0.0.1:7892 TLS connection also failed",
+    "result": "UI and request launch verified; authenticated login/profile binding and collection remain unverified; failed temporary login cleaned up; no production account browser or profile overwritten"
+  },
+  "tests": {
+    "isolated_tiktok": "32 passed",
+    "integrated_required_regressions": "114 passed, 4 subtests passed",
+    "safety_regressions_log": "artifacts/pr801-safety-tests.txt",
+    "frontend_build": "npm run build:ui passed",
+    "ui_routing": "node tests/web_tiktok.cjs passed",
+    "live_ui": "localhost:18000/#hub opened in Chromium; TikTok selected; login chosen from Add account menu; HTTP 200; no page JavaScript errors",
+    "historical_baseline": "PR8 baseline run had 41 full-suite failures (old assertions, missing local protobuf fixtures and Node environment); full suite not rerun during this integration",
+    "real_writes": false,
+    "safety_regressions": "82 passed"
+  },
+  "pr8_1": [
+    "Provide working TikTok egress and validate authenticated login, profile identity and manual works/comments using an authorized account",
+    "Implement exact work/comment ID reply and verified DM recipient/conversation binding",
+    "Reuse current review, queue, deduplication and submission evidence/reconciliation; only enable capabilities after account-specific verification"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "theme": "light",
+  "density": "comfortable",
+  "platform": "douyin",
+  "timestamp": "2026-11-07T02:35:41.436Z",
+  "timezone": "Asia/Shanghai",
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "viewport": {
+    "width": 600,
+    "height": 960
+  },
+  "browser": "149.0.7827.55",
+  "fixture": "tests/fixtures/interactions-api.js"
+}

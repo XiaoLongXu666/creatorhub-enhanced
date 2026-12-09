@@ -1,0 +1,200 @@
+{
+  "release": "PR8.2",
+  "recorded_at": "2026-11-16T03:53:10.259443+00:00",
+  "branch": "main",
+  "starting_head": "e709465dcea78263c5f5eca871919d2b194c585d",
+  "upstream": {
+    "repository": "https://github.com/3441293738/creatorhub",
+    "guide": "https://3441293738.github.io/creatorhub/guide/tiktok/",
+    "fetched_main_head": "50510ea6c674264fccee1f90b0705ca84657f3c3",
+    "previous_reference_same": true,
+    "strategy": "Selective source port; no merge or upgrade. Native signer/client and upstream offline tests reused; existing PR1–7 models, queues, risk and account guards retained."
+  },
+  "cleanup": {
+    "removed": [
+      "../creatorhub-pr8-tiktok",
+      "../creatorhub-pr8-backup-20261114-213843"
+    ],
+    "allocated_bytes_before_removal": 252018688,
+    "released_approx_MiB": 240,
+    "method": "Clean, integrated worktree removed with git worktree remove. Ordinary backup removed only after checking manifests against main/stash; unique test evidence retained under existing artifacts directory.",
+    "retained": {
+      "../creatorhub-runtime": "Referenced by live PR7 ADB and manual Android preview processes (ADB 2113226; bwrap/python 2425164/2425165); no process stopped.",
+      "../creatorhub-tmp": "Referenced by the same processes and open stdout/stderr; not safe to delete."
+    },
+    "pr7_histories_preserved": true,
+    "new_worktrees_or_backup_directories": false
+  },
+  "network": {
+    "architecture": "Existing DOVE TUN, routing table 2022 via DOVE; separate existing mihomo proxy on 7892. CreatorHub proxy pool is empty, meaning no explicit pool proxy; host TUN still works.",
+    "probes": [
+      {
+        "route": "transparent_TUN",
+        "exit": 0,
+        "http_bytes": "200 401985",
+        "error": ""
+      },
+      {
+        "route": "service_environment",
+        "exit": 35,
+        "http_bytes": "000 0",
+        "error": "curl: (35) TLS connect error: error:00000000:lib(0)::reason(0)\n"
+      },
+      {
+        "route": "http_7892",
+        "exit": 35,
+        "http_bytes": "000 0",
+        "error": "curl: (35) TLS connect error: error:00000000:lib(0)::reason(0)\n"
+      },
+      {
+        "route": "http_7897",
+        "exit": 56,
+        "http_bytes": "000 0",
+        "error": "curl: (56) Recv failure: Connection reset by peer\n"
+      },
+      {
+        "route": "http_17897",
+        "exit": 0,
+        "http_bytes": "200 399528",
+        "error": ""
+      }
+    ],
+    "browser": {
+      "http": 200,
+      "title": "Log in | TikTok",
+      "login_url": true,
+      "login_text": true,
+      "authenticated": false
+    },
+    "native_http_transport": {
+      "native_transport_http": 200,
+      "bytes": 284837,
+      "trust_env": false,
+      "signed_collection_verified": false
+    },
+    "service": {
+      "old_pid": 3940307,
+      "pid": 3952002,
+      "cwd": "/media/zhike/TiPlus7100/xl/creatorhub",
+      "removed_environment_keys": [],
+      "health": 200
+    },
+    "fix": "Restart only verified CreatorHub uvicorn process, preserving environment except obsolete HTTP_PROXY/HTTPS_PROXY/ALL_PROXY. TikTok native client uses trust_env=False and identity.proxy: empty uses host route; explicit account proxy still authoritative. No proxy installation/config changes.",
+    "restart_guidance": "For future manual launches retain this proxy-clean environment; account-bound proxy settings and server TUN remain unchanged."
+  },
+  "implemented": [
+    "Independent keyword batch source in existing KeywordCollectionJob pipeline: bounded cursor pagination, repeated-cursor stop, per-job work deduplication, raw author identity and canonical URL retention, comments/replies and existing account lock/risk state machine.",
+    "Creator MonitorTarget: canonical profile/@handle parsing, active same-platform account binding, manual incremental scans, first-success historical backfill, existing filters and ContentRecord storage. Creation is paused and periodic scheduling rejects TikTok even if enabled is set out of band.",
+    "CommentWatch: single canonical video or recent creator works, manual scans, deduplication, bounded replies, UID/secUid/username/profile plus parent/root IDs and collection account retained. Errors remain partial/failure; first failed scan does not consume backfill.",
+    "Existing manual own-profile/own-works path retained; profile response validity and author ownership filter strengthened; empty valid response distinguished from rejection.",
+    "Read entry points integrated in existing UI; TikTok collection composer correctly named, creator source separate, automatic monitoring toggles and media downloads disabled.",
+    "Download context preparation preserves account-scoped cookies, UA, explicit proxy and referer for future use by existing downloader. No download executed or enabled."
+  ],
+  "live_verification": {
+    "ui": {
+      "page_errors": [],
+      "platform": "tiktok",
+      "nav": {
+        "collections": true,
+        "monitors": true,
+        "comments": true,
+        "accounts": true,
+        "hub": true
+      },
+      "status": {
+        "platform_visible": true,
+        "manual_login_enabled": true,
+        "manual_read_enabled": true,
+        "enabled": true,
+        "verified": false,
+        "writes_enabled": false,
+        "automatic_monitoring_enabled": false,
+        "downloads_enabled": false,
+        "read_mode": "native",
+        "scope": "login_profile_own_works_keyword_manual_monitors_comments"
+      },
+      "collection_defaults": {
+        "download_disabled": true,
+        "download_checked": false,
+        "source": "keyword"
+      },
+      "manual_login_menu_visible": true
+    },
+    "protection": {
+      "config_unchanged": true,
+      "accounts_count_unchanged": true,
+      "schema_unchanged": true,
+      "service_environment_http": "200",
+      "tiktok_accounts": 0
+    },
+    "authenticated_login": false,
+    "keyword_collection": false,
+    "creator_monitor": false,
+    "comments_and_replies": false,
+    "own_profile_and_works": false,
+    "reason": "No logged-in TikTok account (count 0). Login page/network success is not authenticated login. Requested operator login; no credentials provided and no signed collection or private account access fabricated. No real comments/DM/publishing/downloads/automatic monitoring performed."
+  },
+  "interaction_contract": {
+    "reusable": [
+      "CommentRef/UserRef exact IDs and source snapshot",
+      "InteractionIntent/Batch draft and review version/binding hashes",
+      "existing CommentTask/AccountActionTask queues and account operation lock/risk pacing",
+      "TaskSubmission idempotency and one-write claim",
+      "WriteOutcome not_submitted/submitted/confirmed/rejected/uncertain and reconciliation receipts"
+    ],
+    "prepared": "TikTok native comments.read capability recorded as IMPLEMENTED, not VERIFIED; browser read retained. Author UID/secUid/display/profile/root relation retained in existing common comment models; metadata survives save_read_state.",
+    "still_required": [
+      "TikTok live own-account identity and exact comment-ID/author association checks",
+      "TikTok adapter-specific reply locator, submit observation, result ID and association receipt",
+      "recipient identity resolve; explicit existing-conversation versus first-conversation support (unknown must not imply absent)",
+      "TikTok DM request/ack correlation and uncertain read-only reconciliation; no blind retry",
+      "Review per-account capability evidence before any separately authorized write release; current write gates remain closed"
+    ]
+  },
+  "remaining": {
+    "real_reads": "Complete manual login, then 1 keyword <=5 works, 1 creator, 1 video comment watch, replies and own-account ownership with media download off. Do not enable automatic monitoring.",
+    "downloads": "Verify CDN media using bound session/UA/referer and existing downloader before opening download gate.",
+    "publishing": "Official single-video publisher exists but is not transplanted/enabled; needs adapter to current PublishTask and real reviewed validation.",
+    "user_search": "Existing browser fetch_tiktok_users is available as source code, but no new UI or verified public user-search/interaction capability is claimed."
+  },
+  "tests": {
+    "tiktok_final": "69 passed (offline, mocks; real browser blocked by conftest)",
+    "related_regression": "434 passed, 13 failed, 6 subtests passed; all 13 failures reproduced on original dirty-source Git snapshot without checkout",
+    "baseline_subset": "201 passed, 13 failed",
+    "introduced_failures": [],
+    "historical_failure_ids": [
+      "tests/test_interaction_contract.py::test_first_dm_wraps_existing_function_once[douyin]",
+      "tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[browser]",
+      "tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[hybrid]",
+      "tests/test_interaction_drafts.py::test_approval_honors_configured_transport_no_implicit_switch[manual]",
+      "tests/test_interaction_drafts.py::test_external_binding_changes_invalidate_review[canceled]",
+      "tests/test_interaction_drafts.py::test_risk_check_is_read_only_inside_review_transaction",
+      "tests/test_interaction_drafts.py::test_same_user_many_comments_reply_and_dm_deduplicate_separately",
+      "tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[bilibili-comments.reply_exact]",
+      "tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[douyin-comments.reply_exact]",
+      "tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[kuaishou-comments.reply_exact]",
+      "tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[shipinhao-comments.reply_exact]",
+      "tests/test_interaction_drafts.py::test_unverified_restricted_unsupported_capabilities_cannot_approve[xhs-dm.send_first]",
+      "tests/test_risk_api_gates.py::RiskApiGateTests::test_creator_check_default_contract_and_detailed_raw_error"
+    ],
+    "full_suite": "Not rerun; user-supplied 41 historical full-suite failures are not claimed as this run or new regressions.",
+    "frontend": "build:ui passed using Patchright Node 24; node syntax check, web_tiktok.cjs and web_monitor_intervals.cjs passed; actual browser UI zero JS errors.",
+    "frontend_known_failure": "web_interactions.cjs expects 审核通过（未发送） but current source says 审核通过; both app/web/interactions.js and test file are unchanged from starting snapshot."
+  },
+  "preservation": {
+    "original_dirty_snapshot": "refs/pr82/preexisting = 9de9c49613103e09ea379d03fd73a18c0b389018",
+    "original_stash_retained": true,
+    "original_tracked_dirty_delta": "12 files, 390 insertions and 61 deletions remain unstaged exactly as before; overlapping feature changes staged via three-way blob merge with reverse reconstruction proof. Existing untracked files not committed.",
+    "database_migration": "No model/schema changes, destructive migrations or manual DB updates; schema hash/config hash/account count unchanged after restart.",
+    "push": false
+  },
+  "evidence_files": [
+    "artifacts/pr82-tiktok-tests.log",
+    "artifacts/pr82-regression-final.log",
+    "artifacts/pr82-baseline.log",
+    "artifacts/pr82-baseline-comparison.json",
+    "artifacts/pr82-network.json",
+    "artifacts/pr82-live-ui.json",
+    "artifacts/pr82-tiktok-ui.png"
+  ]
+}

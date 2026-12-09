@@ -1,0 +1,72 @@
+{
+  "release": "CreatorHub Douyin UI pilot phase 1",
+  "date": "2026-11-21",
+  "starting_head": "e00792961",
+  "scope": "Existing Douyin comment management and the three existing comment-source / interaction dialogs; no platform execution or data-model changes.",
+  "architecture": {
+    "source": "app/web/index.html and legacy app.js/interactions.js with frontend/workbench.jsx React portals via CreatorHubBridge",
+    "css_order": [
+      "index.html inline CSS",
+      "appearance.css",
+      "workbench.css",
+      "douyin-engagement.css"
+    ],
+    "isolation": "Explicit .dy-engagement surface classes; route chrome only when platform=douyin and tab=comments. No root/body palette tokens. Existing login controls and unrelated panels keep their inherited theme.",
+    "data": "Summary mirrors existing rendered comment-filter-count and interaction-watch-hint; no new API calls or simulated production data.",
+    "earth_asset_source": "Embedded WebP from chaoshu_ui_visual_standard_v1_1.html, used only in the hero.",
+    "business_handlers": "app/web/app.js, interactions.js and submissions.js unchanged by this work."
+  },
+  "files": [
+    "frontend/douyin-engagement.jsx",
+    "frontend/workbench.jsx",
+    "app/web/douyin-engagement.css",
+    "app/web/douyin-earth.webp",
+    "app/web/index.html",
+    "app/web/workbench.js",
+    "preview/build_preview.py",
+    "tests/test_douyin_ui_browser.py",
+    "docs/douyin-ui-pilot.json"
+  ],
+  "validation": {
+    "build": "npm run build:ui, node --check app/web/workbench.js, git diff --check passed",
+    "browser": "Existing project Chromium 1228 via Patchright; isolated static preview with external network blocked. Existing fixture assumes system Chrome, so runner removed the channel argument without changing test assertions.",
+    "pilot": "13 passed: widths 1440/1100/860/600/375/320, 812x375 landscape, editor scroll and footer visibility, both themes and densities, other-platform/login style equivalence, AI/review/batch confirmation/version-error flows.",
+    "existing_browser": "23 passed; 3 additional preexisting failures reproduced with HEAD workbench.js and no pilot stylesheet. 8 historical theme-equality cases excluded because the pilot deliberately differs from the repost dialog; replaced with explicit pilot isolation coverage.",
+    "existing_browser_failures": [
+      "test_interaction_ai_partial_failure_manual_buffer_and_review: PR5 fixture lacks review_eligible",
+      "test_interaction_network_edit_ai_success_reject_and_platform_clear: PR5 fixture lacks review_eligible and expects earlier status wording",
+      "test_interaction_restricted_and_dm_same_author_dedup: older capability restriction expectation"
+    ],
+    "node": "web_submissions.cjs, web_task_queue_drafts.cjs, web_tiktok.cjs passed using project Node 22.23.4.",
+    "backend": "181 passed, 1 failed across test_interaction_contract.py, test_interaction_reliability.py, test_access_and_submissions.py. Unchanged existing failure: test_first_dm_wraps_existing_function_once[douyin], uncertain versus not_submitted.",
+    "earlier_contract_check": "test_interaction_ui_contract.py has 2 existing failures: web_interactions.cjs expects older 审核通过（未发送） wording; projection expects blocked=3 but receives 0. Initial system Node was too old; rerun with project Node exposed the stale assertion. No assertions or business code changed to mask failures.",
+    "preview_fixture_extension": "New pilot test locally supplies current review_eligible/editable fields, and intercepts batch release with a simulated 409. No real execution.",
+    "full_historical_suite": "Not run."
+  },
+  "deployment": {
+    "url": "http://127.0.0.1:18000/#comments",
+    "entry": "抖音 → 评论监控 → 评论记录",
+    "health": 200,
+    "css": 200,
+    "earth": 200,
+    "real_page_errors": [],
+    "real_non_get_requests": 0,
+    "restart": false,
+    "reason": "Running service reads HTML and static assets from the existing checkout; actual browser confirmed the new pilot. Existing process retained.",
+    "screenshots": [
+      "artifacts/douyin-ui-live-desktop.png",
+      "artifacts/douyin-ui-live-table.png",
+      "artifacts/douyin-ui-comments-1440.png",
+      "artifacts/douyin-ui-editor-375.png",
+      "artifacts/douyin-ui-batch-confirmation-375.png"
+    ]
+  },
+  "protection": {
+    "preexisting_files_preserved": 22,
+    "verification": "SHA256 unchanged; index.html compared after removing only the new stylesheet link. Only the stylesheet-link hunk of index.html is staged.",
+    "database_proxy_profile_platform_logic_modified": false,
+    "real_sends": false,
+    "new_worktree_or_backup": false,
+    "github_push": false
+  }
+}

@@ -1,0 +1,650 @@
+[
+  {
+    "id": "douyin-light-comfortable-1440x960-task-review",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/douyin-light-comfortable-1440x960-task-review.png",
+    "styles": "styles/douyin-light-comfortable-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "021571af32b3a83bed21629c810be2c913dfe1121a9f598c9250dd3e4cb9a834"
+  },
+  {
+    "id": "douyin-light-comfortable-1440x960-draft-editor",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/douyin-light-comfortable-1440x960-draft-editor.png",
+    "styles": "styles/douyin-light-comfortable-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "fbec137a6a8cbf731cc6eca25f07e0c983b69baebe5eb09627ae074967b86cf1"
+  },
+  {
+    "id": "douyin-light-comfortable-1440x960-work-comments",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/douyin-light-comfortable-1440x960-work-comments.png",
+    "styles": "styles/douyin-light-comfortable-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "c9985b2db57adc34b09dd0c1fee007033b55cd3c8bce7b292ab5fbebd6e6a1f2"
+  },
+  {
+    "id": "douyin-light-comfortable-1440x960-dm",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/douyin-light-comfortable-1440x960-dm.png",
+    "styles": "styles/douyin-light-comfortable-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "58abe6b94b4052051447076600ba7318e71a52bf87287baf55f083cd1e3074be"
+  },
+  {
+    "id": "douyin-light-compact-1440x960-task-review",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/douyin-light-compact-1440x960-task-review.png",
+    "styles": "styles/douyin-light-compact-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "1cd02eb52a7acced61c59658b2bcd6d4ea233ca387300f88384cfd7cac485ce0"
+  },
+  {
+    "id": "douyin-light-compact-1440x960-draft-editor",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/douyin-light-compact-1440x960-draft-editor.png",
+    "styles": "styles/douyin-light-compact-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "24c6019d9765fedd8f71a3d37939c6b3e45567296dacf0c577ed6bd10d1f0333"
+  },
+  {
+    "id": "douyin-light-compact-1440x960-work-comments",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/douyin-light-compact-1440x960-work-comments.png",
+    "styles": "styles/douyin-light-compact-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "928eb70fe9641087ad4d953244745d3d056a29744781c8905526bd198c01adbe"
+  },
+  {
+    "id": "douyin-light-compact-1440x960-dm",
+    "platform": "douyin",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/douyin-light-compact-1440x960-dm.png",
+    "styles": "styles/douyin-light-compact-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "5f5a8e450ae707f4bdb6c0bf1754e2fd95fdb403961ef587d54730ff9557aa4f"
+  },
+  {
+    "id": "douyin-dark-comfortable-1440x960-task-review",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/douyin-dark-comfortable-1440x960-task-review.png",
+    "styles": "styles/douyin-dark-comfortable-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "2c268fe40ab7779179a38b160877e365a043c88bac94b98b1cac5174d2abac7d"
+  },
+  {
+    "id": "douyin-dark-comfortable-1440x960-draft-editor",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/douyin-dark-comfortable-1440x960-draft-editor.png",
+    "styles": "styles/douyin-dark-comfortable-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "13111e08c3371de20a289bfaec8173298a4937b821fbce957cb9e4ed39dbd34f"
+  },
+  {
+    "id": "douyin-dark-comfortable-1440x960-work-comments",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/douyin-dark-comfortable-1440x960-work-comments.png",
+    "styles": "styles/douyin-dark-comfortable-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "d641182c8077a42c8a1da7a8b31bd3d2b61ab01fee9bee26d9e5b4a9600a48ce"
+  },
+  {
+    "id": "douyin-dark-comfortable-1440x960-dm",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/douyin-dark-comfortable-1440x960-dm.png",
+    "styles": "styles/douyin-dark-comfortable-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "668d7f6e0ea4797f1096062591a258c63ac3fd17db4458b9ca3cda5145554173"
+  },
+  {
+    "id": "douyin-dark-compact-1440x960-task-review",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/douyin-dark-compact-1440x960-task-review.png",
+    "styles": "styles/douyin-dark-compact-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "05654b9a40bdb6b59cb504257164859c196f803e98f16157768676498c404a69"
+  },
+  {
+    "id": "douyin-dark-compact-1440x960-draft-editor",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/douyin-dark-compact-1440x960-draft-editor.png",
+    "styles": "styles/douyin-dark-compact-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "8b8ae3c20b47ea82417e2fd29878608e6a4bf7b7927e03ed06fc8d648931a5c4"
+  },
+  {
+    "id": "douyin-dark-compact-1440x960-work-comments",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/douyin-dark-compact-1440x960-work-comments.png",
+    "styles": "styles/douyin-dark-compact-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "b3eb4c949d7ff66c02cceda804f6f800c89f799c696c1e2d6a06e73a5cfe1dc0"
+  },
+  {
+    "id": "douyin-dark-compact-1440x960-dm",
+    "platform": "douyin",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/douyin-dark-compact-1440x960-dm.png",
+    "styles": "styles/douyin-dark-compact-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "a0100ee807c7ae38676ad61694fb3ffc250a20a70ba94e0e192b973d6470279f"
+  },
+  {
+    "id": "xhs-light-comfortable-1440x960-task-review",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/xhs-light-comfortable-1440x960-task-review.png",
+    "styles": "styles/xhs-light-comfortable-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "1111ecd800d8258626067b9b5515e9fac6f7fa458a369aa2ccbea6572f998b95"
+  },
+  {
+    "id": "xhs-light-comfortable-1440x960-draft-editor",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/xhs-light-comfortable-1440x960-draft-editor.png",
+    "styles": "styles/xhs-light-comfortable-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "a4da66d0e02fda98aa485182b1f4166830c919b169e5d3bfe75543c3ed26df8e"
+  },
+  {
+    "id": "xhs-light-comfortable-1440x960-work-comments",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/xhs-light-comfortable-1440x960-work-comments.png",
+    "styles": "styles/xhs-light-comfortable-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "456d9fa1457e527527114e8524e2bd16045bc9286baffebcff3d5d28471cd3b8"
+  },
+  {
+    "id": "xhs-light-comfortable-1440x960-dm",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/xhs-light-comfortable-1440x960-dm.png",
+    "styles": "styles/xhs-light-comfortable-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "58cf936fa1f325c2c9b3d0343deee2eb6e46e8f2d2dd03f3e8e93edb8f6c8a18"
+  },
+  {
+    "id": "xhs-light-comfortable-1440x960-dm-draft-editor",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm-draft-editor",
+    "image": "screenshots/xhs-light-comfortable-1440x960-dm-draft-editor.png",
+    "styles": "styles/xhs-light-comfortable-1440x960-dm-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "b41fbc2693d2248312da19aef661026bb5794742bacc3cfb7f2131058276598e"
+  },
+  {
+    "id": "xhs-light-compact-1440x960-task-review",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/xhs-light-compact-1440x960-task-review.png",
+    "styles": "styles/xhs-light-compact-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "f5fdc9c9933ba68debbd22578c3206925523cf1c501e234dcec378e5915a576e"
+  },
+  {
+    "id": "xhs-light-compact-1440x960-draft-editor",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/xhs-light-compact-1440x960-draft-editor.png",
+    "styles": "styles/xhs-light-compact-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "205fea4acd1a35273a3664427b0af273ef63377a6ea62f9e364ae9815da92c90"
+  },
+  {
+    "id": "xhs-light-compact-1440x960-work-comments",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/xhs-light-compact-1440x960-work-comments.png",
+    "styles": "styles/xhs-light-compact-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "9a34bae5cbc1f39611a819d59f6b79d9914549b95bad1d4527bf853e9bf0be85"
+  },
+  {
+    "id": "xhs-light-compact-1440x960-dm",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/xhs-light-compact-1440x960-dm.png",
+    "styles": "styles/xhs-light-compact-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "59d1a8f791cb1f08782c0c42d6511f6c031d25e58f56306662d72269968d07a7"
+  },
+  {
+    "id": "xhs-light-compact-1440x960-dm-draft-editor",
+    "platform": "xhs",
+    "theme": "light",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm-draft-editor",
+    "image": "screenshots/xhs-light-compact-1440x960-dm-draft-editor.png",
+    "styles": "styles/xhs-light-compact-1440x960-dm-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "b2b02183ee1be439671aa0fe4737798aa575a832a42cf16b44e41c03ea23c7aa"
+  },
+  {
+    "id": "xhs-dark-comfortable-1440x960-task-review",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/xhs-dark-comfortable-1440x960-task-review.png",
+    "styles": "styles/xhs-dark-comfortable-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "895c09a83ad0b0369a0b7bc812e44e45a13a56378287787f145f3a93d8bc2759"
+  },
+  {
+    "id": "xhs-dark-comfortable-1440x960-draft-editor",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/xhs-dark-comfortable-1440x960-draft-editor.png",
+    "styles": "styles/xhs-dark-comfortable-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "b669769060a1e8ee2ccdee5725fd5df44e038cd3870b3e5f54ccde2784f89bed"
+  },
+  {
+    "id": "xhs-dark-comfortable-1440x960-work-comments",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/xhs-dark-comfortable-1440x960-work-comments.png",
+    "styles": "styles/xhs-dark-comfortable-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "f4b79667bab8f4a6e3effb7c212bdc6d0d8ec70289bfc9e36efd198960141359"
+  },
+  {
+    "id": "xhs-dark-comfortable-1440x960-dm",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/xhs-dark-comfortable-1440x960-dm.png",
+    "styles": "styles/xhs-dark-comfortable-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "17ed338818a40f220e7568d59fc13f9910b1fe68e88333492c4d25de42264510"
+  },
+  {
+    "id": "xhs-dark-comfortable-1440x960-dm-draft-editor",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "comfortable",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm-draft-editor",
+    "image": "screenshots/xhs-dark-comfortable-1440x960-dm-draft-editor.png",
+    "styles": "styles/xhs-dark-comfortable-1440x960-dm-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "ae48a27fe6b08f66ee5101d7c2b332c7e8b8542305e97779e0f3681762aa0a48"
+  },
+  {
+    "id": "xhs-dark-compact-1440x960-task-review",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "task-review",
+    "image": "screenshots/xhs-dark-compact-1440x960-task-review.png",
+    "styles": "styles/xhs-dark-compact-1440x960-task-review.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "da3067dcf12714ccc49b911441ad1bdf7eb82fdcb13192bf2eed6f2e52b7aef9"
+  },
+  {
+    "id": "xhs-dark-compact-1440x960-draft-editor",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "draft-editor",
+    "image": "screenshots/xhs-dark-compact-1440x960-draft-editor.png",
+    "styles": "styles/xhs-dark-compact-1440x960-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "7e5ef1fdfc01ebd0aaf1f87a8f4e7f371307e29ec1aedc44f6e98e1b1727d71d"
+  },
+  {
+    "id": "xhs-dark-compact-1440x960-work-comments",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "work-comments",
+    "image": "screenshots/xhs-dark-compact-1440x960-work-comments.png",
+    "styles": "styles/xhs-dark-compact-1440x960-work-comments.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "ef6d2cf154e0f1893d6841f27ff477588239373948f69445bb644bbf44fbf150"
+  },
+  {
+    "id": "xhs-dark-compact-1440x960-dm",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm",
+    "image": "screenshots/xhs-dark-compact-1440x960-dm.png",
+    "styles": "styles/xhs-dark-compact-1440x960-dm.json",
+    "full_page": true,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "7896780784f67cff4711851b9cedb278c383a0b81a1441abddebf05f073fe3f6"
+  },
+  {
+    "id": "xhs-dark-compact-1440x960-dm-draft-editor",
+    "platform": "xhs",
+    "theme": "dark",
+    "density": "compact",
+    "width": 1440,
+    "height": 960,
+    "scene": "dm-draft-editor",
+    "image": "screenshots/xhs-dark-compact-1440x960-dm-draft-editor.png",
+    "styles": "styles/xhs-dark-compact-1440x960-dm-draft-editor.json",
+    "full_page": false,
+    "horizontal_overflow": false,
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "sha256": "be0a1ee19f98265fb2d6825107a90c05150e17af967dde332a26d0018813a2f8"
+  }
+]

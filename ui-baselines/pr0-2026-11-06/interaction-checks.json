@@ -1,0 +1,226 @@
+[
+  {
+    "context": "douyin-light-comfortable-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "douyin-light-compact-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "douyin-dark-comfortable-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "douyin-dark-compact-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "xhs-light-comfortable-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "xhs-light-compact-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "xhs-dark-comfortable-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  {
+    "context": "xhs-dark-compact-1440x960",
+    "checks": [
+      "single selection",
+      "cancel causes no mock delete",
+      "page change retains selection",
+      "cross-page union",
+      "search clears selection",
+      "select all is page-local",
+      "failure retains selection",
+      "confirmed delete sends exact ids",
+      "success clears selection"
+    ],
+    "delete_payload": {
+      "ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  }
+]

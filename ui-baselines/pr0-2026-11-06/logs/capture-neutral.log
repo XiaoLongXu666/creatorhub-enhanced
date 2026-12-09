@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/media/zhike/TiPlus7100/xl/creatorhub/ui-baselines/pr0-2026-11-06/capture.py", line 267, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/media/zhike/TiPlus7100/xl/creatorhub/ui-baselines/pr0-2026-11-06/capture.py", line 229, in main
+    page.locator('.toast-close').first.click()
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/sync_api/_generated.py", line 17352, in click
+    self._sync(
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_sync_base.py", line 94, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_locator.py", line 136, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_frame.py", line 568, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py", line 52, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py", line 504, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+patchright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator(".toast-close").first
+    - locator resolved to <button type="button" aria-label="关闭提示" class="toast-close">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+

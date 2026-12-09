@@ -1,0 +1,1230 @@
+/usr/share/fonts/X11/Type1/a010013l.pfb: URW Gothic L
+/usr/share/fonts/X11/Type1/a010015l.pfb: URW Gothic L
+/usr/share/fonts/X11/Type1/a010033l.pfb: URW Gothic L
+/usr/share/fonts/X11/Type1/a010035l.pfb: URW Gothic L
+/usr/share/fonts/X11/Type1/b018012l.pfb: URW Bookman L
+/usr/share/fonts/X11/Type1/b018015l.pfb: URW Bookman L
+/usr/share/fonts/X11/Type1/b018032l.pfb: URW Bookman L
+/usr/share/fonts/X11/Type1/b018035l.pfb: URW Bookman L
+/usr/share/fonts/X11/Type1/c0419bt_.pfb: Courier 10 Pitch
+/usr/share/fonts/X11/Type1/c0582bt_.pfb: Courier 10 Pitch
+/usr/share/fonts/X11/Type1/c0583bt_.pfb: Courier 10 Pitch
+/usr/share/fonts/X11/Type1/c059013l.pfb: Century Schoolbook L
+/usr/share/fonts/X11/Type1/c059016l.pfb: Century Schoolbook L
+/usr/share/fonts/X11/Type1/c059033l.pfb: Century Schoolbook L
+/usr/share/fonts/X11/Type1/c059036l.pfb: Century Schoolbook L
+/usr/share/fonts/X11/Type1/c0611bt_.pfb: Courier 10 Pitch
+/usr/share/fonts/X11/Type1/c0632bt_.pfb: Bitstream Charter
+/usr/share/fonts/X11/Type1/c0633bt_.pfb: Bitstream Charter
+/usr/share/fonts/X11/Type1/c0648bt_.pfb: Bitstream Charter
+/usr/share/fonts/X11/Type1/c0649bt_.pfb: Bitstream Charter
+/usr/share/fonts/X11/Type1/d050000l.pfb: Dingbats
+/usr/share/fonts/X11/Type1/lmb10.pfb: LMRomanDemi10
+/usr/share/fonts/X11/Type1/lmbo10.pfb: LMRomanDemi10
+/usr/share/fonts/X11/Type1/lmbx10.pfb: LMRoman10
+/usr/share/fonts/X11/Type1/lmbxi10.pfb: LMRoman10
+/usr/share/fonts/X11/Type1/lmbxo10.pfb: LMRomanSlant10
+/usr/share/fonts/X11/Type1/lmcsc10.pfb: LMRomanCaps10
+/usr/share/fonts/X11/Type1/lmcsco10.pfb: LMRomanCaps10
+/usr/share/fonts/X11/Type1/lmdunh10.pfb: LMRomanDunh10
+/usr/share/fonts/X11/Type1/lmduno10.pfb: LMRomanDunh10
+/usr/share/fonts/X11/Type1/lmr10.pfb: LMRoman10
+/usr/share/fonts/X11/Type1/lmri10.pfb: LMRoman10
+/usr/share/fonts/X11/Type1/lmro10.pfb: LMRomanSlant10
+/usr/share/fonts/X11/Type1/lmss10.pfb: LMSans10
+/usr/share/fonts/X11/Type1/lmssbo10.pfb: LMSans10
+/usr/share/fonts/X11/Type1/lmssbx10.pfb: LMSans10
+/usr/share/fonts/X11/Type1/lmssdc10.pfb: LMSansDemiCond10
+/usr/share/fonts/X11/Type1/lmssdo10.pfb: LMSansDemiCond10
+/usr/share/fonts/X11/Type1/lmsso10.pfb: LMSans10
+/usr/share/fonts/X11/Type1/lmssq8.pfb: LMSansQuot8
+/usr/share/fonts/X11/Type1/lmssqbo8.pfb: LMSansQuot8
+/usr/share/fonts/X11/Type1/lmssqbx8.pfb: LMSansQuot8
+/usr/share/fonts/X11/Type1/lmssqo8.pfb: LMSansQuot8
+/usr/share/fonts/X11/Type1/lmtcsc10.pfb: LMMonoCaps10
+/usr/share/fonts/X11/Type1/lmtcso10.pfb: LMMonoCaps10
+/usr/share/fonts/X11/Type1/lmtk10.pfb: LMMonoLt10
+/usr/share/fonts/X11/Type1/lmtko10.pfb: LMMonoLt10
+/usr/share/fonts/X11/Type1/lmtl10.pfb: LMMonoLt10
+/usr/share/fonts/X11/Type1/lmtlc10.pfb: LMMonoLtCond10
+/usr/share/fonts/X11/Type1/lmtlco10.pfb: LMMonoLtCond10
+/usr/share/fonts/X11/Type1/lmtlo10.pfb: LMMonoLt10
+/usr/share/fonts/X11/Type1/lmtt10.pfb: LMMono10
+/usr/share/fonts/X11/Type1/lmtti10.pfb: LMMono10
+/usr/share/fonts/X11/Type1/lmtto10.pfb: LMMonoSlant10
+/usr/share/fonts/X11/Type1/lmu10.pfb: LMRomanUnsl10
+/usr/share/fonts/X11/Type1/lmvtk10.pfb: LMMonoPropLt10
+/usr/share/fonts/X11/Type1/lmvtko10.pfb: LMMonoPropLt10
+/usr/share/fonts/X11/Type1/lmvtl10.pfb: LMMonoPropLt10
+/usr/share/fonts/X11/Type1/lmvtlo10.pfb: LMMonoPropLt10
+/usr/share/fonts/X11/Type1/lmvtt10.pfb: LMMonoProp10
+/usr/share/fonts/X11/Type1/lmvtto10.pfb: LMMonoProp10
+/usr/share/fonts/X11/Type1/n019003l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019004l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019023l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019024l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019043l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019044l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019063l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n019064l.pfb: Nimbus Sans L
+/usr/share/fonts/X11/Type1/n021003l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/X11/Type1/n021004l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/X11/Type1/n021023l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/X11/Type1/n021024l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/X11/Type1/n022003l.pfb: Nimbus Mono L
+/usr/share/fonts/X11/Type1/n022004l.pfb: Nimbus Mono L
+/usr/share/fonts/X11/Type1/n022023l.pfb: Nimbus Mono L
+/usr/share/fonts/X11/Type1/n022024l.pfb: Nimbus Mono L
+/usr/share/fonts/X11/Type1/p052003l.pfb: URW Palladio L
+/usr/share/fonts/X11/Type1/p052004l.pfb: URW Palladio L
+/usr/share/fonts/X11/Type1/p052023l.pfb: URW Palladio L
+/usr/share/fonts/X11/Type1/p052024l.pfb: URW Palladio L
+/usr/share/fonts/X11/Type1/qagb.pfb: TeXGyreAdventor
+/usr/share/fonts/X11/Type1/qagbi.pfb: TeXGyreAdventor
+/usr/share/fonts/X11/Type1/qagr.pfb: TeXGyreAdventor
+/usr/share/fonts/X11/Type1/qagri.pfb: TeXGyreAdventor
+/usr/share/fonts/X11/Type1/qbkb.pfb: TeXGyreBonum
+/usr/share/fonts/X11/Type1/qbkbi.pfb: TeXGyreBonum
+/usr/share/fonts/X11/Type1/qbkr.pfb: TeXGyreBonum
+/usr/share/fonts/X11/Type1/qbkri.pfb: TeXGyreBonum
+/usr/share/fonts/X11/Type1/qcrb.pfb: TeXGyreCursor
+/usr/share/fonts/X11/Type1/qcrbi.pfb: TeXGyreCursor
+/usr/share/fonts/X11/Type1/qcrr.pfb: TeXGyreCursor
+/usr/share/fonts/X11/Type1/qcrri.pfb: TeXGyreCursor
+/usr/share/fonts/X11/Type1/qcsb.pfb: TeXGyreSchola
+/usr/share/fonts/X11/Type1/qcsbi.pfb: TeXGyreSchola
+/usr/share/fonts/X11/Type1/qcsr.pfb: TeXGyreSchola
+/usr/share/fonts/X11/Type1/qcsri.pfb: TeXGyreSchola
+/usr/share/fonts/X11/Type1/qhvb.pfb: TeXGyreHeros
+/usr/share/fonts/X11/Type1/qhvbi.pfb: TeXGyreHeros
+/usr/share/fonts/X11/Type1/qhvcb.pfb: TeXGyreHerosCondensed
+/usr/share/fonts/X11/Type1/qhvcbi.pfb: TeXGyreHerosCondensed
+/usr/share/fonts/X11/Type1/qhvcr.pfb: TeXGyreHerosCondensed
+/usr/share/fonts/X11/Type1/qhvcri.pfb: TeXGyreHerosCondensed
+/usr/share/fonts/X11/Type1/qhvr.pfb: TeXGyreHeros
+/usr/share/fonts/X11/Type1/qhvri.pfb: TeXGyreHeros
+/usr/share/fonts/X11/Type1/qplb.pfb: TeXGyrePagella
+/usr/share/fonts/X11/Type1/qplbi.pfb: TeXGyrePagella
+/usr/share/fonts/X11/Type1/qplr.pfb: TeXGyrePagella
+/usr/share/fonts/X11/Type1/qplri.pfb: TeXGyrePagella
+/usr/share/fonts/X11/Type1/qtmb.pfb: TeXGyreTermes
+/usr/share/fonts/X11/Type1/qtmbi.pfb: TeXGyreTermes
+/usr/share/fonts/X11/Type1/qtmr.pfb: TeXGyreTermes
+/usr/share/fonts/X11/Type1/qtmri.pfb: TeXGyreTermes
+/usr/share/fonts/X11/Type1/qzcmi.pfb: TeXGyreChorus
+/usr/share/fonts/X11/Type1/s050000l.pfb: Standard Symbols L
+/usr/share/fonts/X11/Type1/z003034l.pfb: URW Chancery L
+/usr/share/fonts/X11/misc/10x20-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/10x20.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/12x13ja.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/12x24.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/18x18ja.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/18x18ko.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/4x6-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/4x6.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/5x7-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/5x7.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/5x8-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/5x8.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x10-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x10.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x12-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x12.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13O-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x13O.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x9-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/6x9.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13O-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x13O.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x14-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x14.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x14B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/7x14B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13O-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x13O.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/8x16.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x15-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x15.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x15B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x15B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x18-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x18.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x18B-ISO8859-1.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/9x18B.pcf.gz: Fixed
+/usr/share/fonts/X11/misc/arabic24.pcf.gz: Newspaper
+/usr/share/fonts/X11/misc/clB6x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB6x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x13.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x14.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x16.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB8x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clB9x15.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clI6x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clI8x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR4x6.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR5x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR5x6.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR5x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x12-ISO8859-1.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x13.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x6.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR6x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR7x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR7x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR7x14.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR7x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x10.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x12.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x13.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x14.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x16.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR8x8.pcf.gz: Clean
+/usr/share/fonts/X11/misc/clR9x15.pcf.gz: Clean
+/usr/share/fonts/X11/misc/cu-alt12.pcf.gz: ClearlyU Alternate Glyphs
+/usr/share/fonts/X11/misc/cu-pua12.pcf.gz: ClearlyU PUA
+/usr/share/fonts/X11/misc/cu12.pcf.gz: ClearlyU
+/usr/share/fonts/X11/misc/cursor.pcf.gz: cursor.pcf
+/usr/share/fonts/X11/misc/deccurs.pcf.gz: deccurs.pcf
+/usr/share/fonts/X11/misc/decsess.pcf.gz: decsess.pcf
+/usr/share/fonts/X11/misc/micro.pcf.gz: micro.pcf
+/usr/share/fonts/fonts-go/Go-Bold-Italic.ttf: Go
+/usr/share/fonts/fonts-go/Go-Bold.ttf: Go
+/usr/share/fonts/fonts-go/Go-Italic.ttf: Go
+/usr/share/fonts/fonts-go/Go-Medium-Italic.ttf: Go Medium
+/usr/share/fonts/fonts-go/Go-Medium.ttf: Go Medium
+/usr/share/fonts/fonts-go/Go-Mono-Bold-Italic.ttf: Go Mono
+/usr/share/fonts/fonts-go/Go-Mono-Bold.ttf: Go Mono
+/usr/share/fonts/fonts-go/Go-Mono-Italic.ttf: Go Mono
+/usr/share/fonts/fonts-go/Go-Mono.ttf: Go Mono
+/usr/share/fonts/fonts-go/Go-Regular.ttf: Go
+/usr/share/fonts/fonts-go/Go-Smallcaps-Italic.ttf: Go Smallcaps
+/usr/share/fonts/fonts-go/Go-Smallcaps.ttf: Go Smallcaps
+/usr/share/fonts/opentype/artemisia/GFSArtemisia.otf: GFS Artemisia
+/usr/share/fonts/opentype/artemisia/GFSArtemisiaBold.otf: GFS Artemisia
+/usr/share/fonts/opentype/artemisia/GFSArtemisiaBoldIt.otf: GFS Artemisia,GFS Didot
+/usr/share/fonts/opentype/artemisia/GFSArtemisiaIt.otf: GFS Artemisia
+/usr/share/fonts/opentype/asana-math/Asana-Math.otf: Asana Math
+/usr/share/fonts/opentype/cabin/Cabin-Bold.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-BoldItalic.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-Italic.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-Medium.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-MediumItalic.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-Regular.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-SemiBold.otf: Cabin
+/usr/share/fonts/opentype/cabin/Cabin-SemiBoldItalic.otf: Cabin
+/usr/share/fonts/opentype/cantarell/Cantarell-Bold.otf: Cantarell
+/usr/share/fonts/opentype/cantarell/Cantarell-ExtraBold.otf: Cantarell,Cantarell Extra Bold
+/usr/share/fonts/opentype/cantarell/Cantarell-Light.otf: Cantarell,Cantarell Light
+/usr/share/fonts/opentype/cantarell/Cantarell-Regular.otf: Cantarell
+/usr/share/fonts/opentype/cantarell/Cantarell-Thin.otf: Cantarell,Cantarell Thin
+/usr/share/fonts/opentype/complutum/GFSPolyglot.otf: GFS Complutum
+/usr/share/fonts/opentype/didot/GFSDidot.otf: GFS Didot
+/usr/share/fonts/opentype/didot/GFSDidotBold.otf: GFS Didot,GFS Didot Rg
+/usr/share/fonts/opentype/didot/GFSDidotBoldItalic.otf: GFS Didot
+/usr/share/fonts/opentype/didot/GFSDidotItalic.otf: GFS Didot
+/usr/share/fonts/opentype/ebgaramond/EBGaramond-Initials.otf: EB Garamond Initials
+/usr/share/fonts/opentype/ebgaramond/EBGaramond-InitialsF1.otf: EB Garamond Initials Fill1
+/usr/share/fonts/opentype/ebgaramond/EBGaramond-InitialsF2.otf: EB Garamond Initials Fill2
+/usr/share/fonts/opentype/ebgaramond/EBGaramond08-Italic.otf: EB Garamond,EB Garamond 08
+/usr/share/fonts/opentype/ebgaramond/EBGaramond08-Regular.otf: EB Garamond,EB Garamond 08
+/usr/share/fonts/opentype/ebgaramond/EBGaramond12-AllSC.otf: EB Garamond 12 All SC
+/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Bold.otf: EB Garamond,EB Garamond 12
+/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Italic.otf: EB Garamond,EB Garamond 12
+/usr/share/fonts/opentype/ebgaramond/EBGaramond12-Regular.otf: EB Garamond,EB Garamond 12
+/usr/share/fonts/opentype/ebgaramond/EBGaramondSC08-Regular.otf: EB Garamond SC,EB Garamond SC 08
+/usr/share/fonts/opentype/ebgaramond/EBGaramondSC12-Regular.otf: EB Garamond SC,EB Garamond SC 12
+/usr/share/fonts/opentype/font-awesome/FontAwesome.otf: FontAwesome
+/usr/share/fonts/opentype/freefont/FreeMono.otf: FreeMono
+/usr/share/fonts/opentype/freefont/FreeMonoBold.otf: FreeMono
+/usr/share/fonts/opentype/freefont/FreeMonoBoldOblique.otf: FreeMono
+/usr/share/fonts/opentype/freefont/FreeMonoOblique.otf: FreeMono
+/usr/share/fonts/opentype/freefont/FreeSans.otf: FreeSans
+/usr/share/fonts/opentype/freefont/FreeSansBold.otf: FreeSans
+/usr/share/fonts/opentype/freefont/FreeSansBoldOblique.otf: FreeSans
+/usr/share/fonts/opentype/freefont/FreeSansOblique.otf: FreeSans
+/usr/share/fonts/opentype/freefont/FreeSerif.otf: FreeSerif
+/usr/share/fonts/opentype/freefont/FreeSerifBold.otf: FreeSerif
+/usr/share/fonts/opentype/freefont/FreeSerifBoldItalic.otf: FreeSerif
+/usr/share/fonts/opentype/freefont/FreeSerifItalic.otf: FreeSerif
+/usr/share/fonts/opentype/linux-libertine/LinBiolinum_K.otf: Linux Biolinum Keyboard O
+/usr/share/fonts/opentype/linux-libertine/LinBiolinum_R.otf: Linux Biolinum O
+/usr/share/fonts/opentype/linux-libertine/LinBiolinum_RB.otf: Linux Biolinum O
+/usr/share/fonts/opentype/linux-libertine/LinBiolinum_RI.otf: Linux Biolinum O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_DR.otf: Linux Libertine Display O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_I.otf: Linux Libertine Initials O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_M.otf: Linux Libertine Mono O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_R.otf: Linux Libertine O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_RB.otf: Linux Libertine O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_RBI.otf: Linux Libertine O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_RI.otf: Linux Libertine O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_RZ.otf: Linux Libertine O
+/usr/share/fonts/opentype/linux-libertine/LinLibertine_RZI.otf: Linux Libertine O
+/usr/share/fonts/opentype/lobster/lobster.otf: Lobster Two
+/usr/share/fonts/opentype/lobstertwo/LobsterTwo-Bold.otf: Lobster Two
+/usr/share/fonts/opentype/lobstertwo/LobsterTwo-BoldItalic.otf: Lobster Two
+/usr/share/fonts/opentype/lobstertwo/LobsterTwo-Italic.otf: Lobster Two
+/usr/share/fonts/opentype/lobstertwo/LobsterTwo-Regular.otf: Lobster Two
+/usr/share/fonts/opentype/malayalam/Chilanka-Regular.otf: Chilanka
+/usr/share/fonts/opentype/malayalam/Gayathri-Bold.otf: Gayathri
+/usr/share/fonts/opentype/malayalam/Gayathri-Regular.otf: Gayathri
+/usr/share/fonts/opentype/malayalam/Gayathri-Thin.otf: Gayathri,Gayathri Thin
+/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf: Manjari
+/usr/share/fonts/opentype/malayalam/Manjari-Regular.otf: Manjari
+/usr/share/fonts/opentype/malayalam/Manjari-Thin.otf: Manjari,Manjari Thin
+/usr/share/fonts/opentype/neohellenic/GFSNeohellenic.otf: GFS Neohellenic,GFS Neohellenic Rg
+/usr/share/fonts/opentype/neohellenic/GFSNeohellenicBold.otf: GFS Neohellenic,GFS Neohellenic Rg
+/usr/share/fonts/opentype/neohellenic/GFSNeohellenicBoldIt.otf: GFS Neohellenic,GFS Neohellenic Rg
+/usr/share/fonts/opentype/neohellenic/GFSNeohellenicIt.otf: GFS Neohellenic,GFS Neohellenic Rg
+/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc: Noto Sans CJK HK,Noto Sans CJK HK Black
+/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc: Noto Sans CJK JP,Noto Sans CJK JP Black
+/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc: Noto Sans CJK KR,Noto Sans CJK KR Black
+/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc: Noto Sans CJK SC,Noto Sans CJK SC Black
+/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc: Noto Sans CJK TC,Noto Sans CJK TC Black
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans CJK HK
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans CJK JP
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans CJK KR
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans CJK SC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans CJK TC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans Mono CJK HK
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans Mono CJK JP
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans Mono CJK KR
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans Mono CJK SC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc: Noto Sans Mono CJK TC
+/usr/share/fonts/opentype/noto/NotoSansCJK-DemiLight.ttc: Noto Sans CJK HK,Noto Sans CJK HK DemiLight
+/usr/share/fonts/opentype/noto/NotoSansCJK-DemiLight.ttc: Noto Sans CJK JP,Noto Sans CJK JP DemiLight
+/usr/share/fonts/opentype/noto/NotoSansCJK-DemiLight.ttc: Noto Sans CJK KR,Noto Sans CJK KR DemiLight
+/usr/share/fonts/opentype/noto/NotoSansCJK-DemiLight.ttc: Noto Sans CJK SC,Noto Sans CJK SC DemiLight
+/usr/share/fonts/opentype/noto/NotoSansCJK-DemiLight.ttc: Noto Sans CJK TC,Noto Sans CJK TC DemiLight
+/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc: Noto Sans CJK HK,Noto Sans CJK HK Light
+/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc: Noto Sans CJK JP,Noto Sans CJK JP Light
+/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc: Noto Sans CJK KR,Noto Sans CJK KR Light
+/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc: Noto Sans CJK SC,Noto Sans CJK SC Light
+/usr/share/fonts/opentype/noto/NotoSansCJK-Light.ttc: Noto Sans CJK TC,Noto Sans CJK TC Light
+/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc: Noto Sans CJK HK,Noto Sans CJK HK Medium
+/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc: Noto Sans CJK JP,Noto Sans CJK JP Medium
+/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc: Noto Sans CJK KR,Noto Sans CJK KR Medium
+/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc: Noto Sans CJK SC,Noto Sans CJK SC Medium
+/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc: Noto Sans CJK TC,Noto Sans CJK TC Medium
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans CJK HK
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans CJK JP
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans CJK KR
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans CJK SC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans CJK TC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans Mono CJK HK
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans Mono CJK JP
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans Mono CJK KR
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans Mono CJK SC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc: Noto Sans Mono CJK TC
+/usr/share/fonts/opentype/noto/NotoSansCJK-Thin.ttc: Noto Sans CJK HK,Noto Sans CJK HK Thin
+/usr/share/fonts/opentype/noto/NotoSansCJK-Thin.ttc: Noto Sans CJK JP,Noto Sans CJK JP Thin
+/usr/share/fonts/opentype/noto/NotoSansCJK-Thin.ttc: Noto Sans CJK KR,Noto Sans CJK KR Thin
+/usr/share/fonts/opentype/noto/NotoSansCJK-Thin.ttc: Noto Sans CJK SC,Noto Sans CJK SC Thin
+/usr/share/fonts/opentype/noto/NotoSansCJK-Thin.ttc: Noto Sans CJK TC,Noto Sans CJK TC Thin
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc: Noto Serif CJK HK,Noto Serif CJK HK Black
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc: Noto Serif CJK JP,Noto Serif CJK JP Black
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc: Noto Serif CJK KR,Noto Serif CJK KR Black
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc: Noto Serif CJK SC,Noto Serif CJK SC Black
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc: Noto Serif CJK TC,Noto Serif CJK TC Black
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc: Noto Serif CJK HK
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc: Noto Serif CJK JP
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc: Noto Serif CJK KR
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc: Noto Serif CJK SC
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc: Noto Serif CJK TC
+/usr/share/fonts/opentype/noto/NotoSerifCJK-ExtraLight.ttc: Noto Serif CJK HK,Noto Serif CJK HK ExtraLight
+/usr/share/fonts/opentype/noto/NotoSerifCJK-ExtraLight.ttc: Noto Serif CJK JP,Noto Serif CJK JP ExtraLight
+/usr/share/fonts/opentype/noto/NotoSerifCJK-ExtraLight.ttc: Noto Serif CJK KR,Noto Serif CJK KR ExtraLight
+/usr/share/fonts/opentype/noto/NotoSerifCJK-ExtraLight.ttc: Noto Serif CJK SC,Noto Serif CJK SC ExtraLight
+/usr/share/fonts/opentype/noto/NotoSerifCJK-ExtraLight.ttc: Noto Serif CJK TC,Noto Serif CJK TC ExtraLight
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Light.ttc: Noto Serif CJK HK,Noto Serif CJK HK Light
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Light.ttc: Noto Serif CJK JP,Noto Serif CJK JP Light
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Light.ttc: Noto Serif CJK KR,Noto Serif CJK KR Light
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Light.ttc: Noto Serif CJK SC,Noto Serif CJK SC Light
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Light.ttc: Noto Serif CJK TC,Noto Serif CJK TC Light
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc: Noto Serif CJK HK,Noto Serif CJK HK Medium
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc: Noto Serif CJK JP,Noto Serif CJK JP Medium
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc: Noto Serif CJK KR,Noto Serif CJK KR Medium
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc: Noto Serif CJK SC,Noto Serif CJK SC Medium
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc: Noto Serif CJK TC,Noto Serif CJK TC Medium
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc: Noto Serif CJK HK
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc: Noto Serif CJK JP
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc: Noto Serif CJK KR
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc: Noto Serif CJK SC
+/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc: Noto Serif CJK TC
+/usr/share/fonts/opentype/noto/NotoSerifCJK-SemiBold.ttc: Noto Serif CJK HK,Noto Serif CJK HK SemiBold
+/usr/share/fonts/opentype/noto/NotoSerifCJK-SemiBold.ttc: Noto Serif CJK JP,Noto Serif CJK JP SemiBold
+/usr/share/fonts/opentype/noto/NotoSerifCJK-SemiBold.ttc: Noto Serif CJK KR,Noto Serif CJK KR SemiBold
+/usr/share/fonts/opentype/noto/NotoSerifCJK-SemiBold.ttc: Noto Serif CJK SC,Noto Serif CJK SC SemiBold
+/usr/share/fonts/opentype/noto/NotoSerifCJK-SemiBold.ttc: Noto Serif CJK TC,Noto Serif CJK TC SemiBold
+/usr/share/fonts/opentype/olga/GFSOlga.otf: GFS Olga
+/usr/share/fonts/opentype/porson/GFSPorson.otf: GFS Porson
+/usr/share/fonts/opentype/solomos/GFSSolomos.otf: GFS Solomos
+/usr/share/fonts/opentype/stix-word/STIX-Bold.otf: STIX
+/usr/share/fonts/opentype/stix-word/STIX-BoldItalic.otf: STIX
+/usr/share/fonts/opentype/stix-word/STIX-Italic.otf: STIX
+/usr/share/fonts/opentype/stix-word/STIX-Regular.otf: STIX
+/usr/share/fonts/opentype/stix-word/STIXMath-Regular.otf: STIX Math
+/usr/share/fonts/opentype/stix/STIXGeneral-Bold.otf: STIXGeneral
+/usr/share/fonts/opentype/stix/STIXGeneral-BoldItalic.otf: STIXGeneral
+/usr/share/fonts/opentype/stix/STIXGeneral-Italic.otf: STIXGeneral
+/usr/share/fonts/opentype/stix/STIXGeneral-Regular.otf: STIXGeneral
+/usr/share/fonts/opentype/stix/STIXIntegralsD-Bold.otf: STIXIntegralsD
+/usr/share/fonts/opentype/stix/STIXIntegralsD-Regular.otf: STIXIntegralsD
+/usr/share/fonts/opentype/stix/STIXIntegralsSm-Bold.otf: STIXIntegralsSm
+/usr/share/fonts/opentype/stix/STIXIntegralsSm-Regular.otf: STIXIntegralsSm
+/usr/share/fonts/opentype/stix/STIXIntegralsUp-Bold.otf: STIXIntegralsUp
+/usr/share/fonts/opentype/stix/STIXIntegralsUp-Regular.otf: STIXIntegralsUp
+/usr/share/fonts/opentype/stix/STIXIntegralsUpD-Bold.otf: STIXIntegralsUpD
+/usr/share/fonts/opentype/stix/STIXIntegralsUpD-Regular.otf: STIXIntegralsUpD
+/usr/share/fonts/opentype/stix/STIXIntegralsUpSm-Bold.otf: STIXIntegralsUpSm
+/usr/share/fonts/opentype/stix/STIXIntegralsUpSm-Regular.otf: STIXIntegralsUpSm
+/usr/share/fonts/opentype/stix/STIXNonUnicode-Bold.otf: STIXNonUnicode
+/usr/share/fonts/opentype/stix/STIXNonUnicode-BoldItalic.otf: STIXNonUnicode
+/usr/share/fonts/opentype/stix/STIXNonUnicode-Italic.otf: STIXNonUnicode
+/usr/share/fonts/opentype/stix/STIXNonUnicode-Regular.otf: STIXNonUnicode
+/usr/share/fonts/opentype/stix/STIXSizeFiveSym-Regular.otf: STIXSizeFiveSym
+/usr/share/fonts/opentype/stix/STIXSizeFourSym-Bold.otf: STIXSizeFourSym
+/usr/share/fonts/opentype/stix/STIXSizeFourSym-Regular.otf: STIXSizeFourSym
+/usr/share/fonts/opentype/stix/STIXSizeOneSym-Bold.otf: STIXSizeOneSym
+/usr/share/fonts/opentype/stix/STIXSizeOneSym-Regular.otf: STIXSizeOneSym
+/usr/share/fonts/opentype/stix/STIXSizeThreeSym-Bold.otf: STIXSizeThreeSym
+/usr/share/fonts/opentype/stix/STIXSizeThreeSym-Regular.otf: STIXSizeThreeSym
+/usr/share/fonts/opentype/stix/STIXSizeTwoSym-Bold.otf: STIXSizeTwoSym
+/usr/share/fonts/opentype/stix/STIXSizeTwoSym-Regular.otf: STIXSizeTwoSym
+/usr/share/fonts/opentype/stix/STIXVariants-Bold.otf: STIXVariants
+/usr/share/fonts/opentype/stix/STIXVariants-Regular.otf: STIXVariants
+/usr/share/fonts/opentype/urw-base35/C059-BdIta.otf: C059
+/usr/share/fonts/opentype/urw-base35/C059-Bold.otf: C059
+/usr/share/fonts/opentype/urw-base35/C059-Italic.otf: C059
+/usr/share/fonts/opentype/urw-base35/C059-Roman.otf: C059
+/usr/share/fonts/opentype/urw-base35/D050000L.otf: D050000L
+/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf: Nimbus Mono PS
+/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-BoldItalic.otf: Nimbus Mono PS
+/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf: Nimbus Mono PS
+/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf: Nimbus Mono PS
+/usr/share/fonts/opentype/urw-base35/NimbusRoman-Bold.otf: Nimbus Roman
+/usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf: Nimbus Roman
+/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf: Nimbus Roman
+/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf: Nimbus Roman
+/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf: Nimbus Sans
+/usr/share/fonts/opentype/urw-base35/NimbusSans-BoldItalic.otf: Nimbus Sans
+/usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf: Nimbus Sans
+/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf: Nimbus Sans
+/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf: Nimbus Sans Narrow
+/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-BoldOblique.otf: Nimbus Sans Narrow
+/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Oblique.otf: Nimbus Sans Narrow
+/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf: Nimbus Sans Narrow
+/usr/share/fonts/opentype/urw-base35/P052-Bold.otf: P052
+/usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf: P052
+/usr/share/fonts/opentype/urw-base35/P052-Italic.otf: P052
+/usr/share/fonts/opentype/urw-base35/P052-Roman.otf: P052
+/usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf: Standard Symbols PS
+/usr/share/fonts/opentype/urw-base35/URWBookman-Demi.otf: URW Bookman
+/usr/share/fonts/opentype/urw-base35/URWBookman-DemiItalic.otf: URW Bookman
+/usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf: URW Bookman
+/usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf: URW Bookman
+/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf: URW Gothic
+/usr/share/fonts/opentype/urw-base35/URWGothic-BookOblique.otf: URW Gothic
+/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf: URW Gothic
+/usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf: URW Gothic
+/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf: Z003
+/usr/share/fonts/truetype/Gargi/Gargi.ttf: Gargi,गार्गी
+/usr/share/fonts/truetype/Gubbi/Gubbi.ttf: Gubbi
+/usr/share/fonts/truetype/Nakula/nakula.ttf: Nakula
+/usr/share/fonts/truetype/Navilu/Navilu.ttf: Navilu
+/usr/share/fonts/truetype/Sahadeva/sahadeva.ttf: Sahadeva
+/usr/share/fonts/truetype/Sarai/Sarai.ttf: Sarai
+/usr/share/fonts/truetype/abyssinica/AbyssinicaSIL-Regular.ttf: Abyssinica SIL
+/usr/share/fonts/truetype/adf/AccanthisADFStd-Bold.otf: Accanthis ADF Std
+/usr/share/fonts/truetype/adf/AccanthisADFStd-BoldItalic.otf: Accanthis ADF Std
+/usr/share/fonts/truetype/adf/AccanthisADFStd-Italic.otf: Accanthis ADF Std
+/usr/share/fonts/truetype/adf/AccanthisADFStd-Regular.otf: Accanthis ADF Std
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo2-Bold.otf: Accanthis ADF Std No2
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo2-BoldItalic.otf: Accanthis ADF Std No2
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo2-Italic.otf: Accanthis ADF Std No2
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo2-Regular.otf: Accanthis ADF Std No2
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo3-Bold.otf: Accanthis ADF Std No3
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo3-BoldItalic.otf: Accanthis ADF Std No3
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo3-Italic.otf: Accanthis ADF Std No3
+/usr/share/fonts/truetype/adf/AccanthisADFStdNo3-Regular.otf: Accanthis ADF Std No3
+/usr/share/fonts/truetype/adf/BerenisADFPro-Bold.otf: Berenis ADF Pro
+/usr/share/fonts/truetype/adf/BerenisADFPro-BoldItalic.otf: Berenis ADF Pro
+/usr/share/fonts/truetype/adf/BerenisADFPro-Italic.otf: Berenis ADF Pro
+/usr/share/fonts/truetype/adf/BerenisADFPro-Regular.otf: Berenis ADF Pro
+/usr/share/fonts/truetype/adf/BerenisADFProMath-Regular.otf: Berenis ADF Pro Math
+/usr/share/fonts/truetype/adf/GilliusADF-Bold.otf: Gillius ADF
+/usr/share/fonts/truetype/adf/GilliusADF-BoldCond.otf: Gillius ADF,Gillius ADF Cond
+/usr/share/fonts/truetype/adf/GilliusADF-BoldCondItalic.otf: Gillius ADF,Gillius ADF Cond
+/usr/share/fonts/truetype/adf/GilliusADF-BoldItalic.otf: Gillius ADF
+/usr/share/fonts/truetype/adf/GilliusADF-Cond.otf: Gillius ADF,Gillius ADF Cond
+/usr/share/fonts/truetype/adf/GilliusADF-CondItalic.otf: Gillius ADF,Gillius ADF Cond
+/usr/share/fonts/truetype/adf/GilliusADF-Italic.otf: Gillius ADF
+/usr/share/fonts/truetype/adf/GilliusADF-Regular.otf: Gillius ADF
+/usr/share/fonts/truetype/adf/GilliusADFNo2-Bold.otf: Gillius ADF No2
+/usr/share/fonts/truetype/adf/GilliusADFNo2-BoldCond.otf: Gillius ADF No2,Gillius ADF No2 Cond
+/usr/share/fonts/truetype/adf/GilliusADFNo2-BoldCondItalic.otf: Gillius ADF No2,Gillius ADF No2 Cond
+/usr/share/fonts/truetype/adf/GilliusADFNo2-BoldItalic.otf: Gillius ADF No2
+/usr/share/fonts/truetype/adf/GilliusADFNo2-Cond.otf: Gillius ADF No2,Gillius ADF No2 Cond
+/usr/share/fonts/truetype/adf/GilliusADFNo2-CondItalic.otf: Gillius ADF No2,Gillius ADF No2 Cond
+/usr/share/fonts/truetype/adf/GilliusADFNo2-Italic.otf: Gillius ADF No2
+/usr/share/fonts/truetype/adf/GilliusADFNo2-Regular.otf: Gillius ADF No2
+/usr/share/fonts/truetype/adf/UniversalisADFStd-Bold.otf: Universalis ADF Std
+/usr/share/fonts/truetype/adf/UniversalisADFStd-BoldCond.otf: Universalis ADF Std,Universalis ADF Std cond
+/usr/share/fonts/truetype/adf/UniversalisADFStd-BoldCondIt.otf: Universalis ADF Std,Universalis ADF Std Cond
+/usr/share/fonts/truetype/adf/UniversalisADFStd-BoldItalic.otf: Universalis ADF Std
+/usr/share/fonts/truetype/adf/UniversalisADFStd-Cond.otf: Universalis ADF Std,Universalis ADF Std Cond
+/usr/share/fonts/truetype/adf/UniversalisADFStd-CondItalic.otf: Universalis ADF Std,Universalis ADF Std Cond
+/usr/share/fonts/truetype/adf/UniversalisADFStd-Italic.otf: Universalis ADF Std
+/usr/share/fonts/truetype/adf/UniversalisADFStd-Regular.otf: Universalis ADF Std
+/usr/share/fonts/truetype/arphic/ukai.ttc: AR PL UKai CN
+/usr/share/fonts/truetype/arphic/ukai.ttc: AR PL UKai HK
+/usr/share/fonts/truetype/arphic/ukai.ttc: AR PL UKai TW
+/usr/share/fonts/truetype/arphic/ukai.ttc: AR PL UKai TW MBE
+/usr/share/fonts/truetype/arphic/uming.ttc: AR PL UMing CN
+/usr/share/fonts/truetype/arphic/uming.ttc: AR PL UMing HK
+/usr/share/fonts/truetype/arphic/uming.ttc: AR PL UMing TW
+/usr/share/fonts/truetype/arphic/uming.ttc: AR PL UMing TW MBE
+/usr/share/fonts/truetype/baskerville/GFSBaskerville.otf: GFS Baskerville
+/usr/share/fonts/truetype/charis/CharisSIL-Bold.ttf: Charis SIL
+/usr/share/fonts/truetype/charis/CharisSIL-BoldItalic.ttf: Charis SIL
+/usr/share/fonts/truetype/charis/CharisSIL-Italic.ttf: Charis SIL
+/usr/share/fonts/truetype/charis/CharisSIL-Regular.ttf: Charis SIL
+/usr/share/fonts/truetype/comfortaa/Comfortaa-Bold.ttf: Comfortaa
+/usr/share/fonts/truetype/comfortaa/Comfortaa-Light.ttf: Comfortaa,Comfortaa Light
+/usr/share/fonts/truetype/comfortaa/Comfortaa-Regular.ttf: Comfortaa
+/usr/share/fonts/truetype/croscore/Arimo-Bold.ttf: Arimo
+/usr/share/fonts/truetype/croscore/Arimo-BoldItalic.ttf: Arimo
+/usr/share/fonts/truetype/croscore/Arimo-Italic.ttf: Arimo
+/usr/share/fonts/truetype/croscore/Arimo-Regular.ttf: Arimo
+/usr/share/fonts/truetype/croscore/Cousine-Bold.ttf: Cousine
+/usr/share/fonts/truetype/croscore/Cousine-BoldItalic.ttf: Cousine
+/usr/share/fonts/truetype/croscore/Cousine-Italic.ttf: Cousine
+/usr/share/fonts/truetype/croscore/Cousine-Regular.ttf: Cousine
+/usr/share/fonts/truetype/croscore/Tinos-Bold.ttf: Tinos
+/usr/share/fonts/truetype/croscore/Tinos-BoldItalic.ttf: Tinos
+/usr/share/fonts/truetype/croscore/Tinos-Italic.ttf: Tinos
+/usr/share/fonts/truetype/croscore/Tinos-Regular.ttf: Tinos
+/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf: Caladea
+/usr/share/fonts/truetype/crosextra/Caladea-BoldItalic.ttf: Caladea
+/usr/share/fonts/truetype/crosextra/Caladea-Italic.ttf: Caladea
+/usr/share/fonts/truetype/crosextra/Caladea-Regular.ttf: Caladea
+/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf: Carlito
+/usr/share/fonts/truetype/crosextra/Carlito-BoldItalic.ttf: Carlito
+/usr/share/fonts/truetype/crosextra/Carlito-Italic.ttf: Carlito
+/usr/share/fonts/truetype/crosextra/Carlito-Regular.ttf: Carlito
+/usr/share/fonts/truetype/dejavu/DejaVuMathTeXGyre.ttf: DejaVu Math TeX Gyre
+/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf: DejaVu Sans
+/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf: DejaVu Sans
+/usr/share/fonts/truetype/dejavu/DejaVuSans-ExtraLight.ttf: DejaVu Sans,DejaVu Sans Light
+/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf: DejaVu Sans
+/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf: DejaVu Sans
+/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf: DejaVu Sans,DejaVu Sans Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-BoldOblique.ttf: DejaVu Sans,DejaVu Sans Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Oblique.ttf: DejaVu Sans,DejaVu Sans Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf: DejaVu Sans,DejaVu Sans Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf: DejaVu Sans Mono
+/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf: DejaVu Sans Mono
+/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf: DejaVu Sans Mono
+/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf: DejaVu Sans Mono
+/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf: DejaVu Serif
+/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf: DejaVu Serif
+/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf: DejaVu Serif
+/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf: DejaVu Serif
+/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf: DejaVu Serif,DejaVu Serif Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf: DejaVu Serif,DejaVu Serif Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Italic.ttf: DejaVu Serif,DejaVu Serif Condensed
+/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed.ttf: DejaVu Serif,DejaVu Serif Condensed
+/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf: Droid Sans Fallback
+/usr/share/fonts/truetype/ebgaramond/EBGaramond-Initials.ttf: EB Garamond Initials
+/usr/share/fonts/truetype/ebgaramond/EBGaramond-InitialsF1.ttf: EB Garamond Initials Fill1
+/usr/share/fonts/truetype/ebgaramond/EBGaramond-InitialsF2.ttf: EB Garamond Initials Fill2
+/usr/share/fonts/truetype/ebgaramond/EBGaramond08-Italic.ttf: EB Garamond,EB Garamond 08
+/usr/share/fonts/truetype/ebgaramond/EBGaramond08-Regular.ttf: EB Garamond,EB Garamond 08
+/usr/share/fonts/truetype/ebgaramond/EBGaramond12-AllSC.ttf: EB Garamond 12 All SC
+/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Bold.ttf: EB Garamond,EB Garamond 12
+/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Italic.ttf: EB Garamond,EB Garamond 12
+/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf: EB Garamond,EB Garamond 12
+/usr/share/fonts/truetype/ebgaramond/EBGaramondSC08-Regular.ttf: EB Garamond SC,EB Garamond SC 08
+/usr/share/fonts/truetype/ebgaramond/EBGaramondSC12-Regular.ttf: EB Garamond SC,EB Garamond SC 12
+/usr/share/fonts/truetype/font-awesome/fontawesome-webfont.ttf: FontAwesome
+/usr/share/fonts/truetype/fonts-beng-extra/Ani.ttf: Ani,অনি
+/usr/share/fonts/truetype/fonts-beng-extra/JamrulNormal.ttf: Jamrul
+/usr/share/fonts/truetype/fonts-beng-extra/LikhanNormal.ttf: Likhan
+/usr/share/fonts/truetype/fonts-beng-extra/MitraMono.ttf: Mitra
+/usr/share/fonts/truetype/fonts-beng-extra/Mukti.ttf: Mukti,মুক্তি
+/usr/share/fonts/truetype/fonts-beng-extra/Muktibold.ttf: Mukti,মুক্তি
+/usr/share/fonts/truetype/fonts-deva-extra/chandas1-2.ttf: Chandas
+/usr/share/fonts/truetype/fonts-deva-extra/kalimati.ttf: Kalimati,नालिमाटी
+/usr/share/fonts/truetype/fonts-deva-extra/samanata.ttf: Samanata
+/usr/share/fonts/truetype/fonts-gujr-extra/Rekha.ttf: Rekha
+/usr/share/fonts/truetype/fonts-gujr-extra/aakar-medium.ttf: aakar
+/usr/share/fonts/truetype/fonts-gujr-extra/padmaa-Bold.1.1.ttf: padmaa\-Bold.1.1,padmaa,padmmaa
+/usr/share/fonts/truetype/fonts-gujr-extra/padmaa-Medium-0.5.ttf: padmaa,padmmaa
+/usr/share/fonts/truetype/fonts-gujr-extra/padmaa.ttf: padmaa,padmmaa
+/usr/share/fonts/truetype/fonts-guru-extra/Saab.ttf: Saab
+/usr/share/fonts/truetype/fonts-kalapi/Kalapi.ttf: Kalapi
+/usr/share/fonts/truetype/fonts-orya-extra/utkal.ttf: ori1Uni,utkal
+/usr/share/fonts/truetype/fonts-telu-extra/Pothana2000.ttf: Pothana2000
+/usr/share/fonts/truetype/fonts-telu-extra/vemana2000.ttf: Vemana2000
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Bold.ttf: Rasa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Light.ttf: Rasa,Rasa Light
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Medium.ttf: Rasa,Rasa Medium
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Regular.ttf: Rasa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-SemiBold.ttf: Rasa,Rasa SemiBold
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Bold.ttf: Yrsa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-BoldItalic.ttf: Yrsa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Italic.ttf: Yrsa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Light.ttf: Yrsa,Yrsa Light
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-LightItalic.ttf: Yrsa,Yrsa Light
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Medium.ttf: Yrsa,Yrsa Medium
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-MediumItalic.ttf: Yrsa,Yrsa Medium
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Regular.ttf: Yrsa
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-SemiBold.ttf: Yrsa,Yrsa SemiBold
+/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-SemiBoldItalic.ttf: Yrsa,Yrsa SemiBold
+/usr/share/fonts/truetype/freefont/FreeMono.ttf: FreeMono
+/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf: FreeMono
+/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf: FreeMono
+/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf: FreeMono
+/usr/share/fonts/truetype/freefont/FreeSans.ttf: FreeSans
+/usr/share/fonts/truetype/freefont/FreeSansBold.ttf: FreeSans
+/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf: FreeSans
+/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf: FreeSans
+/usr/share/fonts/truetype/freefont/FreeSerif.ttf: FreeSerif
+/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf: FreeSerif
+/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf: FreeSerif
+/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf: FreeSerif
+/usr/share/fonts/truetype/gentium-basic/GenBasB.ttf: Gentium Basic
+/usr/share/fonts/truetype/gentium-basic/GenBasBI.ttf: Gentium Basic
+/usr/share/fonts/truetype/gentium-basic/GenBasI.ttf: Gentium Basic
+/usr/share/fonts/truetype/gentium-basic/GenBasR.ttf: Gentium Basic
+/usr/share/fonts/truetype/gentium-basic/GenBkBasB.ttf: Gentium Book Basic
+/usr/share/fonts/truetype/gentium-basic/GenBkBasBI.ttf: Gentium Book Basic
+/usr/share/fonts/truetype/gentium-basic/GenBkBasI.ttf: Gentium Book Basic
+/usr/share/fonts/truetype/gentium-basic/GenBkBasR.ttf: Gentium Book Basic
+/usr/share/fonts/truetype/gentium/Gentium-I.ttf: Gentium
+/usr/share/fonts/truetype/gentium/Gentium-R.ttf: Gentium
+/usr/share/fonts/truetype/gentium/GentiumAlt-I.ttf: GentiumAlt
+/usr/share/fonts/truetype/gentium/GentiumAlt-R.ttf: GentiumAlt
+/usr/share/fonts/truetype/gentiumplus-compact/GentiumPlusCompact-I.ttf: Gentium Plus Compact
+/usr/share/fonts/truetype/gentiumplus-compact/GentiumPlusCompact-R.ttf: Gentium Plus Compact
+/usr/share/fonts/truetype/gentiumplus/GentiumBookPlus-Bold.ttf: Gentium Book Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumBookPlus-BoldItalic.ttf: Gentium Book Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumBookPlus-Italic.ttf: Gentium Book Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumBookPlus-Regular.ttf: Gentium Book Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumPlus-Bold.ttf: Gentium Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumPlus-BoldItalic.ttf: Gentium Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumPlus-Italic.ttf: Gentium Plus
+/usr/share/fonts/truetype/gentiumplus/GentiumPlus-Regular.ttf: Gentium Plus
+/usr/share/fonts/truetype/junicode/FoulisGreek.ttf: FoulisGreek
+/usr/share/fonts/truetype/junicode/Junicode-Bold.ttf: Junicode
+/usr/share/fonts/truetype/junicode/Junicode-BoldItalic.ttf: Junicode
+/usr/share/fonts/truetype/junicode/Junicode-Italic.ttf: Junicode
+/usr/share/fonts/truetype/junicode/Junicode.ttf: Junicode
+/usr/share/fonts/truetype/kacst-one/KacstOne-Bold.ttf: KacstOne
+/usr/share/fonts/truetype/kacst-one/KacstOne.ttf: KacstOne
+/usr/share/fonts/truetype/kacst/KacstArt.ttf: KacstArt
+/usr/share/fonts/truetype/kacst/KacstBook.ttf: KacstBook
+/usr/share/fonts/truetype/kacst/KacstDecorative.ttf: KacstDecorative
+/usr/share/fonts/truetype/kacst/KacstDigital.ttf: KacstDigital
+/usr/share/fonts/truetype/kacst/KacstFarsi.ttf: KacstFarsi
+/usr/share/fonts/truetype/kacst/KacstLetter.ttf: KacstLetter
+/usr/share/fonts/truetype/kacst/KacstNaskh.ttf: KacstNaskh
+/usr/share/fonts/truetype/kacst/KacstOffice.ttf: KacstOffice
+/usr/share/fonts/truetype/kacst/KacstPen.ttf: KacstPen
+/usr/share/fonts/truetype/kacst/KacstPoster.ttf: KacstPoster
+/usr/share/fonts/truetype/kacst/KacstQurn.ttf: KacstQurn
+/usr/share/fonts/truetype/kacst/KacstScreen.ttf: KacstScreen
+/usr/share/fonts/truetype/kacst/KacstTitle.ttf: KacstTitle
+/usr/share/fonts/truetype/kacst/KacstTitleL.ttf: KacstTitleL
+/usr/share/fonts/truetype/kacst/mry_KacstQurn.ttf: mry_KacstQurn
+/usr/share/fonts/truetype/lao/Phetsarath_OT.ttf: Phetsarath OT
+/usr/share/fonts/truetype/lato/Lato-Black.ttf: Lato,Lato Black
+/usr/share/fonts/truetype/lato/Lato-BlackItalic.ttf: Lato,Lato Black
+/usr/share/fonts/truetype/lato/Lato-Bold.ttf: Lato
+/usr/share/fonts/truetype/lato/Lato-BoldItalic.ttf: Lato
+/usr/share/fonts/truetype/lato/Lato-Hairline.ttf: Lato,Lato Hairline
+/usr/share/fonts/truetype/lato/Lato-HairlineItalic.ttf: Lato,Lato Hairline
+/usr/share/fonts/truetype/lato/Lato-Heavy.ttf: Lato,Lato Heavy
+/usr/share/fonts/truetype/lato/Lato-HeavyItalic.ttf: Lato,Lato Heavy
+/usr/share/fonts/truetype/lato/Lato-Italic.ttf: Lato
+/usr/share/fonts/truetype/lato/Lato-Light.ttf: Lato,Lato Light
+/usr/share/fonts/truetype/lato/Lato-LightItalic.ttf: Lato,Lato Light
+/usr/share/fonts/truetype/lato/Lato-Medium.ttf: Lato,Lato Medium
+/usr/share/fonts/truetype/lato/Lato-MediumItalic.ttf: Lato,Lato Medium
+/usr/share/fonts/truetype/lato/Lato-Regular.ttf: Lato
+/usr/share/fonts/truetype/lato/Lato-Semibold.ttf: Lato,Lato Semibold
+/usr/share/fonts/truetype/lato/Lato-SemiboldItalic.ttf: Lato,Lato Semibold
+/usr/share/fonts/truetype/lato/Lato-Thin.ttf: Lato,Lato Thin
+/usr/share/fonts/truetype/lato/Lato-ThinItalic.ttf: Lato,Lato Thin
+/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf: Liberation Sans Narrow
+/usr/share/fonts/truetype/liberation/LiberationSansNarrow-BoldItalic.ttf: Liberation Sans Narrow
+/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Italic.ttf: Liberation Sans Narrow
+/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Regular.ttf: Liberation Sans Narrow
+/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation2/LiberationMono-Bold.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation2/LiberationMono-BoldItalic.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation2/LiberationMono-Italic.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation2/LiberationMono-Regular.ttf: Liberation Mono
+/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation2/LiberationSans-BoldItalic.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation2/LiberationSans-Italic.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf: Liberation Sans
+/usr/share/fonts/truetype/liberation2/LiberationSerif-Bold.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation2/LiberationSerif-BoldItalic.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation2/LiberationSerif-Italic.ttf: Liberation Serif
+/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf: Liberation Serif
+/usr/share/fonts/truetype/libreoffice/opens___.ttf: OpenSymbol
+/usr/share/fonts/truetype/lohit-assamese/Lohit-Assamese.ttf: Lohit Assamese
+/usr/share/fonts/truetype/lohit-bengali/Lohit-Bengali.ttf: Lohit Bengali
+/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf: Lohit Devanagari
+/usr/share/fonts/truetype/lohit-gujarati/Lohit-Gujarati.ttf: Lohit Gujarati
+/usr/share/fonts/truetype/lohit-kannada/Lohit-Kannada.ttf: Lohit Kannada
+/usr/share/fonts/truetype/lohit-malayalam/Lohit-Malayalam.ttf: Lohit Malayalam
+/usr/share/fonts/truetype/lohit-oriya/Lohit-Odia.ttf: Lohit Odia
+/usr/share/fonts/truetype/lohit-punjabi/Lohit-Gurmukhi.ttf: Lohit Gurmukhi
+/usr/share/fonts/truetype/lohit-tamil-classical/Lohit-Tamil-Classical.ttf: Lohit Tamil Classical
+/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf: Lohit Tamil
+/usr/share/fonts/truetype/lohit-telugu/Lohit-Telugu.ttf: Lohit Telugu
+/usr/share/fonts/truetype/malayalam/AnjaliOldLipi-Regular.ttf: AnjaliOldLipi
+/usr/share/fonts/truetype/malayalam/Dyuthi-Regular.ttf: Dyuthi
+/usr/share/fonts/truetype/malayalam/Karumbi-Regular.ttf: Karumbi
+/usr/share/fonts/truetype/malayalam/Keraleeyam-Regular.ttf: Keraleeyam
+/usr/share/fonts/truetype/malayalam/Meera-Regular.ttf: Meera
+/usr/share/fonts/truetype/malayalam/Rachana-Bold.ttf: Rachana
+/usr/share/fonts/truetype/malayalam/Rachana-Regular.ttf: Rachana
+/usr/share/fonts/truetype/malayalam/RaghuMalayalamSans-Regular.ttf: RaghuMalayalamSans
+/usr/share/fonts/truetype/malayalam/Suruma.ttf: Suruma
+/usr/share/fonts/truetype/malayalam/Uroob-Regular.ttf: Uroob
+/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Noto Color Emoji
+/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf: Noto Kufi Arabic
+/usr/share/fonts/truetype/noto/NotoKufiArabic-Regular.ttf: Noto Kufi Arabic
+/usr/share/fonts/truetype/noto/NotoLoopedLao-Bold.ttf: Noto Looped Lao,Noto Looped Lao Bold
+/usr/share/fonts/truetype/noto/NotoLoopedLao-Regular.ttf: Noto Looped Lao,Noto Looped Lao Regular
+/usr/share/fonts/truetype/noto/NotoLoopedThai-Bold.ttf: Noto Looped Thai,Noto Looped Thai Bold
+/usr/share/fonts/truetype/noto/NotoLoopedThai-Regular.ttf: Noto Looped Thai,Noto Looped Thai Regular
+/usr/share/fonts/truetype/noto/NotoMono-Regular.ttf: Noto Mono
+/usr/share/fonts/truetype/noto/NotoMusic-Regular.ttf: Noto Music
+/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf: Noto Naskh Arabic
+/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf: Noto Naskh Arabic
+/usr/share/fonts/truetype/noto/NotoNastaliqUrdu-Bold.ttf: Noto Nastaliq Urdu
+/usr/share/fonts/truetype/noto/NotoNastaliqUrdu-Regular.ttf: Noto Nastaliq Urdu
+/usr/share/fonts/truetype/noto/NotoRashiHebrew-Bold.ttf: Noto Rashi Hebrew
+/usr/share/fonts/truetype/noto/NotoRashiHebrew-Regular.ttf: Noto Rashi Hebrew
+/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf: Noto Sans
+/usr/share/fonts/truetype/noto/NotoSans-BoldItalic.ttf: Noto Sans
+/usr/share/fonts/truetype/noto/NotoSans-Italic.ttf: Noto Sans
+/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf: Noto Sans
+/usr/share/fonts/truetype/noto/NotoSansAdlam-Bold.ttf: Noto Sans Adlam
+/usr/share/fonts/truetype/noto/NotoSansAdlam-Regular.ttf: Noto Sans Adlam
+/usr/share/fonts/truetype/noto/NotoSansAdlamUnjoined-Bold.ttf: Noto Sans Adlam Unjoined
+/usr/share/fonts/truetype/noto/NotoSansAdlamUnjoined-Regular.ttf: Noto Sans Adlam Unjoined
+/usr/share/fonts/truetype/noto/NotoSansAnatolianHieroglyphs-Regular.ttf: Noto Sans Anatolian Hieroglyphs,Noto Sans AnatoHiero
+/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf: Noto Sans Arabic
+/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf: Noto Sans Arabic
+/usr/share/fonts/truetype/noto/NotoSansArmenian-Bold.ttf: Noto Sans Armenian
+/usr/share/fonts/truetype/noto/NotoSansArmenian-Regular.ttf: Noto Sans Armenian
+/usr/share/fonts/truetype/noto/NotoSansAvestan-Regular.ttf: Noto Sans Avestan
+/usr/share/fonts/truetype/noto/NotoSansBalinese-Bold.ttf: Noto Sans Balinese
+/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf: Noto Sans Balinese
+/usr/share/fonts/truetype/noto/NotoSansBamum-Bold.ttf: Noto Sans Bamum
+/usr/share/fonts/truetype/noto/NotoSansBamum-Regular.ttf: Noto Sans Bamum
+/usr/share/fonts/truetype/noto/NotoSansBassaVah-Regular.ttf: Noto Sans Bassa Vah
+/usr/share/fonts/truetype/noto/NotoSansBatak-Regular.ttf: Noto Sans Batak
+/usr/share/fonts/truetype/noto/NotoSansBengali-Bold.ttf: Noto Sans Bengali
+/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf: Noto Sans Bengali
+/usr/share/fonts/truetype/noto/NotoSansBhaiksuki-Regular.ttf: Noto Sans Bhaiksuki
+/usr/share/fonts/truetype/noto/NotoSansBrahmi-Regular.ttf: Noto Sans Brahmi
+/usr/share/fonts/truetype/noto/NotoSansBuginese-Regular.ttf: Noto Sans Buginese
+/usr/share/fonts/truetype/noto/NotoSansBuhid-Regular.ttf: Noto Sans Buhid
+/usr/share/fonts/truetype/noto/NotoSansCanadianAboriginal-Bold.ttf: Noto Sans Canadian Aboriginal,Noto Sans CanAborig
+/usr/share/fonts/truetype/noto/NotoSansCanadianAboriginal-Regular.ttf: Noto Sans Canadian Aboriginal,Noto Sans CanAborig
+/usr/share/fonts/truetype/noto/NotoSansCarian-Regular.ttf: Noto Sans Carian
+/usr/share/fonts/truetype/noto/NotoSansCaucasianAlbanian-Regular.ttf: Noto Sans Caucasian Albanian,Noto Sans CaucAlban
+/usr/share/fonts/truetype/noto/NotoSansChakma-Regular.ttf: Noto Sans Chakma
+/usr/share/fonts/truetype/noto/NotoSansCham-Bold.ttf: Noto Sans Cham
+/usr/share/fonts/truetype/noto/NotoSansCham-Regular.ttf: Noto Sans Cham
+/usr/share/fonts/truetype/noto/NotoSansCherokee-Bold.ttf: Noto Sans Cherokee
+/usr/share/fonts/truetype/noto/NotoSansCherokee-Regular.ttf: Noto Sans Cherokee
+/usr/share/fonts/truetype/noto/NotoSansCoptic-Regular.ttf: Noto Sans Coptic
+/usr/share/fonts/truetype/noto/NotoSansCuneiform-Regular.ttf: Noto Sans Cuneiform
+/usr/share/fonts/truetype/noto/NotoSansCypriot-Regular.ttf: Noto Sans Cypriot
+/usr/share/fonts/truetype/noto/NotoSansDeseret-Regular.ttf: Noto Sans Deseret
+/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf: Noto Sans Devanagari
+/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf: Noto Sans Devanagari
+/usr/share/fonts/truetype/noto/NotoSansDisplay-Bold.ttf: Noto Sans Display
+/usr/share/fonts/truetype/noto/NotoSansDisplay-BoldItalic.ttf: Noto Sans Display
+/usr/share/fonts/truetype/noto/NotoSansDisplay-Italic.ttf: Noto Sans Display
+/usr/share/fonts/truetype/noto/NotoSansDisplay-Regular.ttf: Noto Sans Display
+/usr/share/fonts/truetype/noto/NotoSansDuployan-Regular.ttf: Noto Sans Duployan
+/usr/share/fonts/truetype/noto/NotoSansEgyptianHieroglyphs-Regular.ttf: Noto Sans Egyptian Hieroglyphs,Noto Sans EgyptHiero
+/usr/share/fonts/truetype/noto/NotoSansElbasan-Regular.ttf: Noto Sans Elbasan
+/usr/share/fonts/truetype/noto/NotoSansElymaic-Regular.ttf: Noto Sans Elymaic
+/usr/share/fonts/truetype/noto/NotoSansEthiopic-Bold.ttf: Noto Sans Ethiopic
+/usr/share/fonts/truetype/noto/NotoSansEthiopic-Regular.ttf: Noto Sans Ethiopic
+/usr/share/fonts/truetype/noto/NotoSansGeorgian-Bold.ttf: Noto Sans Georgian
+/usr/share/fonts/truetype/noto/NotoSansGeorgian-Regular.ttf: Noto Sans Georgian
+/usr/share/fonts/truetype/noto/NotoSansGlagolitic-Regular.ttf: Noto Sans Glagolitic
+/usr/share/fonts/truetype/noto/NotoSansGothic-Regular.ttf: Noto Sans Gothic
+/usr/share/fonts/truetype/noto/NotoSansGrantha-Regular.ttf: Noto Sans Grantha
+/usr/share/fonts/truetype/noto/NotoSansGujarati-Bold.ttf: Noto Sans Gujarati
+/usr/share/fonts/truetype/noto/NotoSansGujarati-Regular.ttf: Noto Sans Gujarati
+/usr/share/fonts/truetype/noto/NotoSansGunjalaGondi-Regular.ttf: Noto Sans Gunjala Gondi
+/usr/share/fonts/truetype/noto/NotoSansGurmukhi-Bold.ttf: Noto Sans Gurmukhi
+/usr/share/fonts/truetype/noto/NotoSansGurmukhi-Regular.ttf: Noto Sans Gurmukhi
+/usr/share/fonts/truetype/noto/NotoSansHanifiRohingya-Bold.ttf: Noto Sans Hanifi Rohingya
+/usr/share/fonts/truetype/noto/NotoSansHanifiRohingya-Regular.ttf: Noto Sans Hanifi Rohingya
+/usr/share/fonts/truetype/noto/NotoSansHanunoo-Regular.ttf: Noto Sans Hanunoo
+/usr/share/fonts/truetype/noto/NotoSansHatran-Regular.ttf: Noto Sans Hatran
+/usr/share/fonts/truetype/noto/NotoSansHebrew-Bold.ttf: Noto Sans Hebrew
+/usr/share/fonts/truetype/noto/NotoSansHebrew-Regular.ttf: Noto Sans Hebrew
+/usr/share/fonts/truetype/noto/NotoSansImperialAramaic-Regular.ttf: Noto Sans Imperial Aramaic,Noto Sans ImpAramaic
+/usr/share/fonts/truetype/noto/NotoSansIndicSiyaqNumbers-Regular.ttf: Noto Sans Indic Siyaq Numbers
+/usr/share/fonts/truetype/noto/NotoSansInscriptionalPahlavi-Regular.ttf: Noto Sans Inscriptional Pahlavi,Noto Sans InsPahlavi
+/usr/share/fonts/truetype/noto/NotoSansInscriptionalParthian-Regular.ttf: Noto Sans Inscriptional Parthian,Noto Sans InsParthi
+/usr/share/fonts/truetype/noto/NotoSansJavanese-Bold.ttf: Noto Sans Javanese
+/usr/share/fonts/truetype/noto/NotoSansJavanese-Regular.ttf: Noto Sans Javanese
+/usr/share/fonts/truetype/noto/NotoSansKaithi-Regular.ttf: Noto Sans Kaithi
+/usr/share/fonts/truetype/noto/NotoSansKannada-Bold.ttf: Noto Sans Kannada
+/usr/share/fonts/truetype/noto/NotoSansKannada-Regular.ttf: Noto Sans Kannada
+/usr/share/fonts/truetype/noto/NotoSansKayahLi-Bold.ttf: Noto Sans Kayah Li
+/usr/share/fonts/truetype/noto/NotoSansKayahLi-Regular.ttf: Noto Sans Kayah Li
+/usr/share/fonts/truetype/noto/NotoSansKharoshthi-Regular.ttf: Noto Sans Kharoshthi
+/usr/share/fonts/truetype/noto/NotoSansKhmer-Bold.ttf: Noto Sans Khmer
+/usr/share/fonts/truetype/noto/NotoSansKhmer-Regular.ttf: Noto Sans Khmer
+/usr/share/fonts/truetype/noto/NotoSansKhojki-Regular.ttf: Noto Sans Khojki
+/usr/share/fonts/truetype/noto/NotoSansKhudawadi-Regular.ttf: Noto Sans Khudawadi
+/usr/share/fonts/truetype/noto/NotoSansLao-Bold.ttf: Noto Sans Lao
+/usr/share/fonts/truetype/noto/NotoSansLao-Regular.ttf: Noto Sans Lao
+/usr/share/fonts/truetype/noto/NotoSansLepcha-Regular.ttf: Noto Sans Lepcha
+/usr/share/fonts/truetype/noto/NotoSansLimbu-Regular.ttf: Noto Sans Limbu
+/usr/share/fonts/truetype/noto/NotoSansLinearA-Regular.ttf: Noto Sans Linear A
+/usr/share/fonts/truetype/noto/NotoSansLinearB-Regular.ttf: Noto Sans Linear B
+/usr/share/fonts/truetype/noto/NotoSansLisu-Bold.ttf: Noto Sans Lisu
+/usr/share/fonts/truetype/noto/NotoSansLisu-Regular.ttf: Noto Sans Lisu
+/usr/share/fonts/truetype/noto/NotoSansLycian-Regular.ttf: Noto Sans Lycian
+/usr/share/fonts/truetype/noto/NotoSansLydian-Regular.ttf: Noto Sans Lydian
+/usr/share/fonts/truetype/noto/NotoSansMahajani-Regular.ttf: Noto Sans Mahajani
+/usr/share/fonts/truetype/noto/NotoSansMalayalam-Bold.ttf: Noto Sans Malayalam
+/usr/share/fonts/truetype/noto/NotoSansMalayalam-Regular.ttf: Noto Sans Malayalam
+/usr/share/fonts/truetype/noto/NotoSansMandaic-Regular.ttf: Noto Sans Mandaic
+/usr/share/fonts/truetype/noto/NotoSansManichaean-Regular.ttf: Noto Sans Manichaean
+/usr/share/fonts/truetype/noto/NotoSansMarchen-Regular.ttf: Noto Sans Marchen
+/usr/share/fonts/truetype/noto/NotoSansMasaramGondi-Regular.ttf: Noto Sans Masaram Gondi
+/usr/share/fonts/truetype/noto/NotoSansMath-Regular.ttf: Noto Sans Math
+/usr/share/fonts/truetype/noto/NotoSansMayanNumerals-Regular.ttf: Noto Sans Mayan Numerals
+/usr/share/fonts/truetype/noto/NotoSansMedefaidrin-Bold.ttf: Noto Sans Medefaidrin
+/usr/share/fonts/truetype/noto/NotoSansMedefaidrin-Regular.ttf: Noto Sans Medefaidrin
+/usr/share/fonts/truetype/noto/NotoSansMeeteiMayek-Bold.ttf: Noto Sans Meetei Mayek
+/usr/share/fonts/truetype/noto/NotoSansMeeteiMayek-Regular.ttf: Noto Sans Meetei Mayek
+/usr/share/fonts/truetype/noto/NotoSansMendeKikakui-Regular.ttf: Noto Sans Mende Kikakui
+/usr/share/fonts/truetype/noto/NotoSansMeroitic-Regular.ttf: Noto Sans Meroitic
+/usr/share/fonts/truetype/noto/NotoSansMiao-Regular.ttf: Noto Sans Miao
+/usr/share/fonts/truetype/noto/NotoSansModi-Regular.ttf: Noto Sans Modi
+/usr/share/fonts/truetype/noto/NotoSansMongolian-Regular.ttf: Noto Sans Mongolian
+/usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf: Noto Sans Mono
+/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf: Noto Sans Mono
+/usr/share/fonts/truetype/noto/NotoSansMro-Regular.ttf: Noto Sans Mro
+/usr/share/fonts/truetype/noto/NotoSansMultani-Regular.ttf: Noto Sans Multani
+/usr/share/fonts/truetype/noto/NotoSansMyanmar-Bold.ttf: Noto Sans Myanmar
+/usr/share/fonts/truetype/noto/NotoSansMyanmar-Regular.ttf: Noto Sans Myanmar
+/usr/share/fonts/truetype/noto/NotoSansNKo-Regular.ttf: Noto Sans NKo
+/usr/share/fonts/truetype/noto/NotoSansNabataean-Regular.ttf: Noto Sans Nabataean
+/usr/share/fonts/truetype/noto/NotoSansNewTaiLue-Regular.ttf: Noto Sans New Tai Lue
+/usr/share/fonts/truetype/noto/NotoSansNewa-Regular.ttf: Noto Sans Newa
+/usr/share/fonts/truetype/noto/NotoSansNushu-Regular.ttf: Noto Sans Nushu
+/usr/share/fonts/truetype/noto/NotoSansOgham-Regular.ttf: Noto Sans Ogham
+/usr/share/fonts/truetype/noto/NotoSansOlChiki-Bold.ttf: Noto Sans Ol Chiki
+/usr/share/fonts/truetype/noto/NotoSansOlChiki-Regular.ttf: Noto Sans Ol Chiki
+/usr/share/fonts/truetype/noto/NotoSansOldHungarian-Regular.ttf: Noto Sans Old Hungarian,Noto Sans OldHung
+/usr/share/fonts/truetype/noto/NotoSansOldItalic-Regular.ttf: Noto Sans Old Italic
+/usr/share/fonts/truetype/noto/NotoSansOldNorthArabian-Regular.ttf: Noto Sans Old North Arabian,Noto Sans OldNorArab
+/usr/share/fonts/truetype/noto/NotoSansOldPermic-Regular.ttf: Noto Sans Old Permic
+/usr/share/fonts/truetype/noto/NotoSansOldPersian-Regular.ttf: Noto Sans Old Persian
+/usr/share/fonts/truetype/noto/NotoSansOldSogdian-Regular.ttf: Noto Sans Old Sogdian
+/usr/share/fonts/truetype/noto/NotoSansOldSouthArabian-Regular.ttf: Noto Sans Old South Arabian,Noto Sans OldSouArab
+/usr/share/fonts/truetype/noto/NotoSansOldTurkic-Regular.ttf: Noto Sans Old Turkic
+/usr/share/fonts/truetype/noto/NotoSansOriya-Bold.ttf: Noto Sans Oriya
+/usr/share/fonts/truetype/noto/NotoSansOriya-Regular.ttf: Noto Sans Oriya
+/usr/share/fonts/truetype/noto/NotoSansOsage-Regular.ttf: Noto Sans Osage
+/usr/share/fonts/truetype/noto/NotoSansOsmanya-Regular.ttf: Noto Sans Osmanya
+/usr/share/fonts/truetype/noto/NotoSansPahawhHmong-Regular.ttf: Noto Sans Pahawh Hmong
+/usr/share/fonts/truetype/noto/NotoSansPalmyrene-Regular.ttf: Noto Sans Palmyrene
+/usr/share/fonts/truetype/noto/NotoSansPauCinHau-Regular.ttf: Noto Sans Pau Cin Hau
+/usr/share/fonts/truetype/noto/NotoSansPhagsPa-Regular.ttf: Noto Sans PhagsPa
+/usr/share/fonts/truetype/noto/NotoSansPhoenician-Regular.ttf: Noto Sans Phoenician
+/usr/share/fonts/truetype/noto/NotoSansPsalterPahlavi-Regular.ttf: Noto Sans Psalter Pahlavi,Noto Sans PsaPahlavi
+/usr/share/fonts/truetype/noto/NotoSansRejang-Regular.ttf: Noto Sans Rejang
+/usr/share/fonts/truetype/noto/NotoSansRunic-Regular.ttf: Noto Sans Runic
+/usr/share/fonts/truetype/noto/NotoSansSamaritan-Regular.ttf: Noto Sans Samaritan
+/usr/share/fonts/truetype/noto/NotoSansSaurashtra-Regular.ttf: Noto Sans Saurashtra
+/usr/share/fonts/truetype/noto/NotoSansSharada-Regular.ttf: Noto Sans Sharada
+/usr/share/fonts/truetype/noto/NotoSansShavian-Regular.ttf: Noto Sans Shavian
+/usr/share/fonts/truetype/noto/NotoSansSiddham-Regular.ttf: Noto Sans Siddham
+/usr/share/fonts/truetype/noto/NotoSansSignWriting-Regular.ttf: Noto Sans SignWriting,Noto Sans SignWrit
+/usr/share/fonts/truetype/noto/NotoSansSinhala-Bold.ttf: Noto Sans Sinhala
+/usr/share/fonts/truetype/noto/NotoSansSinhala-Regular.ttf: Noto Sans Sinhala
+/usr/share/fonts/truetype/noto/NotoSansSogdian-Regular.ttf: Noto Sans Sogdian
+/usr/share/fonts/truetype/noto/NotoSansSoraSompeng-Bold.ttf: Noto Sans Sora Sompeng
+/usr/share/fonts/truetype/noto/NotoSansSoraSompeng-Regular.ttf: Noto Sans Sora Sompeng
+/usr/share/fonts/truetype/noto/NotoSansSoyombo-Regular.ttf: Noto Sans Soyombo
+/usr/share/fonts/truetype/noto/NotoSansSundanese-Bold.ttf: Noto Sans Sundanese
+/usr/share/fonts/truetype/noto/NotoSansSundanese-Regular.ttf: Noto Sans Sundanese
+/usr/share/fonts/truetype/noto/NotoSansSylotiNagri-Regular.ttf: Noto Sans Syloti Nagri
+/usr/share/fonts/truetype/noto/NotoSansSymbols-Bold.ttf: Noto Sans Symbols
+/usr/share/fonts/truetype/noto/NotoSansSymbols-Regular.ttf: Noto Sans Symbols
+/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf: Noto Sans Symbols2
+/usr/share/fonts/truetype/noto/NotoSansSyriac-Regular.ttf: Noto Sans Syriac
+/usr/share/fonts/truetype/noto/NotoSansTagalog-Regular.ttf: Noto Sans Tagalog
+/usr/share/fonts/truetype/noto/NotoSansTagbanwa-Regular.ttf: Noto Sans Tagbanwa
+/usr/share/fonts/truetype/noto/NotoSansTaiLe-Regular.ttf: Noto Sans Tai Le
+/usr/share/fonts/truetype/noto/NotoSansTaiTham-Bold.ttf: Noto Sans Tai Tham
+/usr/share/fonts/truetype/noto/NotoSansTaiTham-Regular.ttf: Noto Sans Tai Tham
+/usr/share/fonts/truetype/noto/NotoSansTaiViet-Regular.ttf: Noto Sans Tai Viet
+/usr/share/fonts/truetype/noto/NotoSansTakri-Regular.ttf: Noto Sans Takri
+/usr/share/fonts/truetype/noto/NotoSansTamil-Bold.ttf: Noto Sans Tamil
+/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf: Noto Sans Tamil
+/usr/share/fonts/truetype/noto/NotoSansTamilSupplement-Regular.ttf: Noto Sans Tamil Supplement
+/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf: Noto Sans Telugu
+/usr/share/fonts/truetype/noto/NotoSansTelugu-Regular.ttf: Noto Sans Telugu
+/usr/share/fonts/truetype/noto/NotoSansThaana-Bold.ttf: Noto Sans Thaana
+/usr/share/fonts/truetype/noto/NotoSansThaana-Regular.ttf: Noto Sans Thaana
+/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf: Noto Sans Thai
+/usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf: Noto Sans Thai
+/usr/share/fonts/truetype/noto/NotoSansTifinagh-Regular.ttf: Noto Sans Tifinagh
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAPT-Regular.ttf: Noto Sans Tifinagh APT
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAdrar-Regular.ttf: Noto Sans Tifinagh Adrar
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAgrawImazighen-Regular.ttf: Noto Sans Tifinagh Agraw Imazighen
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAhaggar-Regular.ttf: Noto Sans Tifinagh Ahaggar
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAir-Regular.ttf: Noto Sans Tifinagh Air
+/usr/share/fonts/truetype/noto/NotoSansTifinaghAzawagh-Regular.ttf: Noto Sans Tifinagh Azawagh
+/usr/share/fonts/truetype/noto/NotoSansTifinaghGhat-Regular.ttf: Noto Sans Tifinagh Ghat
+/usr/share/fonts/truetype/noto/NotoSansTifinaghHawad-Regular.ttf: Noto Sans Tifinagh Hawad
+/usr/share/fonts/truetype/noto/NotoSansTifinaghRhissaIxa-Regular.ttf: Noto Sans Tifinagh Rhissa Ixa
+/usr/share/fonts/truetype/noto/NotoSansTifinaghSIL-Regular.ttf: Noto Sans Tifinagh SIL
+/usr/share/fonts/truetype/noto/NotoSansTifinaghTawellemmet-Regular.ttf: Noto Sans Tifinagh Tawellemmet
+/usr/share/fonts/truetype/noto/NotoSansTirhuta-Regular.ttf: Noto Sans Tirhuta
+/usr/share/fonts/truetype/noto/NotoSansUgaritic-Regular.ttf: Noto Sans Ugaritic
+/usr/share/fonts/truetype/noto/NotoSansVai-Regular.ttf: Noto Sans Vai
+/usr/share/fonts/truetype/noto/NotoSansWancho-Regular.ttf: Noto Sans Wancho
+/usr/share/fonts/truetype/noto/NotoSansWarangCiti-Regular.ttf: Noto Sans Warang Citi
+/usr/share/fonts/truetype/noto/NotoSansYi-Regular.ttf: Noto Sans Yi
+/usr/share/fonts/truetype/noto/NotoSansZanabazarSquare-Regular.ttf: Noto Sans Zanabazar Square,Noto Sans Zanabazar
+/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf: Noto Serif
+/usr/share/fonts/truetype/noto/NotoSerif-BoldItalic.ttf: Noto Serif
+/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf: Noto Serif
+/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf: Noto Serif
+/usr/share/fonts/truetype/noto/NotoSerifAhom-Regular.ttf: Noto Serif Ahom
+/usr/share/fonts/truetype/noto/NotoSerifArmenian-Bold.ttf: Noto Serif Armenian
+/usr/share/fonts/truetype/noto/NotoSerifArmenian-Regular.ttf: Noto Serif Armenian
+/usr/share/fonts/truetype/noto/NotoSerifBalinese-Regular.ttf: Noto Serif Balinese
+/usr/share/fonts/truetype/noto/NotoSerifBengali-Bold.ttf: Noto Serif Bengali
+/usr/share/fonts/truetype/noto/NotoSerifBengali-Regular.ttf: Noto Serif Bengali
+/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Bold.ttf: Noto Serif Devanagari
+/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Regular.ttf: Noto Serif Devanagari
+/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf: Noto Serif Display
+/usr/share/fonts/truetype/noto/NotoSerifDisplay-BoldItalic.ttf: Noto Serif Display
+/usr/share/fonts/truetype/noto/NotoSerifDisplay-Italic.ttf: Noto Serif Display
+/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf: Noto Serif Display
+/usr/share/fonts/truetype/noto/NotoSerifDogra-Regular.ttf: Noto Serif Dogra
+/usr/share/fonts/truetype/noto/NotoSerifEthiopic-Bold.ttf: Noto Serif Ethiopic
+/usr/share/fonts/truetype/noto/NotoSerifEthiopic-Regular.ttf: Noto Serif Ethiopic
+/usr/share/fonts/truetype/noto/NotoSerifGeorgian-Bold.ttf: Noto Serif Georgian
+/usr/share/fonts/truetype/noto/NotoSerifGeorgian-Regular.ttf: Noto Serif Georgian
+/usr/share/fonts/truetype/noto/NotoSerifGrantha-Regular.ttf: Noto Serif Grantha
+/usr/share/fonts/truetype/noto/NotoSerifGujarati-Bold.ttf: Noto Serif Gujarati
+/usr/share/fonts/truetype/noto/NotoSerifGujarati-Regular.ttf: Noto Serif Gujarati
+/usr/share/fonts/truetype/noto/NotoSerifGurmukhi-Bold.ttf: Noto Serif Gurmukhi
+/usr/share/fonts/truetype/noto/NotoSerifGurmukhi-Regular.ttf: Noto Serif Gurmukhi
+/usr/share/fonts/truetype/noto/NotoSerifHebrew-Bold.ttf: Noto Serif Hebrew
+/usr/share/fonts/truetype/noto/NotoSerifHebrew-Regular.ttf: Noto Serif Hebrew
+/usr/share/fonts/truetype/noto/NotoSerifKannada-Bold.ttf: Noto Serif Kannada
+/usr/share/fonts/truetype/noto/NotoSerifKannada-Regular.ttf: Noto Serif Kannada
+/usr/share/fonts/truetype/noto/NotoSerifKhmer-Bold.ttf: Noto Serif Khmer
+/usr/share/fonts/truetype/noto/NotoSerifKhmer-Regular.ttf: Noto Serif Khmer
+/usr/share/fonts/truetype/noto/NotoSerifKhojki-Bold.ttf: Noto Serif Khojki
+/usr/share/fonts/truetype/noto/NotoSerifKhojki-Regular.ttf: Noto Serif Khojki
+/usr/share/fonts/truetype/noto/NotoSerifLao-Bold.ttf: Noto Serif Lao
+/usr/share/fonts/truetype/noto/NotoSerifLao-Regular.ttf: Noto Serif Lao
+/usr/share/fonts/truetype/noto/NotoSerifMalayalam-Bold.ttf: Noto Serif Malayalam
+/usr/share/fonts/truetype/noto/NotoSerifMalayalam-Regular.ttf: Noto Serif Malayalam
+/usr/share/fonts/truetype/noto/NotoSerifMyanmar-Bold.ttf: Noto Serif Myanmar
+/usr/share/fonts/truetype/noto/NotoSerifMyanmar-Regular.ttf: Noto Serif Myanmar
+/usr/share/fonts/truetype/noto/NotoSerifNyiakengPuachueHmong-Bold.ttf: Noto Serif Hmong Nyiakeng
+/usr/share/fonts/truetype/noto/NotoSerifNyiakengPuachueHmong-Regular.ttf: Noto Serif Hmong Nyiakeng
+/usr/share/fonts/truetype/noto/NotoSerifSinhala-Bold.ttf: Noto Serif Sinhala
+/usr/share/fonts/truetype/noto/NotoSerifSinhala-Regular.ttf: Noto Serif Sinhala
+/usr/share/fonts/truetype/noto/NotoSerifTamil-Bold.ttf: Noto Serif Tamil
+/usr/share/fonts/truetype/noto/NotoSerifTamil-Regular.ttf: Noto Serif Tamil
+/usr/share/fonts/truetype/noto/NotoSerifTamilSlanted-Bold.ttf: Noto Serif Tamil Slanted
+/usr/share/fonts/truetype/noto/NotoSerifTamilSlanted-Regular.ttf: Noto Serif Tamil Slanted
+/usr/share/fonts/truetype/noto/NotoSerifTangut-Regular.ttf: Noto Serif Tangut
+/usr/share/fonts/truetype/noto/NotoSerifTelugu-Bold.ttf: Noto Serif Telugu
+/usr/share/fonts/truetype/noto/NotoSerifTelugu-Regular.ttf: Noto Serif Telugu
+/usr/share/fonts/truetype/noto/NotoSerifThai-Bold.ttf: Noto Serif Thai
+/usr/share/fonts/truetype/noto/NotoSerifThai-Regular.ttf: Noto Serif Thai
+/usr/share/fonts/truetype/noto/NotoSerifTibetan-Bold.ttf: Noto Serif Tibetan
+/usr/share/fonts/truetype/noto/NotoSerifTibetan-Regular.ttf: Noto Serif Tibetan
+/usr/share/fonts/truetype/noto/NotoSerifYezidi-Bold.ttf: Noto Serif Yezidi
+/usr/share/fonts/truetype/noto/NotoSerifYezidi-Regular.ttf: Noto Serif Yezidi
+/usr/share/fonts/truetype/noto/NotoTraditionalNushu-Regular.ttf: Noto Traditional Nushu
+/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf: Open Sans
+/usr/share/fonts/truetype/open-sans/OpenSans-BoldItalic.ttf: Open Sans
+/usr/share/fonts/truetype/open-sans/OpenSans-CondBold.ttf: Open Sans Condensed
+/usr/share/fonts/truetype/open-sans/OpenSans-CondLight.ttf: Open Sans,Open Sans Condensed Light
+/usr/share/fonts/truetype/open-sans/OpenSans-CondLightItalic.ttf: Open Sans,Open Sans Condensed Light
+/usr/share/fonts/truetype/open-sans/OpenSans-ExtraBold.ttf: Open Sans,Open Sans Extrabold
+/usr/share/fonts/truetype/open-sans/OpenSans-ExtraBoldItalic.ttf: Open Sans,Open Sans Extrabold
+/usr/share/fonts/truetype/open-sans/OpenSans-Italic.ttf: Open Sans
+/usr/share/fonts/truetype/open-sans/OpenSans-Light.ttf: Open Sans,Open Sans Light
+/usr/share/fonts/truetype/open-sans/OpenSans-LightItalic.ttf: Open Sans,Open Sans Light
+/usr/share/fonts/truetype/open-sans/OpenSans-Regular.ttf: Open Sans
+/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf: Open Sans,Open Sans Semibold
+/usr/share/fonts/truetype/open-sans/OpenSans-SemiboldItalic.ttf: Open Sans,Open Sans Semibold
+/usr/share/fonts/truetype/padauk/Padauk-Bold.ttf: Padauk
+/usr/share/fonts/truetype/padauk/Padauk-Regular.ttf: Padauk
+/usr/share/fonts/truetype/padauk/PadaukBook-Bold.ttf: Padauk Book
+/usr/share/fonts/truetype/padauk/PadaukBook-Regular.ttf: Padauk Book
+/usr/share/fonts/truetype/pagul/Pagul.ttf: Pagul
+/usr/share/fonts/truetype/quicksand/Quicksand-Bold.ttf: Quicksand
+/usr/share/fonts/truetype/quicksand/Quicksand-Light.ttf: Quicksand Light
+/usr/share/fonts/truetype/quicksand/Quicksand-Medium.ttf: Quicksand Medium
+/usr/share/fonts/truetype/quicksand/Quicksand-Regular.ttf: Quicksand
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-Bold.ttf: Roboto Condensed
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-BoldItalic.ttf: Roboto Condensed
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-Italic.ttf: Roboto Condensed
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-Light.ttf: Roboto Condensed,Roboto Condensed Light
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-LightItalic.ttf: Roboto Condensed,Roboto Condensed Light
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-Medium.ttf: Roboto Condensed,Roboto Condensed Medium
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-MediumItalic.ttf: Roboto Condensed,Roboto Condensed Medium
+/usr/share/fonts/truetype/roboto/unhinted/RobotoCondensed-Regular.ttf: Roboto Condensed
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Black.ttf: Roboto,Roboto Black
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-BlackItalic.ttf: Roboto,Roboto Black
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf: Roboto
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-BoldItalic.ttf: Roboto
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Italic.ttf: Roboto
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Light.ttf: Roboto,Roboto Light
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-LightItalic.ttf: Roboto,Roboto Light
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Medium.ttf: Roboto,Roboto Medium
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-MediumItalic.ttf: Roboto,Roboto Medium
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Regular.ttf: Roboto
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Thin.ttf: Roboto,Roboto Thin
+/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-ThinItalic.ttf: Roboto,Roboto Thin
+/usr/share/fonts/truetype/samyak-fonts/Samyak-Gujarati.ttf: Samyak Gujarati
+/usr/share/fonts/truetype/samyak-fonts/Samyak-Malayalam.ttf: Samyak Malayalam
+/usr/share/fonts/truetype/samyak-fonts/Samyak-Tamil.ttf: Samyak Tamil
+/usr/share/fonts/truetype/samyak/Samyak-Devanagari.ttf: Samyak Devanagari
+/usr/share/fonts/truetype/sinhala/lklug.ttf: LKLUG
+/usr/share/fonts/truetype/teluguvijayam/Gidugu.ttf: Gidugu
+/usr/share/fonts/truetype/teluguvijayam/Gurajada.ttf: Gurajada
+/usr/share/fonts/truetype/teluguvijayam/LakkiReddy.ttf: LakkiReddy
+/usr/share/fonts/truetype/teluguvijayam/Mandali-Regular.ttf: Mandali
+/usr/share/fonts/truetype/teluguvijayam/NATS.ttf: NATS
+/usr/share/fonts/truetype/teluguvijayam/NTR.ttf: NTR
+/usr/share/fonts/truetype/teluguvijayam/Peddana-Regular.ttf: Peddana
+/usr/share/fonts/truetype/teluguvijayam/Ponnala.ttf: Ponnala
+/usr/share/fonts/truetype/teluguvijayam/PottiSreeramulu.ttf: Potti Sreeramulu
+/usr/share/fonts/truetype/teluguvijayam/Ramaraja-Regular.ttf: Ramaraja
+/usr/share/fonts/truetype/teluguvijayam/RaviPrakash.ttf: RaviPrakash
+/usr/share/fonts/truetype/teluguvijayam/SreeKrushnadevaraya.ttf: Sree Krushnadevaraya
+/usr/share/fonts/truetype/teluguvijayam/Suravaram.ttf: Suravaram
+/usr/share/fonts/truetype/teluguvijayam/SyamalaRamana.ttf: Syamala Ramana
+/usr/share/fonts/truetype/teluguvijayam/TenaliRamakrishna-Regular.ttf: TenaliRamakrishna
+/usr/share/fonts/truetype/teluguvijayam/TimmanaRegular.ttf: Timmana
+/usr/share/fonts/truetype/teluguvijayam/dhurjati.ttf: Dhurjati
+/usr/share/fonts/truetype/teluguvijayam/mallanna.ttf: Mallanna
+/usr/share/fonts/truetype/teluguvijayam/ramabhadra.ttf: Ramabhadra
+/usr/share/fonts/truetype/teluguvijayam/suranna.ttf: Suranna
+/usr/share/fonts/truetype/tibetan-machine/TibetanMachineUni.ttf: Tibetan Machine Uni
+/usr/share/fonts/truetype/tlwg/Garuda-Bold.ttf: Garuda
+/usr/share/fonts/truetype/tlwg/Garuda-BoldOblique.ttf: Garuda
+/usr/share/fonts/truetype/tlwg/Garuda-Oblique.ttf: Garuda
+/usr/share/fonts/truetype/tlwg/Garuda.ttf: Garuda
+/usr/share/fonts/truetype/tlwg/Kinnari-Bold.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Kinnari-BoldItalic.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Kinnari-BoldOblique.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Kinnari-Italic.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Kinnari-Oblique.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Kinnari.ttf: Kinnari
+/usr/share/fonts/truetype/tlwg/Laksaman-Bold.ttf: Laksaman
+/usr/share/fonts/truetype/tlwg/Laksaman-BoldItalic.ttf: Laksaman
+/usr/share/fonts/truetype/tlwg/Laksaman-Italic.ttf: Laksaman
+/usr/share/fonts/truetype/tlwg/Laksaman.ttf: Laksaman
+/usr/share/fonts/truetype/tlwg/Loma-Bold.ttf: Loma
+/usr/share/fonts/truetype/tlwg/Loma-BoldOblique.ttf: Loma
+/usr/share/fonts/truetype/tlwg/Loma-Oblique.ttf: Loma
+/usr/share/fonts/truetype/tlwg/Loma.ttf: Loma
+/usr/share/fonts/truetype/tlwg/Norasi-Bold.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Norasi-BoldItalic.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Norasi-BoldOblique.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Norasi-Italic.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Norasi-Oblique.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Norasi.ttf: Norasi
+/usr/share/fonts/truetype/tlwg/Purisa-Bold.ttf: Purisa
+/usr/share/fonts/truetype/tlwg/Purisa-BoldOblique.ttf: Purisa
+/usr/share/fonts/truetype/tlwg/Purisa-Oblique.ttf: Purisa
+/usr/share/fonts/truetype/tlwg/Purisa.ttf: Purisa
+/usr/share/fonts/truetype/tlwg/Sawasdee-Bold.ttf: Sawasdee
+/usr/share/fonts/truetype/tlwg/Sawasdee-BoldOblique.ttf: Sawasdee
+/usr/share/fonts/truetype/tlwg/Sawasdee-Oblique.ttf: Sawasdee
+/usr/share/fonts/truetype/tlwg/Sawasdee.ttf: Sawasdee
+/usr/share/fonts/truetype/tlwg/TlwgMono-Bold.ttf: Tlwg Mono
+/usr/share/fonts/truetype/tlwg/TlwgMono-BoldOblique.ttf: Tlwg Mono
+/usr/share/fonts/truetype/tlwg/TlwgMono-Oblique.ttf: Tlwg Mono
+/usr/share/fonts/truetype/tlwg/TlwgMono.ttf: Tlwg Mono
+/usr/share/fonts/truetype/tlwg/TlwgTypewriter-Bold.ttf: Tlwg Typewriter
+/usr/share/fonts/truetype/tlwg/TlwgTypewriter-BoldOblique.ttf: Tlwg Typewriter
+/usr/share/fonts/truetype/tlwg/TlwgTypewriter-Oblique.ttf: Tlwg Typewriter
+/usr/share/fonts/truetype/tlwg/TlwgTypewriter.ttf: Tlwg Typewriter
+/usr/share/fonts/truetype/tlwg/TlwgTypist-Bold.ttf: Tlwg Typist
+/usr/share/fonts/truetype/tlwg/TlwgTypist-BoldOblique.ttf: Tlwg Typist
+/usr/share/fonts/truetype/tlwg/TlwgTypist-Oblique.ttf: Tlwg Typist
+/usr/share/fonts/truetype/tlwg/TlwgTypist.ttf: Tlwg Typist
+/usr/share/fonts/truetype/tlwg/TlwgTypo-Bold.ttf: Tlwg Typo
+/usr/share/fonts/truetype/tlwg/TlwgTypo-BoldOblique.ttf: Tlwg Typo
+/usr/share/fonts/truetype/tlwg/TlwgTypo-Oblique.ttf: Tlwg Typo
+/usr/share/fonts/truetype/tlwg/TlwgTypo.ttf: Tlwg Typo
+/usr/share/fonts/truetype/tlwg/Umpush-Bold.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Umpush-BoldOblique.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Umpush-Light.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Umpush-LightOblique.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Umpush-Oblique.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Umpush.ttf: Umpush
+/usr/share/fonts/truetype/tlwg/Waree-Bold.ttf: Waree
+/usr/share/fonts/truetype/tlwg/Waree-BoldOblique.ttf: Waree
+/usr/share/fonts/truetype/tlwg/Waree-Oblique.ttf: Waree
+/usr/share/fonts/truetype/tlwg/Waree.ttf: Waree
+/usr/share/fonts/truetype/ttf-khmeros-core/KhmerOS.ttf: Khmer OS
+/usr/share/fonts/truetype/ttf-khmeros-core/KhmerOSsys.ttf: Khmer OS System
+/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf: Ubuntu
+/usr/share/fonts/truetype/ubuntu/Ubuntu-BI.ttf: Ubuntu
+/usr/share/fonts/truetype/ubuntu/Ubuntu-C.ttf: Ubuntu Condensed
+/usr/share/fonts/truetype/ubuntu/Ubuntu-L.ttf: Ubuntu,Ubuntu Light
+/usr/share/fonts/truetype/ubuntu/Ubuntu-LI.ttf: Ubuntu,Ubuntu Light
+/usr/share/fonts/truetype/ubuntu/Ubuntu-M.ttf: Ubuntu,Ubuntu Light
+/usr/share/fonts/truetype/ubuntu/Ubuntu-MI.ttf: Ubuntu,Ubuntu Light
+/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf: Ubuntu
+/usr/share/fonts/truetype/ubuntu/Ubuntu-RI.ttf: Ubuntu
+/usr/share/fonts/truetype/ubuntu/Ubuntu-Th.ttf: Ubuntu,Ubuntu Thin
+/usr/share/fonts/truetype/ubuntu/UbuntuMono-B.ttf: Ubuntu Mono
+/usr/share/fonts/truetype/ubuntu/UbuntuMono-BI.ttf: Ubuntu Mono
+/usr/share/fonts/truetype/ubuntu/UbuntuMono-R.ttf: Ubuntu Mono
+/usr/share/fonts/truetype/ubuntu/UbuntuMono-RI.ttf: Ubuntu Mono
+/usr/share/fonts/type1/gsfonts/a010013l.pfb: URW Gothic L
+/usr/share/fonts/type1/gsfonts/a010015l.pfb: URW Gothic L
+/usr/share/fonts/type1/gsfonts/a010033l.pfb: URW Gothic L
+/usr/share/fonts/type1/gsfonts/a010035l.pfb: URW Gothic L
+/usr/share/fonts/type1/gsfonts/b018012l.pfb: URW Bookman L
+/usr/share/fonts/type1/gsfonts/b018015l.pfb: URW Bookman L
+/usr/share/fonts/type1/gsfonts/b018032l.pfb: URW Bookman L
+/usr/share/fonts/type1/gsfonts/b018035l.pfb: URW Bookman L
+/usr/share/fonts/type1/gsfonts/c059013l.pfb: Century Schoolbook L
+/usr/share/fonts/type1/gsfonts/c059016l.pfb: Century Schoolbook L
+/usr/share/fonts/type1/gsfonts/c059033l.pfb: Century Schoolbook L
+/usr/share/fonts/type1/gsfonts/c059036l.pfb: Century Schoolbook L
+/usr/share/fonts/type1/gsfonts/d050000l.pfb: Dingbats
+/usr/share/fonts/type1/gsfonts/n019003l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019004l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019023l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019024l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019043l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019044l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019063l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n019064l.pfb: Nimbus Sans L
+/usr/share/fonts/type1/gsfonts/n021003l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/type1/gsfonts/n021004l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/type1/gsfonts/n021023l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/type1/gsfonts/n021024l.pfb: Nimbus Roman No9 L
+/usr/share/fonts/type1/gsfonts/n022003l.pfb: Nimbus Mono L
+/usr/share/fonts/type1/gsfonts/n022004l.pfb: Nimbus Mono L
+/usr/share/fonts/type1/gsfonts/n022023l.pfb: Nimbus Mono L
+/usr/share/fonts/type1/gsfonts/n022024l.pfb: Nimbus Mono L
+/usr/share/fonts/type1/gsfonts/p052003l.pfb: URW Palladio L
+/usr/share/fonts/type1/gsfonts/p052004l.pfb: URW Palladio L
+/usr/share/fonts/type1/gsfonts/p052023l.pfb: URW Palladio L
+/usr/share/fonts/type1/gsfonts/p052024l.pfb: URW Palladio L
+/usr/share/fonts/type1/gsfonts/s050000l.pfb: Standard Symbols L
+/usr/share/fonts/type1/gsfonts/z003034l.pfb: URW Chancery L
+/usr/share/fonts/type1/texlive-fonts-recommended/bchb8a.pfb: Bitstream Charter
+/usr/share/fonts/type1/texlive-fonts-recommended/bchbi8a.pfb: Bitstream Charter
+/usr/share/fonts/type1/texlive-fonts-recommended/bchr8a.pfb: Bitstream Charter
+/usr/share/fonts/type1/texlive-fonts-recommended/bchri8a.pfb: Bitstream Charter
+/usr/share/fonts/type1/texlive-fonts-recommended/pcrb8a.pfb: Courier
+/usr/share/fonts/type1/texlive-fonts-recommended/pcrbo8a.pfb: Courier
+/usr/share/fonts/type1/texlive-fonts-recommended/pcrr8a.pfb: Courier
+/usr/share/fonts/type1/texlive-fonts-recommended/pcrro8a.pfb: Courier
+/usr/share/fonts/type1/texlive-fonts-recommended/putb8a.pfb: Utopia
+/usr/share/fonts/type1/texlive-fonts-recommended/putbi8a.pfb: Utopia
+/usr/share/fonts/type1/texlive-fonts-recommended/putr8a.pfb: Utopia
+/usr/share/fonts/type1/texlive-fonts-recommended/putri8a.pfb: Utopia
+/usr/share/fonts/type1/urw-base35/C059-BdIta.t1: C059
+/usr/share/fonts/type1/urw-base35/C059-Bold.t1: C059
+/usr/share/fonts/type1/urw-base35/C059-Italic.t1: C059
+/usr/share/fonts/type1/urw-base35/C059-Roman.t1: C059
+/usr/share/fonts/type1/urw-base35/D050000L.t1: D050000L
+/usr/share/fonts/type1/urw-base35/NimbusMonoPS-Bold.t1: Nimbus Mono PS
+/usr/share/fonts/type1/urw-base35/NimbusMonoPS-BoldItalic.t1: Nimbus Mono PS
+/usr/share/fonts/type1/urw-base35/NimbusMonoPS-Italic.t1: Nimbus Mono PS
+/usr/share/fonts/type1/urw-base35/NimbusMonoPS-Regular.t1: Nimbus Mono PS
+/usr/share/fonts/type1/urw-base35/NimbusRoman-Bold.t1: Nimbus Roman
+/usr/share/fonts/type1/urw-base35/NimbusRoman-BoldItalic.t1: Nimbus Roman
+/usr/share/fonts/type1/urw-base35/NimbusRoman-Italic.t1: Nimbus Roman
+/usr/share/fonts/type1/urw-base35/NimbusRoman-Regular.t1: Nimbus Roman
+/usr/share/fonts/type1/urw-base35/NimbusSans-Bold.t1: Nimbus Sans
+/usr/share/fonts/type1/urw-base35/NimbusSans-BoldItalic.t1: Nimbus Sans
+/usr/share/fonts/type1/urw-base35/NimbusSans-Italic.t1: Nimbus Sans
+/usr/share/fonts/type1/urw-base35/NimbusSans-Regular.t1: Nimbus Sans
+/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-Bold.t1: Nimbus Sans Narrow
+/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-BoldOblique.t1: Nimbus Sans Narrow
+/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-Oblique.t1: Nimbus Sans Narrow
+/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-Regular.t1: Nimbus Sans Narrow
+/usr/share/fonts/type1/urw-base35/P052-Bold.t1: P052
+/usr/share/fonts/type1/urw-base35/P052-BoldItalic.t1: P052
+/usr/share/fonts/type1/urw-base35/P052-Italic.t1: P052
+/usr/share/fonts/type1/urw-base35/P052-Roman.t1: P052
+/usr/share/fonts/type1/urw-base35/StandardSymbolsPS.t1: Standard Symbols PS
+/usr/share/fonts/type1/urw-base35/URWBookman-Demi.t1: URW Bookman
+/usr/share/fonts/type1/urw-base35/URWBookman-DemiItalic.t1: URW Bookman
+/usr/share/fonts/type1/urw-base35/URWBookman-Light.t1: URW Bookman
+/usr/share/fonts/type1/urw-base35/URWBookman-LightItalic.t1: URW Bookman
+/usr/share/fonts/type1/urw-base35/URWGothic-Book.t1: URW Gothic
+/usr/share/fonts/type1/urw-base35/URWGothic-BookOblique.t1: URW Gothic
+/usr/share/fonts/type1/urw-base35/URWGothic-Demi.t1: URW Gothic
+/usr/share/fonts/type1/urw-base35/URWGothic-DemiOblique.t1: URW Gothic
+/usr/share/fonts/type1/urw-base35/Z003-MediumItalic.t1: Z003
+/usr/share/fonts/woff/ebgaramond/EBGaramond-Initials.woff: EB Garamond Initials
+/usr/share/fonts/woff/ebgaramond/EBGaramond-InitialsF1.woff: EB Garamond Initials Fill1
+/usr/share/fonts/woff/ebgaramond/EBGaramond-InitialsF2.woff: EB Garamond Initials Fill2
+/usr/share/fonts/woff/ebgaramond/EBGaramond08-Italic.woff: EB Garamond,EB Garamond 08
+/usr/share/fonts/woff/ebgaramond/EBGaramond08-Regular.woff: EB Garamond,EB Garamond 08
+/usr/share/fonts/woff/ebgaramond/EBGaramond12-AllSC.woff: EB Garamond 12 All SC
+/usr/share/fonts/woff/ebgaramond/EBGaramond12-Bold.woff: EB Garamond,EB Garamond 12
+/usr/share/fonts/woff/ebgaramond/EBGaramond12-Italic.woff: EB Garamond,EB Garamond 12
+/usr/share/fonts/woff/ebgaramond/EBGaramond12-Regular.woff: EB Garamond,EB Garamond 12
+/usr/share/fonts/woff/ebgaramond/EBGaramondSC08-Regular.woff: EB Garamond SC,EB Garamond SC 08
+/usr/share/fonts/woff/ebgaramond/EBGaramondSC12-Regular.woff: EB Garamond SC,EB Garamond SC 12

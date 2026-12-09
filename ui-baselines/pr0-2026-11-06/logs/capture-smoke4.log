@@ -1,0 +1,13 @@
+douyin-light-comfortable-1440x960-comments
+douyin-light-comfortable-1440x960-comments-selected
+douyin-light-comfortable-1440x960-delete-confirm
+douyin-light-comfortable-1440x960-comments-page2
+douyin-light-comfortable-1440x960-comments-filtered
+Traceback (most recent call last):
+  File "/media/zhike/TiPlus7100/xl/creatorhub/ui-baselines/pr0-2026-11-06/capture.py", line 254, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/media/zhike/TiPlus7100/xl/creatorhub/ui-baselines/pr0-2026-11-06/capture.py", line 211, in main
+    assert selection(page)==[]
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError

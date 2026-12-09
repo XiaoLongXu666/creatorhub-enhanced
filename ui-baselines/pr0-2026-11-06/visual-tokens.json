@@ -1,0 +1,1061 @@
+{
+  "note": "Definitions include overridden values. Final values are in each screenshot styles JSON.",
+  "definitions": {
+    "--header-h": [
+      {
+        "file": "app/web/index.html",
+        "line": 14,
+        "value": "68px"
+      },
+      {
+        "file": "app/web/index.html",
+        "line": 1597,
+        "value": "104px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 282,
+        "value": "118px"
+      }
+    ],
+    "--sidebar-w": [
+      {
+        "file": "app/web/index.html",
+        "line": 14,
+        "value": "232px"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "216px"
+      }
+    ],
+    "--content-max": [
+      {
+        "file": "app/web/index.html",
+        "line": 14,
+        "value": "1260px"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "1400px"
+      }
+    ],
+    "--r-xs": [
+      {
+        "file": "app/web/index.html",
+        "line": 17,
+        "value": "7px"
+      }
+    ],
+    "--r-sm": [
+      {
+        "file": "app/web/index.html",
+        "line": 17,
+        "value": "10px"
+      }
+    ],
+    "--r": [
+      {
+        "file": "app/web/index.html",
+        "line": 17,
+        "value": "14px"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "10px"
+      }
+    ],
+    "--r-lg": [
+      {
+        "file": "app/web/index.html",
+        "line": 17,
+        "value": "18px"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "14px"
+      }
+    ],
+    "--sh-sm": [
+      {
+        "file": "app/web/index.html",
+        "line": 18,
+        "value": "0 1px 2px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.025)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 25,
+        "value": "0 1px 2px rgba(28,28,32,.05),0 3px 8px -4px rgba(28,28,32,.08)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 49,
+        "value": "0 1px 2px rgba(0,0,0,.16),0 3px 8px -4px rgba(0,0,0,.2)"
+      }
+    ],
+    "--sh": [
+      {
+        "file": "app/web/index.html",
+        "line": 19,
+        "value": "0 1px 2px rgba(0,0,0,.35), 0 16px 36px -20px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.025)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 26,
+        "value": "0 2px 5px rgba(28,28,32,.035),0 12px 28px -16px rgba(28,28,32,.14)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 50,
+        "value": "0 2px 5px rgba(0,0,0,.12),0 12px 28px -16px rgba(0,0,0,.4)"
+      }
+    ],
+    "--sh-lg": [
+      {
+        "file": "app/web/index.html",
+        "line": 20,
+        "value": "0 3px 8px rgba(0,0,0,.32), 0 28px 64px -24px rgba(0,0,0,.82)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 27,
+        "value": "0 0 0 1px rgba(255,255,255,.3),0 8px 24px -10px rgba(28,28,32,.16),0 32px 80px -16px rgba(28,28,32,.25)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 51,
+        "value": "0 0 0 1px rgba(255,255,255,.065),0 8px 24px -10px rgba(0,0,0,.3),0 32px 80px -16px rgba(0,0,0,.65)"
+      }
+    ],
+    "--ease": [
+      {
+        "file": "app/web/index.html",
+        "line": 21,
+        "value": "cubic-bezier(.2,.75,.25,1)"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 322,
+        "value": "cubic-bezier(.2,.7,.3,1)"
+      }
+    ],
+    "--ease-out": [
+      {
+        "file": "app/web/index.html",
+        "line": 22,
+        "value": "cubic-bezier(.16,1,.3,1)"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 322,
+        "value": "cubic-bezier(.22,1,.36,1)"
+      }
+    ],
+    "--sans": [
+      {
+        "file": "app/web/index.html",
+        "line": 23,
+        "value": "\"Fira Sans\",system-ui,-apple-system,\"Segoe UI\",\"Microsoft YaHei\",sans-serif"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "-apple-system,BlinkMacSystemFont,\"Segoe UI Variable\",\"Segoe UI\",\"Microsoft YaHei\",system-ui,sans-serif"
+      }
+    ],
+    "--mono": [
+      {
+        "file": "app/web/index.html",
+        "line": 24,
+        "value": "\"Fira Code\",ui-monospace,\"SFMono-Regular\",\"JetBrains Mono\",Consolas,monospace"
+      },
+      {
+        "file": "app/web/workbench.css",
+        "line": 2,
+        "value": "ui-monospace,\"Cascadia Code\",Consolas,monospace"
+      }
+    ],
+    "--stat-color": [
+      {
+        "file": "app/web/index.html",
+        "line": 337,
+        "value": "var(--acc)"
+      },
+      {
+        "file": "app/web/index.html",
+        "line": 338,
+        "value": "var(--info)"
+      },
+      {
+        "file": "app/web/index.html",
+        "line": 339,
+        "value": "var(--success)"
+      },
+      {
+        "file": "app/web/index.html",
+        "line": 340,
+        "value": "var(--warn)"
+      }
+    ],
+    "--bg": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 6,
+        "value": "#f5f5f7"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 33,
+        "value": "#090b10"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 59,
+        "value": "#fbf3f1"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 81,
+        "value": "#171214"
+      }
+    ],
+    "--bg-grad": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 6,
+        "value": "#fafafa"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 33,
+        "value": "#0d1018"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 59,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 81,
+        "value": "#1b1518"
+      }
+    ],
+    "--surface": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 7,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 34,
+        "value": "#12161e"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 60,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 82,
+        "value": "#221b1e"
+      }
+    ],
+    "--surface-2": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 7,
+        "value": "#efeff2"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 34,
+        "value": "#181d27"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 60,
+        "value": "#fdf4f2"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 82,
+        "value": "#2b2327"
+      }
+    ],
+    "--surface-3": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 7,
+        "value": "#e7e7eb"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 34,
+        "value": "#202632"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 60,
+        "value": "#f8e7e2"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 82,
+        "value": "#342b30"
+      }
+    ],
+    "--surface-raised": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 8,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 35,
+        "value": "#242a36"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 61,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 83,
+        "value": "#31272c"
+      }
+    ],
+    "--group-surface": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 8,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 35,
+        "value": "#1e242f"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 61,
+        "value": "#ffffff"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 83,
+        "value": "#2d2429"
+      }
+    ],
+    "--editor-bg": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 8,
+        "value": "#f5f5f7"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 35,
+        "value": "#11151d"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 61,
+        "value": "#fbf3f1"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 83,
+        "value": "#211a1d"
+      }
+    ],
+    "--control-bg": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 9,
+        "value": "#fafafb"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 36,
+        "value": "#151a24"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 62,
+        "value": "#fffaf9"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 84,
+        "value": "#292126"
+      }
+    ],
+    "--control-bg-hover": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 9,
+        "value": "#f2f2f5"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 36,
+        "value": "#1b222d"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 62,
+        "value": "#fff6f4"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 84,
+        "value": "#33292e"
+      }
+    ],
+    "--line": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 10,
+        "value": "#d6d6dc"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 37,
+        "value": "#414954"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 63,
+        "value": "#e5d4d2"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 85,
+        "value": "#51424b"
+      }
+    ],
+    "--line-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 10,
+        "value": "#e7e7eb"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 37,
+        "value": "#28303d"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 63,
+        "value": "#efe1de"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 85,
+        "value": "#41353c"
+      }
+    ],
+    "--control-line": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 10,
+        "value": "#898992"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 37,
+        "value": "#858590"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 63,
+        "value": "#927e83"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 85,
+        "value": "#97868f"
+      }
+    ],
+    "--fg": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 11,
+        "value": "#333338"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 38,
+        "value": "#e7eaf0"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 64,
+        "value": "#33272c"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 86,
+        "value": "#f1e5eb"
+      }
+    ],
+    "--fg-strong": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 11,
+        "value": "#1d1d1f"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 38,
+        "value": "#f6f8fb"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 64,
+        "value": "#241b1f"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 86,
+        "value": "#fff3f7"
+      }
+    ],
+    "--mut": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 11,
+        "value": "#616169"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 38,
+        "value": "#b6b6bf"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 64,
+        "value": "#705f65"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 86,
+        "value": "#c6b6be"
+      }
+    ],
+    "--mut-2": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 11,
+        "value": "#65656d"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 38,
+        "value": "#afafb8"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 64,
+        "value": "#74626a"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 86,
+        "value": "#bfadb7"
+      }
+    ],
+    "--brand": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 12,
+        "value": "#fe2c55"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 55,
+        "value": "#ff2442"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 68,
+        "value": "#ff7902"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 74,
+        "value": "#07c160"
+      }
+    ],
+    "--brand-secondary": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 12,
+        "value": "#25f4ee"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 55,
+        "value": "#ff6a85"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 68,
+        "value": "#ffb04d"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 74,
+        "value": "#4fd68f"
+      }
+    ],
+    "--brand-mark": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 13,
+        "value": "linear-gradient(135deg,#25f4ee 0 46%,#fe2c55 54% 100%)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 56,
+        "value": "linear-gradient(135deg,#ff2442,#ff6a85)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 69,
+        "value": "linear-gradient(135deg,#ff7902,#ffb04d)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 75,
+        "value": "linear-gradient(135deg,#07c160,#4fd68f)"
+      }
+    ],
+    "--brand-shadow": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 14,
+        "value": "0 4px 14px -4px rgba(254,44,85,.35)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 57,
+        "value": "0 6px 16px -6px rgba(255,36,66,.30)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 70,
+        "value": "0 4px 14px -4px rgba(255,121,2,.38)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 76,
+        "value": "0 4px 14px -4px rgba(7,193,96,.38)"
+      }
+    ],
+    "--acc": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 15,
+        "value": "#c71f46"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 39,
+        "value": "#ff6687"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 58,
+        "value": "#c51b32"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 71,
+        "value": "#a44705"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 77,
+        "value": "#087843"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 80,
+        "value": "#ff758a"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 89,
+        "value": "#ffb478"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 90,
+        "value": "#64dca1"
+      }
+    ],
+    "--acc-hover": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 15,
+        "value": "#c3163e"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 39,
+        "value": "#c3163e"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 58,
+        "value": "#bf1532"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 71,
+        "value": "#893b04"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 77,
+        "value": "#066237"
+      }
+    ],
+    "--acc-solid": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 15,
+        "value": "#d91c45"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 39,
+        "value": "#d91c45"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 58,
+        "value": "#db1939"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 71,
+        "value": "#a44705"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 77,
+        "value": "#087843"
+      }
+    ],
+    "--on-accent": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 15,
+        "value": "#ffffff"
+      }
+    ],
+    "--acc-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 16,
+        "value": "color-mix(in srgb,var(--acc) 8%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 40,
+        "value": "color-mix(in srgb,var(--acc) 12%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 93,
+        "value": "color-mix(in srgb,var(--acc) 10%,transparent)"
+      }
+    ],
+    "--acc-ring": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 17,
+        "value": "color-mix(in srgb,var(--acc) 28%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 41,
+        "value": "color-mix(in srgb,var(--acc) 32%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 94,
+        "value": "color-mix(in srgb,var(--acc) 30%,transparent)"
+      }
+    ],
+    "--info": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 18,
+        "value": "#076c8e"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 42,
+        "value": "#78d7f6"
+      }
+    ],
+    "--success": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 18,
+        "value": "#07733f"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 42,
+        "value": "#67dda9"
+      }
+    ],
+    "--warn": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 18,
+        "value": "#925600"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 42,
+        "value": "#f6cd75"
+      }
+    ],
+    "--danger": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 18,
+        "value": "#be2440"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 42,
+        "value": "#ff91a3"
+      }
+    ],
+    "--chart-secondary": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 19,
+        "value": "#007078"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 43,
+        "value": "#25f4ee"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 65,
+        "value": "#076c8e"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 80,
+        "value": "#78d7f6"
+      }
+    ],
+    "--info-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 20,
+        "value": "color-mix(in srgb,var(--info) 8%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 44,
+        "value": "color-mix(in srgb,var(--info) 12%,transparent)"
+      }
+    ],
+    "--success-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 21,
+        "value": "color-mix(in srgb,var(--success) 9%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 45,
+        "value": "color-mix(in srgb,var(--success) 12%,transparent)"
+      }
+    ],
+    "--warn-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 22,
+        "value": "color-mix(in srgb,var(--warn) 9%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 46,
+        "value": "color-mix(in srgb,var(--warn) 12%,transparent)"
+      }
+    ],
+    "--danger-soft": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 23,
+        "value": "color-mix(in srgb,var(--danger) 9%,transparent)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 47,
+        "value": "color-mix(in srgb,var(--danger) 12%,transparent)"
+      }
+    ],
+    "--topbar-bg": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 24,
+        "value": "rgba(250,250,252,.92)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 48,
+        "value": "rgba(9,11,16,.94)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 65,
+        "value": "rgba(255,250,249,.94)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 87,
+        "value": "rgba(27,21,24,.94)"
+      }
+    ],
+    "--scrim": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 24,
+        "value": "rgba(28,28,32,.28)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 48,
+        "value": "rgba(0,0,0,.48)"
+      }
+    ],
+    "--sh-popover": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 28,
+        "value": "0 0 0 1px rgba(28,28,32,.04),0 4px 12px -4px rgba(28,28,32,.1),0 16px 40px -10px rgba(28,28,32,.18)"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 52,
+        "value": "0 0 0 1px rgba(255,255,255,.05),0 4px 12px -4px rgba(0,0,0,.3),0 16px 40px -10px rgba(0,0,0,.5)"
+      }
+    ],
+    "--control-h": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 29,
+        "value": "44px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 242,
+        "value": "38px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 306,
+        "value": "44px"
+      }
+    ],
+    "--card-padding": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 29,
+        "value": "22px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 242,
+        "value": "17px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 306,
+        "value": "16px"
+      }
+    ],
+    "--row-padding": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 29,
+        "value": "13px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 242,
+        "value": "9px"
+      },
+      {
+        "file": "app/web/appearance.css",
+        "line": 306,
+        "value": "12px"
+      }
+    ],
+    "--control-hover": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 95,
+        "value": "color-mix(in srgb,var(--fg) 5%,var(--surface))"
+      }
+    ],
+    "--control-pressed": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 96,
+        "value": "color-mix(in srgb,var(--fg) 9%,var(--surface))"
+      }
+    ],
+    "--selected-surface": [
+      {
+        "file": "app/web/appearance.css",
+        "line": 97,
+        "value": "color-mix(in srgb,var(--acc) 6%,var(--surface))"
+      }
+    ],
+    "--motion-quick": [
+      {
+        "file": "app/web/workbench.css",
+        "line": 323,
+        "value": "120ms"
+      }
+    ],
+    "--motion-state": [
+      {
+        "file": "app/web/workbench.css",
+        "line": 323,
+        "value": "160ms"
+      }
+    ],
+    "--motion-enter": [
+      {
+        "file": "app/web/workbench.css",
+        "line": 323,
+        "value": "220ms"
+      }
+    ]
+  }
+}

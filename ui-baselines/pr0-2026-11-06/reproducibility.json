@@ -1,0 +1,89 @@
+{
+  "comparison": "final full capture vs separate smoke7, identical final fixture and harness",
+  "images": [
+    {
+      "id": "douyin-light-comfortable-1440x960-comments",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-comments-selected",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-delete-confirm",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-comments-page2",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-comments-filtered",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-task-review",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-draft-editor",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-work-comments",
+      "same_png_sha256": true
+    },
+    {
+      "id": "douyin-light-comfortable-1440x960-dm",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-comments",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-comments-selected",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-delete-confirm",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-comments-page2",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-comments-filtered",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-task-review",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-draft-editor",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-work-comments",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-dm",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-1440x960-dm-draft-editor",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-599x960-comments-selected",
+      "same_png_sha256": true
+    },
+    {
+      "id": "xhs-dark-compact-599x960-draft-editor",
+      "same_png_sha256": true
+    }
+  ]
+}

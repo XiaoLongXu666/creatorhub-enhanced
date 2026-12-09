@@ -1,0 +1,26 @@
+/* Chaoshu Intelligence V1.1. Shared by the workbench, desktop and guide.
+   Source of truth: generated copies are emitted by the UI build. */
+:root {
+  --cs-deep:#031b29; --cs-deep-2:#062b3b; --cs-cyan:#19c9c6; --cs-glow:#70eee2;
+  --cs-bg:#031b29; --cs-panel:#0a3040; --cs-panel-2:#072532; --cs-raised:#0d3b4a;
+  --cs-text:#eaf7f8; --cs-muted:#a4c2c9; --cs-faint:#8bb0bb;
+  --cs-accent:#70eee2; --cs-solid:#19c9c6; --cs-on-accent:#032a35;
+  --cs-line:rgba(112,238,226,.24); --cs-line-soft:rgba(112,238,226,.14);
+  --cs-control:#062431; --cs-control-line:#527e89; --cs-hover:#104353;
+  --cs-success:#48d6a0; --cs-warning:#f0c56b; --cs-danger:#ff8e98; --cs-info:#83dce9;
+  --cs-shadow:0 12px 36px rgba(0,0,0,.14); --cs-float:0 24px 72px rgba(0,0,0,.45);
+  --cs-scrim:rgba(0,8,15,.76); --cs-radius:12px; --cs-radius-lg:16px;
+  --cs-font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+/* Preserve the existing explicit day/night/system preference. The brand shell
+   remains deep sea blue; daytime work surfaces use the same blue/cyan family. */
+:root[data-theme="light"] {
+  --cs-bg:#edf4f6; --cs-panel:#ffffff; --cs-panel-2:#f0f7f8; --cs-raised:#ffffff;
+  --cs-text:#123442; --cs-muted:#466774; --cs-faint:#53727d;
+  --cs-accent:#087c7b; --cs-solid:#087d7d; --cs-on-accent:#ffffff;
+  --cs-line:#b7d1d8; --cs-line-soft:#d6e5e9;
+  --cs-control:#f8fbfc; --cs-control-line:#789aa5; --cs-hover:#e2f2f3;
+  --cs-success:#14734f; --cs-warning:#8a5a12; --cs-danger:#b72d45; --cs-info:#146b8b;
+  --cs-shadow:0 10px 30px rgba(3,27,41,.05); --cs-float:0 24px 72px rgba(3,27,41,.2);
+  --cs-scrim:rgba(0,15,25,.5);
+}

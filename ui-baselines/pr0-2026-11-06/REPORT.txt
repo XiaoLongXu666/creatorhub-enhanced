@@ -1,0 +1,93 @@
+CreatorHub PR 0 — 现有 UI 基线与兼容性审查
+采集日期：2026-11-06。范围：当前工作区（包含用户已有未提交修改），不是纯 HEAD。
+
+结论
+已按现有离线预览采集抖音、小红书的浅色/深色、舒适/紧凑密度基线；仅新增本目录中的报告、截图、样式证据、日志与复现脚本。没有开始 PR 1，也没有修改业务代码、主题、导航、DOM ID、Bridge 或任务操作路径。现有问题作为基线缺陷保留，不能把本次结果解释为“所有回归通过”或“真实平台发送可用”。
+
+1. 安全边界与可复现条件
+• 开始时有 12 个已跟踪修改、6 个未跟踪文件，完整列表见 git-status-before.txt；文件哈希见 source-hashes-before.json。最终核对见 integrity.json 与 git-status-after.txt。
+• 隔离副本 /tmp/creatorhub-pr0-4fvryg52，只复制源码、预览资源与测试；未复制真实 config.yaml、数据库、浏览器 Profile。未启动 app.main、服务进程或任务引擎；未登录平台。
+• 使用现有 preview/build_preview.py、preview/demo-api.js 和 tests/fixtures/workbench-api.js，再叠加本目录 fixture.js。只对模拟评论执行批量删除；打开已有模拟私信会触发 fetch-history / mark-read，二者均由内存 mock 响应。所有其他写请求拒绝。原生网络只允许本次临时 127.0.0.1 静态站，/api/ 被阻断；WebSocket 关闭，Service Worker 禁用。每个 context 都是新建隔离环境。
+• Chromium 149.0.7827.55（Patchright 下载的 v1228；完整可执行文件 SHA-256 见 capture-environment.json），DPR 1，locale zh-CN，时区 Asia/Shanghai，固定时间 2026-09-09 10:00:00（北京时间），高度 960。宽度 1440、1101/1099、861/859、601/599；light/dark × comfortable/compact × douyin/xhs，共 56 个 context。
+• 所有基线均为桌面指针语义 has_touch=false，motion=reduced，关闭新手向导。不是手机真机、Safari 或 iOS 键盘验证。已有浏览器测试另覆盖 375px 及横屏布局，但未作为这组固定截图。
+• fixture.js 提供每个平台 25 条评论（本地 ID 101–125、准确模拟评论 ID、同名同文不同目标、顶层与回复、两个来源任务、分页），七种任务状态及既有模拟会话。固定数据仅用于 UI 表现，不代表平台能力。
+• fonts.txt 记录宿主字体清单；关键控件 -sources.json 记录实际字体。跨机器比图必须保持字体、浏览器二进制、DPR、视口、主题、密度、系统渲染环境一致。截图采用原 app/web 已提交/工作区资源；隔离构建后已恢复原资源再采集。
+
+2. 截图索引与覆盖
+最终共 208 张：172 张主矩阵 + neutral/ 下 36 张无遮挡桌面补充。主矩阵保留模拟删除成功/失败的 toast，补充图通过原有“关闭提示”按钮关闭提示后采集，未改 CSS/DOM 或替换主图。两次独立运行重叠的 21 张主图 SHA-256 全部一致（reproducibility.json）。
+入口 index.html 可逐图打开；index.json 包含主矩阵截图 SHA-256、平台、主题、密度、视口、滚动偏移、full_page 标记与计算样式路径，all-images.json 汇总全部 208 张。full_page 图片实际高度可能超过 960，视口高度仍为 960。styles/ 中每张图都有对应 JSON，桌面选中评论与编辑弹窗另有匹配 CSS 规则证据。
+• 桌面 1440：comments（默认折叠）、comments-selected（选中并展开筛选工具栏）、delete-confirm、comments-page2（跨页选择）、comments-filtered（固定关键词）、task-review（七种状态）、draft-editor、work-comments、dm；小红书额外 dm-draft-editor。
+• 三个断点两侧：每种平台/主题/密度均采 comments-selected 与 draft-editor。这是关键评论列表/操作区/弹窗断点覆盖，不代表所有业务页面的所有尺寸均已截图。
+• review/task 截图只显示既有按钮，不点击“通过”“全部通过”“立即发”“核对结果”，不保存编辑。私信截图不输入或发送消息。
+• 每张截图不可覆盖；capture.py 对已有 index.json 或 PNG 拒绝写入。后续差异必须写到新的目录并与本次比较，不能更新本次基线消除失败。
+
+3. 导航、DOM 与 Bridge 的真实关系
+app/web/index.html 定义旧 DOM 和 onclick；app/web/app.js 维护平台、账号、筛选、分页、selComment、任务与弹窗函数。frontend/workbench.jsx 通过 CreatorHubBridge 获取 context 并组织现有节点，而非独立业务实现：
+• groupSpecs（约第 67 行）：comments → 监控目标 / 评论记录；autocomment → 评论规则 / 任务与审核；hub 内含作品及私信。
+• NodeHost（第 159 行）与 #wb-form-parking 移动原节点，Sheet/Tabs/Portal 承载原表单。禁止复制相同 ID 或替换节点导致旧监听失效。
+• 第 452–465 行把 .manage-toolbar 除搜索框和计数之外的子节点全部放入 details.wb-filter-details。实际桌面与窄屏都折叠，“全选 / 已选 / 批量删除 / 清空评论 / Excel 导出”随筛选面板一起展开；不能只看 index.html 就认定工具栏始终可见。
+• CreatorHubBridge（app.js:8336）：selectPlatform、getContext、navigate、openAccount、openQueue、retry。工作台依赖这些现有语义，不应扩建另一套导航或登录管理。
+• frontend/ui/primitives.jsx：已有 Sheet、ActionMenu、Tabs、Icon；ActionMenu 接收真实 button 列表，最后调用 button.click()，并尊重 disabled、危险操作分隔和焦点返回。可以复用，不需增加组件库。
+• appearance.js 管理主题/密度/动效；workspace-ui.js 管理既有自定义 select/date 控件；engine-settings.js 保持原设置行为。submissions.js 处理白名单提交的指纹和 Idempotency-Key，预览构建器主动去掉它。因此本次截图不验证其生产集成；已有 web_submissions.cjs 离线测试通过。
+• frontend/build.mjs 从 workbench.jsx 构建 app/web/workbench.js，并生成图标及许可证文件；后续若修改 JSX 应提交正常生成物，不能手改压缩包。
+
+4. 视觉变量与可复用控件
+实际 CSS 顺序：index.html 内联样式 → appearance.css → workbench.css。不能仅凭前面的声明推断最终效果，后者多次覆写同一选择器。完整 token 值按截图记录，CSS token 定义位置另见 visual-tokens.json。
+四种平台/主题的主要值（舒适/紧凑共享配色）：
+抖音浅色：--bg #f5f5f7，--surface #ffffff，--fg #333338，--acc #c71f46，--acc-solid #d91c45，--line #d6d6dc。
+抖音深色：--bg #090b10，--surface #12161e，--fg #e7eaf0，--acc #ff6687，--acc-solid #d91c45，--line #414954。
+小红书浅色：--bg #fbf3f1，--surface #ffffff，--fg #33272c，--acc #c51b32，--acc-solid #db1939，--line #e5d4d2。
+小红书深色：--bg #171214，--surface #221b1e，--fg #f1e5eb，--acc #ff758a，--acc-solid #db1939，--line #51424b。
+来源：appearance.css:4、31、54、79；派生 hover/pressed/selected 在 body 解析（第 92 行附近）。字体、圆角、边框、阴影、间距应直接复用 --sans/--mono、--r/--r-lg、--line/--line-soft、--sh-*、--control-h 等，不引入另一套值。
+实测代表值（1440，抖音浅色舒适；其他组合以 JSON 为准）：
+• #comment-selall-btn：ghost sm，12px 字号，32px 高，padding 5px 10px，gap 6px，圆角 7px。
+• #comment-query：13px 字号，44px 高，padding 9px 12px 9px 38px，圆角 10px；紧凑模式高度 38px。599px 时输入字体 16px、控件高度恢复 44px。
+• .toolbar-actions：flex，gap 8px；在 .wb-filter-body 中 padding 0、无背景/边框、margin 0。Excel 容器 order:10 / margin-left:auto，因此 DOM 中先出现却在视觉末端。
+• 评论表：.watch-record-table / .comment-record-table；右侧操作列 112px。<=1100 转卡片，复选框 label 44×44、input 20×20，不新增一套表格。
+• 弹窗：#uimodal → .rp-box → .ui-modal-head / #ui-body / .ui-modal-footer / #ui-actions；#ui-inp、#ui-ok 和取消按钮沿用原 uiPrompt/uiConfirm。圆角最终来自 workbench.css 后段（桌面 22px，<=600 模态覆写 20px），不是 index.html 最初定义。
+• 状态沿用 AC_TASK_ST / AC_TASK_PILL（app.js:7662–7663）：draft 草稿待审、pending 排队中、doing 发送中、uncertain 结果待确认、done 已发送、failed 失败、canceled 已取消；draft/doing/uncertain 复用 downloading，不能另造颜色或把 uncertain 显示为失败/成功。
+• CSS 来源证据：每个 sources 文件包含 selector、origin、declarations、继承、media、CSS range；range 行号从 0 起，阅读源码时加 1。sourceURL 中临时端口仅定位预览资源。匹配规则列表不等于“全部生效”，最终值以配套 computed 为准。
+
+5. 评论选择及删除：已验证与源码推断分开
+已验证（interaction-checks.json，8 个桌面组合）：单条选择；取消确认不发模拟删除请求；翻页保留；第二页追加后跨页并集；搜索清空选择；全选只选当前页；模拟 500 失败保留选择；确认删除精确提交 ids=[101..110]；成功清空选择。
+源码证据：app.js:6173–6195、2284–2290、6988–7016。selComment 是本地数据库行 ID Set，不是平台评论 ID；同名/同文不能作为互动目标标识。commentToggleAll 只遍历当前渲染复选框；取消全选也仅影响当前页，不能据此承诺“清空所有跨页选择”。header checkbox 使用 indeterminate 表示当前页部分选中。
+源码推断（本次未单独新增断言）：平台切换、来源切换及 resetPage=true 清空选择；改变 page size 重置页码但 refreshComments() 不主动清空，因此跨页选择可能保留。既有来源与日期浏览器测试通过，覆盖任务 A/B 隔离、来源切换、日期错误、删除监控后历史记录保留。
+风险：commentBatchDelete 在弹窗出现时读取数量，await uiConfirm 之后再从可变 Set 读取 ids；后台/平台状态变化可能让确认对象与实际提交对象不同。成功时 clear() 清整个 Set，也会抹去等待期间的新选择。本次未改旧删除路径，也未宣称该竞争条件已动态复现。
+安全复用建议：只复用复选框、选中计数及用户选择机制；打开互动草稿时立即复制 IDs 并冻结 platform/account/scope，按 ID 重新解析准确 comment_id、work_id 与用户身份，展示可用/缺失/过期原因。不要把查询当前页结果代替跨页完整目标；不要从显示昵称推断身份。提交成功只处理这份快照，失败/结果不明保留快照且允许核对；新增提交走既有防重机制及后端任务去重，不把 batch-delete 的实现直接套到发送上。
+
+6. 新入口的具体位置与最小 UI 修改方案（仅方案，未实施）
+• 首选 app/web/index.html:3290–3294 的评论记录 .toolbar-actions：在 #comment-selcount 后、#comment-batchbtn 前插入一个 ghost sm「互动」入口，使用现有 ActionMenu 承载「公开回复草稿」「私信草稿」「AI 生成」。原“全选→已选→批量删除→清空评论”相对顺序保持，Excel 仍由 order:10 放在末端；不移动旧按钮，不增加顶层导航。三个入口放菜单可减少 601px/599px 工具栏新增拥挤；现有“筛选与导出”折叠规则保持。需要让这些功能始终外露时应另提明确交互变更，不能顺便搬出旧工具栏。
+• ActionMenu 可在本组新增挂载点并以旧式 button handler 为业务入口；只在 workbench.jsx 中增加这个局部 slot，保持 NodeHost 和 Bridge。不要重写 workbench.jsx 或 app.js。
+• 草稿编辑沿用 uiPrompt 的 #ui-inp、#ui-ok、#ui-feedback、busy/inert 与焦点恢复。AI 生成作为编辑区现有按钮级别的 ghost sm 次要动作，生成结果可编辑，确认按钮仍表示保存草稿；不得把“保存”偷偷变为发送。
+• 没有选择、缺 comment_id、身份不可解析、账号/平台能力未验证时用 disabled 和可见的原因说明（可关联 aria-describedby），不能仅靠颜色或 disabled 按钮上的 title。不得因存在发送接口就启用“首次私信”。
+• 评论任务继续进入现有 autocomment / 任务与审核；既有 editTaskContent、approveTask、approveAllDrafts、resolveTaskResult 路径保留。小红书 editDmDraft 使用现有 DM 草稿结构（app.js:3565），抖音首次私信草稿衔接是否有后端契约必须先核实，不能仅复制前端状态。
+• AI 批量生成应先冻结目标、展示草稿与跳过原因，再创建待审核任务。公开回复与私信目标必须分开核对，不默认自动通过，不新增并行调度器。
+建议涉及文件：index.html（局部入口与可访问性说明）、app.js（局部能力/快照/草稿事件）、workbench.jsx（可选菜单 slot）、必要时 submissions.js（经后端幂等协议确认后扩展白名单）、对应 tests 与生成 workbench.js。appearance.css、全局 workbench.css、导航、页面宽度默认无需修改。若组件确需补规则，仅限新局部选择器，逐项用本基线比图。
+
+7. 响应式与兼容风险
+• 1101→1099：评论表格变卡片，表头全选不再可见；顶部“全选”仍在折叠工具组。新增行按钮不能挤掉复选框、来源链接或现有删除入口。
+• 861→859：侧边栏切为移动导航，顶部占用与滚动行为变化；不能固定假定内容起点 x 或硬编码可视高度。
+• 601→599：筛选/工具组重新排版，输入高度与字体切换；当前 601px 日期三列使右端被裁切，documentWidth≈604 > viewport601，599px 两列无同样问题。截图保留，不修复、不裁切隐藏。详见 coverage.json 的 overflow_images。
+• 599px 既有 .ghost.sm 批量按钮仍实测 32px，高于/低于其他控件取决于选择器；不能宣称所有移动按钮都有 44px 触控目标。评论复选框 label 的 44px 已由测试验证。
+• 滚动/分页改变可见位置；截图元数据记录 scroll。新增控件需验证卡片、分页和自定义 select/date popup 的层叠、遮挡、焦点返回；不能通过改变全局表格宽度解决局部拥挤。
+• 已有两个浏览器回归失败（见下一节），以及 preview login-view.js 404。新功能 PR 必须保留失败说明或单独修复，并证明没有新增失败；不可把旧失败静默标为通过。
+
+8. 测试与构建结果（全部在隔离副本）
+• npm run build:ui：通过。默认 Node v14.21.3 可完成该构建；只有 workbench-licenses.txt 重建哈希不同，见 build-artifact-differences.json。JS/HTML 等无差异。未把重建结果回写用户工作区。
+• 离线测试：test_web_optimizations.py、test_web_appearance.py、test_web_status_labels.py、test_preview_screenshots.py。
+  默认 Node14：40 passed / 19 failed；其中 18 个 Node VM 用例因 node:assert/strict 不可用失败。
+  隔离 PATH 指向 Patchright 自带 Node24.16.0：58 passed / 1 failed。剩余 test_preview_includes_all_appearance_assets：HTML 引入 /static/login-view.js，但 preview/build_preview.py 未复制/重写它。这是当前工作区预览资源集成问题，不能直接归因于线上 UI。
+• 默认浏览器启动：选定 1 个用例 error（24 deselected），系统未安装 /opt/google/chrome/chrome。另一个本机 Snap Chromium 与宿主 GLIBC 不兼容，改用临时缓存中的固定 Chromium。没有改测试源码或断言。
+• 固定 Chromium，通过显式 -p pytest_browser_adapter 只替换启动路径、阻断非离线网络：test_web_appearance_browser.py、test_watch_record_browser.py、test_content_provenance_browser.py、test_monitor_intervals_browser.py 合计 47 passed / 2 failed。
+  test_workbench_ios_editor_retry_validation_and_fingerprint：busy 前后 #ui-ok 宽度差 1.7216796875px（阈值 <=1）；此测试名称含 iOS，但实际仍为 Chromium 场景，不能据此声称 iOS 真机问题。
+  test_workbench_other_composers_and_settings_draft：设置页焦点在“外观与体验”后按 ArrowRight，“下载设置” aria-selected 仍为 false。
+  针对这两项再次运行仍 2 failed / 23 deselected。原始日志与 JUnit 均保留；不修改预期或截图。
+• 额外运行现有未跟踪 tests/web_dm_history.cjs（Node24）：通过，覆盖游标精度、历史分页、错误/重试和账号切换隔离。它未被上述 pytest 参数列表收集，因此单独记录，未计入 58。
+• 固定截图脚本的视觉/交互断言通过，网络日志仅记录已知 login-view.js 404。构建成功、离线逻辑测试成功和真实平台能力是三个不同结论，后者本阶段完全未验证。
+详见 logs/ 中原始文本与 XML；tests-summary.json 提供机器可读统计。早期 capture-smoke*.log 是采集脚本适配原有 DOM 的过程记录，不计为产品回归失败；最终完整采集与重现比较独立记录。
+
+9. 下一阶段验收与回退
+本次 PR 0 交付应只包含 ui-baselines/pr0-2026-11-06/；不要将用户原有修改带入本 PR。本次没有创建 Git commit、外部 PR 或发布预览。
+后续最小 UI PR：冻结后端能力/草稿契约 → 评论工具组增加局部菜单 → 复用编辑弹窗/既有审核视图 → 扩充固定数据的禁用原因、跨页快照、失败/结果不明用例 → 在全矩阵新目录采集并与本次比较。禁止未验证平台发送能力直接开放按钮。
+每个涉及 UI 的 PR 应列：修改文件、新增按钮/控件、页面结构变化、复用样式组件、前后截图、旧操作路径变化（预期无）、测试结果及原有失败。全局主题/导航/宽度变化必须为零。
+回退仅撤销该 PR 的局部 UI/生成物与对应提交，不删除旧任务处理函数，不碰配置、数据库或 Profile；PR 0 自身回退只移除这次新增证据目录。保留带已知问题的原始截图，问题修复需独立审查及新版本基线。

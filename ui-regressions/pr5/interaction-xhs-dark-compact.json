@@ -1,0 +1,15 @@
+{
+  "theme": "dark",
+  "density": "compact",
+  "platform": "xhs",
+  "timestamp": "2026-11-07T02:36:02.823Z",
+  "timezone": "Asia/Shanghai",
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "browser": "149.0.7827.55",
+  "fixture": "tests/fixtures/interactions-api.js"
+}

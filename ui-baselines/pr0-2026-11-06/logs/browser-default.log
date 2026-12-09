@@ -1,0 +1,69 @@
+E                                                                        [100%]
+==================================== ERRORS ====================================
+______ ERROR at setup of test_preference_persistence_system_and_keyboard _______
+
+tmp_path = PosixPath('/tmp/pytest-of-zhike/pytest-121/test_preference_persistence_sy0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77bc2d2e7350>
+request = <SubRequest 'ui' for <Function test_preference_persistence_system_and_keyboard>>
+
+    @pytest.fixture
+    def ui(tmp_path, monkeypatch, request):
+        from preview import build_preview
+        shutil.copytree(build_preview.ROOT / "assets" / "screenshots", tmp_path / "assets" / "screenshots")
+        monkeypatch.setattr(build_preview, "ROOT", tmp_path)
+        site = tmp_path / "site"
+        build_preview.build(site)
+        if request.node.name.startswith("test_workbench"):
+            api_fixture = Path(__file__).parent / "fixtures" / "workbench-api.js"
+            with (site / "demo-api.js").open("a", encoding="utf-8") as script:
+                script.write("\n" + api_fixture.read_text(encoding="utf-8"))
+    
+        class QuietHandler(SimpleHTTPRequestHandler):
+            def log_message(self, *_args):
+                pass
+    
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(site)))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        origin = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as playwright:
+>               browser = playwright.chromium.launch(channel="chrome", headless=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web_appearance_browser.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/sync_api/_generated.py:16212: in launch
+    self._sync(
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_browser_type.py:82: in launch
+    await self._channel.send(
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py:52: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <patchright._impl._connection.Connection object at 0x77bc2d3c9fd0>
+cb = <function Channel.send.<locals>.<lambda> at 0x77bc2d5a4360>
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -> Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        st: List[inspect.FrameInfo] = getattr(
+            task, "__pw_stack__", None
+        ) or inspect.stack(0)
+        parsed_st = _extract_stack_trace_information_from_stack(st, is_internal, title)
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+>           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           patchright._impl._errors.Error: BrowserType.launch: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome
+E           Run "patchright install chrome"
+
+/media/zhike/TiPlus7100/xl/creatorhub/.venv/lib/python3.11/site-packages/patchright/_impl/_connection.py:504: Error
+=========================== short test summary info ============================
+ERROR tests/test_web_appearance_browser.py::test_preference_persistence_system_and_keyboard
+24 deselected, 1 error in 0.66s

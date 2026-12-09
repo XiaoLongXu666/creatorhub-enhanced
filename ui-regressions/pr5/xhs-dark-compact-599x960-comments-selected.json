@@ -1,0 +1,59 @@
+{
+  "scroll": {
+    "x": 0,
+    "y": 503
+  },
+  "documentWidth": 589,
+  "styles": {
+    "#comment-selall-btn": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "12px",
+      "borderRadius": "7px",
+      "color": "rgb(241, 229, 235)",
+      "backgroundColor": "rgb(34, 27, 30)",
+      "padding": "5px 10px",
+      "gap": "6px",
+      "height": "32px"
+    },
+    "#comment-batchbtn": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "12px",
+      "borderRadius": "7px",
+      "color": "rgb(255, 145, 163)",
+      "backgroundColor": "color(srgb 1 0.568627 0.639216 / 0.12)",
+      "padding": "5px 10px",
+      "gap": "6px",
+      "height": "32px"
+    },
+    "#comment-query": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "16px",
+      "borderRadius": "10px",
+      "color": "rgb(241, 229, 235)",
+      "backgroundColor": "rgb(41, 33, 38)",
+      "padding": "9px 12px 9px 38px",
+      "gap": "normal",
+      "height": "44px"
+    },
+    ".toolbar-actions": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable\", \"Segoe UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "14px",
+      "borderRadius": "0px",
+      "color": "rgb(241, 229, 235)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "0px",
+      "gap": "8px",
+      "height": "auto"
+    }
+  },
+  "name": "xhs-dark-compact-599x960-comments-selected",
+  "browser": "149.0.7827.55",
+  "viewport": {
+    "width": 599,
+    "height": 960
+  },
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "fixture": "ui-baselines/pr0-2026-11-06/fixture.js",
+  "before": "../../ui-baselines/pr0-2026-11-06/screenshots/xhs-dark-compact-599x960-comments-selected.png"
+}

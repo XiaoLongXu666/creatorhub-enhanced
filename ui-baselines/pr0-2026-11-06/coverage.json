@@ -1,0 +1,40 @@
+{
+  "primary_contexts": 56,
+  "primary_images": 172,
+  "neutral_images": 36,
+  "all_images": 208,
+  "scenes": {
+    "comments": 8,
+    "comments-selected": 56,
+    "delete-confirm": 8,
+    "comments-page2": 8,
+    "comments-filtered": 8,
+    "task-review": 16,
+    "draft-editor": 64,
+    "work-comments": 16,
+    "dm": 16,
+    "dm-draft-editor": 8
+  },
+  "primary_widths": {
+    "1440": 76,
+    "1101": 16,
+    "1099": 16,
+    "861": 16,
+    "859": 16,
+    "601": 16,
+    "599": 16
+  },
+  "overflow_images": [
+    "douyin-light-comfortable-601x960-comments-selected",
+    "douyin-light-compact-601x960-comments-selected",
+    "douyin-dark-comfortable-601x960-comments-selected",
+    "douyin-dark-compact-601x960-comments-selected",
+    "xhs-light-comfortable-601x960-comments-selected",
+    "xhs-light-compact-601x960-comments-selected",
+    "xhs-dark-comfortable-601x960-comments-selected",
+    "xhs-dark-compact-601x960-comments-selected"
+  ],
+  "browser_page_errors": 0,
+  "blocked_network_requests": 0,
+  "known_login_view_404_responses": 64
+}

@@ -1,0 +1,277 @@
+"""配置加载。对应逆向 internal/config。"""
+from __future__ import annotations
+
+import os
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import List
+
+import yaml
+
+
+@dataclass
+class EngineConfig:
+    # Manual Web login/profile/own-content reads only; automation and writes stay disabled.
+    tiktok_web_enabled: bool = True
+    tiktok_read_mode: str = "native"  # native | browser; no implicit fallback
+
+    scan_interval_seconds: int = 300
+    worker_pool_size: int = 2          # 下载并发(跨作品)
+    scan_concurrency: int = 2          # 同时抓取的目标数(并发浏览器上下文)
+    block_media_resources: bool = False  # 屏蔽图片/视频/字体加载(省带宽但可能打断抖音 SPA 致拿不到数据,默认关)
+    monitor_initial_backfill_count: int = 0  # 新增博主时回填最近 N 条;0=仅建立时间基线,-1=尽可能全量
+    comment_recent_works: int = 5      # 监控评论时,只看每个目标最近 N 条作品
+    comment_recent_days: int = 7       # 且仅限最近多少天内发布的作品
+    comment_max_scrolls: int = 6       # 评论区翻页深度(滚动容器次数,越大扫得越深)
+    danmaku_recent_works: int = 5      # 弹幕监控账号模式默认扫描的近期作品数
+    danmaku_recent_days: int = 7       # 弹幕监控账号模式默认作品时间范围
+    danmaku_max_scrolls: int = 6       # 弹幕抓取默认翻页/加载轮次
+    danmaku_probe_step_seconds: float = 1.0  # 播放页时间轴探测步长(秒)
+    danmaku_max_probe_points: int = 120       # 单条视频最多探测的时间点数
+    danmaku_max_records_per_scan: int = 1000  # 单轮最多入库弹幕数,0=不限
+    danmaku_max_records_total: int = 0        # 每个监控最多保留记录数,0=不限
+    account_check_interval_seconds: int = 1800  # 账号体检/闲置保活轮询间隔(0=关闭)
+    idle_keepalive_hours: float = 6.0  # 闲置保活阈值:账号距上次活跃超此时长才摸一次(0=每轮都摸,退回旧行为)
+    # 自有账号评论模式:创作中心评论管理页(实验性,抖音改版时改这里)
+    creator_comment_url: str = "https://creator.douyin.com/creator-micro/interaction/comment-management"
+    # 自有账号弹幕模式:创作中心弹幕管理页(实验性,抖音改版时改这里)
+    creator_danmaku_url: str = "https://creator.douyin.com/creator-micro/interaction/danmaku-management"
+    request_timeout_seconds: int = 20
+    douyin_captcha_wait_seconds: int = 300  # 关键词采集遇验证时被动等待人工处理；期间不重试接口
+    douyin_keyword_gap_seconds: float = 8.0  # 同一任务内相邻抖音关键词的最小停顿
+    download_timeout_seconds: int = 120
+    media_dir: str = "./data/media"
+    user_agent: str = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+    )
+    # ── 多账号风控隔离 ──
+    profiles_dir: str = "./data/profiles"   # 每账号持久化浏览器 profile 根目录
+    max_live_contexts: int = 6              # 同时常驻的浏览器 context 上限(LRU 驱逐,控内存)
+    # 全局浏览器运行时；账号可用 browser_backend 单独覆盖。
+    browser_backend: str = "local"          # local | fingerprint_chromium
+    fingerprint_chromium_path: str = ""     # 开源 fingerprint-chromium 的 chrome/chrome.exe
+    fingerprint_chromium_root: str = ""     # 多内核扫描根目录；递归发现 chrome/chrome.exe
+    fingerprint_chromium_allow_headless: bool = False  # 上游无头画像不完整，默认强制有头
+    fingerprint_chromium_platform: str = "auto"       # auto | windows | linux | macos
+    # 小红书浏览器:默认优先连接 CreatorHub 管理的每账号系统 Chrome CDP。
+    xhs_browser_mode: str = "auto"          # auto | cdp | patchright
+    # 账号浏览器默认常驻并复用同一 Profile/任务页；空闲后统一回收。旧配置
+    # xhs_cdp_idle_seconds 仍兼容，0 表示仅按 LRU、显式关闭或退出回收。
+    resident_browser_sessions: bool = True
+    browser_session_idle_seconds: int = 1800
+    xhs_cdp_idle_seconds: int | None = None
+    # 小红书读取默认也走账号浏览器页面，避免扫码 Cookie 在浏览器与签名直连
+    # 客户端之间切换 UA/TLS/Client-Hints。api 只保留为显式兼容模式。
+    xhs_read_mode: str = "browser"           # browser | api
+    douyin_read_mode: str = "hybrid"         # hybrid | api | browser
+    # 本账号管理中的独立读取通道。资料与粉丝已支持直连；其余三项保留
+    # 独立开关，待协议完整可验证后无需再迁移配置。
+    douyin_profile_mode: str = "hybrid"      # hybrid | api | browser
+    douyin_followers_mode: str = "hybrid"    # hybrid | api | browser
+    douyin_dm_sync_mode: str = "hybrid"      # hybrid | api | browser
+    douyin_creator_danmaku_mode: str = "hybrid"  # hybrid | api | browser
+    douyin_publish_mode: str = "browser"     # browser (api reserved)
+    # browser=页面写入；api=仅网页 HTTP/imapi；hybrid=API 优先、明确拒绝时页面回退。
+    # 不确定的网络结果一律不回退，避免重复提交非幂等写请求。
+    douyin_write_mode: str = "browser"       # browser | api | hybrid
+    xhs_keyword_gap_seconds: float = 10.0    # 同一任务相邻关键词的最小停顿
+    xhs_item_gap_seconds: float = 2.5         # 相邻详情/评论读取的最小停顿
+    xhs_request_jitter: float = 0.35          # 上述停顿的正向随机抖动比例
+    xhs_publish_mode: str = "browser"       # browser | api(API 仅为显式兼容模式)
+    # 小红书 Web 私信。监控只读；命中规则后仍进入统一 DM 限速队列。
+    xhs_dm_monitor_enabled: bool = False
+    xhs_dm_poll_interval_seconds: int = 120
+    xhs_dm_realtime_enabled: bool = True
+    xhs_dm_realtime_debounce_seconds: float = 1.5
+    xhs_dm_fallback_interval_seconds: int = 600
+    xhs_dm_max_conversations_per_poll: int = 2
+    xhs_dm_poll_jitter: float = 0.35
+    xhs_dm_auto_reply_enabled: bool = False
+    active_accounts: int = 3                # 同一时刻最多并发活跃的账号数(错峰)
+    scan_jitter: float = 0.15              # 周期扫描额外等待 0–15%，同一轮稳定，不缩短基础周期
+    initial_scan_spread_seconds: int = 60  # 新监控/规则首次自动执行额外等待 0–60 秒；0 关闭
+    route_download_via_proxy: bool = True   # 媒体下载是否走账号代理(避免 CDN 拉流暴露真实 IP)
+    # ── 自动评论风控闸(写操作最敏感,宁慢勿快)──
+    comment_daily_cap_per_account: int = 30  # 每账号每日自动评论总上限(跨所有规则),0=不限
+    comment_min_gap_seconds: int = 60        # 同账号两条评论的全局最小间隔(秒)
+    comment_jitter: float = 0.4              # 评论排队间隔额外增加 0–40%，不缩短最小间隔
+    comment_hourly_cap_per_account: int = 10  # 每账号每小时自动评论上限(比日上限更贴人类节律),0=不限
+    comment_risk_cooldown_seconds: int = 21600  # 平台拒绝/验证后暂停该账号写操作(默认6小时)
+    # 小红书评论发布通道:browser=页面操作;api=显式兼容;manual=只保留草稿。
+    xhs_comment_write_mode: str = "browser"  # browser | api | manual
+    # true=先存草稿,人工点击“通过”后由队列自动发布; false=生成后直接排队发布。
+    xhs_comment_review_before_publish: bool = True
+    # 抖音发评论用有头浏览器(弹真实窗口):抖音对无头写操作常降级/拦截,有头更稳,
+    # 且能让你手动过验证码;量大嫌弹窗可设 false 试无头。
+    comment_browser_headed: bool = True
+    # ── 本账号写操作风控闸(取关/回关/私信,与自动评论同级)──
+    #   关注/取关是抖音封号重灾区,默认比评论更保守。
+    action_daily_cap_per_account: int = 20   # 每账号每日写操作总上限(跨所有动作),0=不限
+    action_hourly_cap_per_account: int = 6   # 每账号每小时写操作上限,0=不限
+    action_min_gap_seconds: int = 90         # 同账号两次写操作全局最小间隔(与任务级 min_gap 取大)
+    # ── 活跃时段(夜间静默)──
+    #   仅约束「写操作」(评论/关注/取关/私信)自动排队执行;读取抓取不受影响。
+    #   按东八区(账号时区)小时判定,避免整个账号矩阵在深夜齐发的机器特征。
+    quiet_hours_enabled: bool = True         # 夜间静默总开关
+    active_hours_start: int = 8              # 活跃起点小时(含),0-23
+    active_hours_end: int = 24               # 活跃止点小时(不含);可 >24 表示跨零点(如 25=次日 1 点)
+    verify_proxy_region: bool = True         # 体检时探测代理出口国家,与账号时区不一致则告警
+    # 新建 native 账号的写操作环境门禁。存量 legacy 账号不受这组开关影响。
+    native_write_gate_enabled: bool = True
+    native_write_require_system_chrome: bool = True
+    native_write_require_verified_proxy: bool = True
+    native_write_proxy_max_age_seconds: int = 86400
+    browser_exit_probe_url: str = "https://ipinfo.io/json"
+    # ── 本账号作品健康监控(B5:盯自己作品的流量/0播/违规,发现异常推送通知)──
+    #   借鉴竞品「流速监控 / 持续0播 / 作品违规监控」。默认关闭(需 periodic 同步本账号作品,较重)。
+    work_health_enabled: bool = False         # 作品健康监控总开关
+    work_health_interval_seconds: int = 3600  # 每个账号多久体检一次自己作品
+    work_health_zero_play_hours: float = 6.0  # 作品发布满 N 小时仍 0 播 -> 预警(限流信号)
+    work_health_recent_days: int = 7          # 只体检最近 N 天内发布的作品
+    work_health_stat_snapshots: bool = True   # 顺带记录账号粉丝/作品数每日快照(供「数据」趋势视图)
+
+
+@dataclass
+class ServerConfig:
+    host: str = "127.0.0.1"
+    port: int = 8000
+
+
+@dataclass
+class RiskControlConfig:
+    """Conservative cross-feature limits for platform-facing account activity."""
+    enabled: bool = True
+    mode: str = "conservative"
+    network_group_concurrency: int = 1
+    read_light_gap_seconds: int = 20
+    read_heavy_gap_seconds: int = 60
+    shared_write_gap_seconds: int = 300
+    comment_min_gap_seconds: int = 600
+    comment_hourly_cap: int = 3
+    comment_daily_cap: int = 10
+    social_min_gap_seconds: int = 900
+    social_hourly_cap: int = 2
+    social_daily_cap: int = 8
+    dm_min_gap_seconds: int = 900
+    dm_hourly_cap: int = 2
+    dm_daily_cap: int = 8
+    publish_min_gap_seconds: int = 7200
+    publish_hourly_cap: int = 1
+    publish_daily_cap: int = 3
+    combined_action_hourly_cap: int = 3
+    combined_action_daily_cap: int = 10
+    cooldown_steps_seconds: List[int] = field(
+        default_factory=lambda: [1800, 7200, 21600, 86400])
+    recovery_successes: int = 3
+    recovery_probe_gap_seconds: int = 600
+    event_retention_days: int = 30
+    # 同一网络出口下多个 native 账号在短时间内同时命中平台风险时，
+    # 暂停该出口下所有 native 账号的写操作。
+    network_group_risk_accounts: int = 2
+    network_group_risk_window_seconds: int = 900
+    network_group_cooldown_seconds: int = 7200
+    # Account-wide pacing supplements, never replaces, per-operation limits.
+    operation_gap_min_seconds: int = 8
+    operation_gap_max_seconds: int = 25
+    session_operation_limit: int = 12
+    session_rest_min_seconds: int = 180
+    session_rest_max_seconds: int = 480
+    network_retry_jitter_seconds: int = 30  # 网络失败在至少 5 分钟退避上额外等待 0–30 秒
+
+
+@dataclass
+class Config:
+    server: ServerConfig = field(default_factory=ServerConfig)
+    engine: EngineConfig = field(default_factory=EngineConfig)
+    risk_control: RiskControlConfig = field(default_factory=RiskControlConfig)
+    db_path: str = "./data/creatorhub.db"
+    proxies: List[str] = field(default_factory=list)  # 代理池;建号时一号一代理 sticky 分配
+
+
+def load_config(path: str | None = None) -> Config:
+    path = path or os.environ.get("CREATORHUB_CONFIG_PATH") \
+        or os.environ.get("DY_CONFIG_PATH", "config.yaml")
+    cfg = Config()
+    p = Path(path)
+    if p.exists():
+        raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        s = raw.get("server", {})
+        cfg.server = ServerConfig(**{k: s[k] for k in ("host", "port") if k in s})
+        e = raw.get("engine", {})
+        cfg.engine = EngineConfig(**{k: v for k, v in e.items()
+                                     if k in EngineConfig.__dataclass_fields__})
+        if cfg.engine.xhs_browser_mode == "playwright":
+            cfg.engine.xhs_browser_mode = "patchright"
+        xhs_read_mode = str(
+            cfg.engine.xhs_read_mode or "browser").strip().lower()
+        cfg.engine.xhs_read_mode = (
+            xhs_read_mode if xhs_read_mode in {"browser", "api"}
+            else "browser")
+        for name, default in (
+                ("douyin_read_mode", "hybrid"),
+                ("douyin_profile_mode", "hybrid"),
+                ("douyin_followers_mode", "hybrid"),
+                ("douyin_dm_sync_mode", "hybrid"),
+                ("douyin_creator_danmaku_mode", "hybrid"),
+                ("douyin_publish_mode", "browser"),
+                ("douyin_write_mode", "browser")):
+            mode = str(getattr(cfg.engine, name, default) or default).strip().lower()
+            setattr(cfg.engine, name, mode if mode in {"hybrid", "api", "browser"}
+                    else default)
+        cfg.engine.xhs_keyword_gap_seconds = max(
+            0.0, float(cfg.engine.xhs_keyword_gap_seconds))
+        cfg.engine.xhs_item_gap_seconds = max(
+            0.0, float(cfg.engine.xhs_item_gap_seconds))
+        cfg.engine.xhs_request_jitter = min(
+            1.0, max(0.0, float(cfg.engine.xhs_request_jitter)))
+        cfg.engine.xhs_dm_poll_interval_seconds = max(
+            30, int(cfg.engine.xhs_dm_poll_interval_seconds))
+        cfg.engine.xhs_dm_realtime_debounce_seconds = min(
+            10.0, max(0.3, float(cfg.engine.xhs_dm_realtime_debounce_seconds)))
+        cfg.engine.xhs_dm_fallback_interval_seconds = max(
+            120, int(cfg.engine.xhs_dm_fallback_interval_seconds))
+        cfg.engine.xhs_dm_max_conversations_per_poll = max(
+            1, min(10, int(cfg.engine.xhs_dm_max_conversations_per_poll)))
+        cfg.engine.xhs_dm_poll_jitter = min(
+            1.0, max(0.0, float(cfg.engine.xhs_dm_poll_jitter)))
+        for name in ("scan_jitter", "comment_jitter"):
+            value = float(getattr(cfg.engine, name))
+            setattr(cfg.engine, name, min(1.0, max(0.0, value)) if math.isfinite(value) else 0.0)
+        cfg.engine.initial_scan_spread_seconds = max(
+            0, min(600, int(cfg.engine.initial_scan_spread_seconds)))
+        cfg.engine.browser_session_idle_seconds = max(
+            0, int(cfg.engine.browser_session_idle_seconds))
+        if cfg.engine.xhs_cdp_idle_seconds is not None:
+            cfg.engine.xhs_cdp_idle_seconds = max(
+                0, int(cfg.engine.xhs_cdp_idle_seconds))
+        backend = str(cfg.engine.browser_backend or "local").strip().lower()
+        cfg.engine.browser_backend = (
+            backend if backend in {"local", "fingerprint_chromium"}
+            else "local"
+        )
+        fingerprint_platform = str(
+            cfg.engine.fingerprint_chromium_platform or "auto"
+        ).strip().lower()
+        cfg.engine.fingerprint_chromium_platform = (
+            fingerprint_platform
+            if fingerprint_platform in {"auto", "windows", "linux", "macos"}
+            else "auto"
+        )
+        risk = raw.get("risk_control", {}) or {}
+        risk_values = {
+            k: v for k, v in risk.items()
+            if k in RiskControlConfig.__dataclass_fields__
+        }
+        mode = str(risk_values.get("mode", "conservative") or "").strip().lower()
+        risk_values["mode"] = (
+            mode if mode in {"conservative", "custom"} else "conservative")
+        cfg.risk_control = RiskControlConfig(**risk_values)
+        cfg.db_path = (raw.get("storage", {}) or {}).get("db_path", cfg.db_path)
+        px = raw.get("proxies") or []
+        cfg.proxies = [str(p).strip() for p in px if str(p).strip()]
+    Path(cfg.engine.media_dir).mkdir(parents=True, exist_ok=True)
+    Path(cfg.engine.profiles_dir).mkdir(parents=True, exist_ok=True)
+    Path(cfg.db_path).parent.mkdir(parents=True, exist_ok=True)
+    return cfg

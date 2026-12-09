@@ -1,0 +1,19 @@
+ M app/browser/account_hub.py
+ M app/browser/douyin_im_pb.py
+ M app/browser/login.py
+ M app/browser/manager.py
+ M app/engine/im_receiver.py
+ M app/main.py
+ M app/platforms/douyin/client.py
+ M app/web/app.js
+ M app/web/index.html
+ M start.sh
+ M tests/test_douyin_feature_modes.py
+ M tests/web_optimizations.cjs
+?? app/browser/login_view.py
+?? app/web/login-view.js
+?? tests/test_dm_history_sync.py
+?? tests/test_login_keyboard_browser.py
+?? tests/test_login_view.py
+?? tests/web_dm_history.cjs
+?? ui-baselines/

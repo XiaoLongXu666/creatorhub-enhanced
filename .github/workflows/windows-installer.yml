@@ -18,7 +18,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       # 确保英文 Windows 构建机也能输出中文说明，并保持子进程编码一致。
       PYTHONUTF8: "1"
@@ -95,6 +95,7 @@ jobs:
       - name: Smoke-test frozen resources and service lifecycle
         run: python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
       - name: Compile installer
+        timeout-minutes: 45
         run: |
           $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (!(Test-Path $compiler)) { throw "Inno Setup 6 compiler is required on the build runner" }
@@ -105,6 +106,26 @@ jobs:
           python desktop/offline_bundle.py "dist/installer/CreatorHub-Setup-$env:APP_VERSION-windows-x64.exe" --version $env:APP_VERSION --commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item build/windows/webview2-runtime.json dist/installer/
+      - name: Record component sizes and failure diagnostics
+        if: always()
+        run: |
+          python desktop/bundle_report.py --installer "dist/installer/CreatorHub-Setup-$env:APP_VERSION-windows-x64.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain build diagnostics even after a failure
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CreatorHub-Windows-Build-Diagnostics
+          path: |
+            artifacts/windows-build-diagnostics/
+            build/windows/installer-files.iss
+            build/windows/webview2-runtime.json
+            build/windows/work/**/*.toc
+            build/windows/work/**/warn-*.txt
+            build/windows/updater-work/**/*.toc
+            build/windows/updater-work/**/warn-*.txt
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: CreatorHub-Windows-Candidate

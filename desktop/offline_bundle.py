@@ -39,15 +39,17 @@ def installer_manifest(path, version, commit):
                 sha256=digest, source_commit=commit, platform="windows", arch="x64")
 
 
-def collect_licenses(destination):
+def collect_licenses(destination, distribution_names):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     inventory = []
-    for dist in importlib.metadata.distributions():
+    sources = []
+    for dist in (importlib.metadata.distribution(name) for name in sorted(set(distribution_names))):
         name = re.sub(r"[^A-Za-z0-9_.-]", "_", dist.metadata["Name"])
         target = destination / name
         target.mkdir(exist_ok=True)
         (target / "METADATA.txt").write_text(dist.read_text("METADATA") or "", encoding="utf-8")
+        sources.append(target / "METADATA.txt")
         copied = []
         for file in dist.files or []:
             if any(token in file.name.lower() for token in ("license", "copying", "notice")):
@@ -57,8 +59,10 @@ def collect_licenses(destination):
                     dest.parent.mkdir(exist_ok=True)
                     shutil.copy2(source, dest)
                     copied.append(str(dest.relative_to(destination)))
+                    sources.append(dest)
         inventory.append(dict(name=name, version=dist.version, license_files=copied))
     (destination / "inventory.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
+    return sources + [destination / "inventory.json"]
 
 
 if __name__ == "__main__":

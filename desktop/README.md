@@ -42,7 +42,7 @@ python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
 
 监控功能由随包的 `app/web` 与后端共同提供。工作台和启动中心均需构建；CI 会运行监控接口、秒级/自定义间隔与前端回归，并对冻结程序实际提供的 JS/CSS 与本次构建做字节比对。监控间隔始终按整秒保存，已有分钟配置不重置。只推送源码不会更新已安装客户端，需发布新版本安装包后通过“检查更新”升级。
 
-旧版正在运行时，先退出再覆盖构建；如要保留旧版，可加 `--dist-dir dist/windows-0.2.0` 输出到仓库内的独立目录。Inno Setup 默认从 `dist/windows/CreatorHub` 取文件；使用独立构建目录时，通过 `/DAppSourceDir=绝对路径` 指定其中的 `CreatorHub` 文件夹，并保持 `/DAppVersion` 与构建版本一致。编译器的 `/O输出目录` 可将体验版安装包与旧版分开保存。
+旧版正在运行时，先退出再覆盖构建；如要保留旧版，可加 `--dist-dir dist/windows-0.2.0` 输出到仓库内的独立目录。构建器为实际输出目录生成 `build/windows/installer-files.iss`，Inno Setup 只读取这份逐文件清单。另存清单后可通过 `/DAppFilesManifest=清单绝对路径` 指定，保持 `/DAppVersion` 与构建版本一致。编译器的 `/O输出目录` 可将体验版安装包与旧版分开保存。
 
 安装 [Inno Setup 6](https://jrsoftware.org/isdl.php) 后编译安装包：
 
@@ -75,12 +75,14 @@ gh run download <成功的运行ID> --repo XiaoLongXu666/creatorhub-enhanced --n
 
 最终产物为 `CreatorHub-Windows-Installer` artifact，包含 EXE、`SHA256.txt`、`installer-manifest.json`、`acceptance.json` 及 WebView2 元数据，保留 7 天。安装器大于 536870912 字节直接使任务失败。下载后重新核对文件长度和 SHA-256。
 
+构建成功或失败均保留 `CreatorHub-Windows-Build-Diagnostics` artifact（14 天）。其中 `bundle-size.md/json` 记录各组件实际字节数、重复内容、完整 EXE 与 WebView2 离线安装器的体积和 SHA-256；`release-inputs.json`、`analysis-policy.json` 记录白名单和被排除的文件。尚未生成的文件不会填写估算体积。详细范围见 [PACKAGING.md](PACKAGING.md)。
+
 商城 public 配置来自 `desktop/mall-client.public.json`，构建时写入版本号；不读取开发机 `mall-client.json`、账号会话、数据库、设备私钥或交接文档。真实 Windows 登录与授权步骤见 [OFFLINE-INSTALL.md](OFFLINE-INSTALL.md)。正式发布仍需验收与分发许可确认。
 
 ## 发布前验收
 
-- 在没有 Python 的干净 Windows 10/11 x64 测试机上安装、首次下载浏览器、打开 GUI 与托盘菜单。
-- 分别验证已安装 WebView2 时跳过引导安装、缺少时自动安装，以及断网失败后恢复网络重试；本机签名下载验证和静态测试不替代干净机器安装验收。
+- 在没有 Python/Node 的干净 Windows 10/11 x64 测试机上断网安装、首次启动、打开 GUI 与托盘菜单，浏览器直接使用随包组件。
+- 分别验证已安装 WebView2 时跳过引导安装、缺少时离线安装，以及安装失败后的重试；构建机签名下载验证和静态测试不替代干净机器安装验收。
 - 测试断网、下载中断重试、8000 端口占用、重复启动以及正常退出。
 - 用测试账号人工验证各平台登录与最小任务；自动冒烟测试不登录、不采集、不发布。
 - 测试覆盖升级时数据保留、升级前数据库备份、卸载后数据仍存在。

@@ -76,7 +76,7 @@ class WindowsReleaseTests(unittest.TestCase):
         compile_step = next(s for s in steps if s.get('name') == 'Compile installer')
         self.assertIn('desktop/offline_bundle.py', compile_step['run'])
         self.assertIn('desktop/check_installer_language.py --compiler', compile_step['run'])
-        upload = next(s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@'))
+        upload = next(s for s in steps if s.get('with', {}).get('name') == 'CreatorHub-Windows-Candidate')
         download = next(s for s in self.jobs['acceptance']['steps'] if s.get('uses', '').startswith('actions/download-artifact@'))
         self.assertEqual(upload['with']['name'], download['with']['name'])
 
@@ -128,17 +128,27 @@ class WindowsReleaseTests(unittest.TestCase):
         builder = (ROOT / 'desktop/build_windows.py').read_text(encoding='utf-8')
         self.assertIn('"--onefile"', builder)
         self.assertIn('"CreatorHubUpdater"', builder)
-        self.assertIn('(helper, "desktop")', builder)
+        self.assertIn('(helper, "desktop/CreatorHubUpdater.exe")', builder)
         self.assertIn('"--self-test"', builder)
         steps = self.jobs['windows']['steps']
         smoke = next(step for step in steps if step.get('name') == 'Test frozen updater handoff with disposable fixtures')
         self.assertIn('CreatorHub/_internal/desktop/CreatorHubUpdater.exe', smoke['run'])
 
-    def test_installer_accepts_an_explicit_build_directory(self):
+    def test_installer_requires_audited_file_manifest(self):
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')
-        self.assertIn('#ifndef AppSourceDir', installer)
-        self.assertIn('Source: "{#AppSourceDir}\\*"', installer)
-        self.assertIn('#define AppSourceDir "..\\dist\\windows\\CreatorHub"', installer)
+        self.assertIn('#ifndef AppFilesManifest', installer)
+        self.assertIn('#include AppFilesManifest', installer)
+        self.assertNotIn('recursesubdirs', installer)
+        self.assertIn('MergeDuplicateFiles=yes', installer)
+
+    def test_failure_diagnostics_survive_size_check(self):
+        steps = self.jobs['windows']['steps']
+        reporter = next(s for s in steps if s.get('name') == 'Record component sizes and failure diagnostics')
+        uploader = next(s for s in steps if s.get('with', {}).get('name') == 'CreatorHub-Windows-Build-Diagnostics')
+        self.assertEqual(reporter['if'], 'always()')
+        self.assertEqual(uploader['if'], 'always()')
+        self.assertIn('bundle_report.py', reporter['run'])
+        self.assertIn('artifacts/windows-build-diagnostics/', uploader['with']['path'])
 
     def test_installer_defaults_to_vendored_simplified_chinese(self):
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')
@@ -180,7 +190,9 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertNotIn('Description: "Launch CreatorHub"', installer)
         license_path = ROOT / 'desktop/languages/ChineseSimplified-LICENSE.txt'
         self.assertIn('MIT License', license_path.read_text(encoding='utf-8'))
-        self.assertIn('ChineseSimplified-LICENSE.txt', (ROOT / 'desktop/build_windows.py').read_text(encoding='utf-8'))
+        from desktop.bundle_policy import repository_resources
+        self.assertIn((license_path, 'desktop/licenses/ChineseSimplified-LICENSE.txt'),
+                      repository_resources(ROOT))
 
 
 if __name__ == '__main__':

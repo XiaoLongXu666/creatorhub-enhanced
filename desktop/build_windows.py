@@ -29,13 +29,19 @@ def main():
     staging = ROOT / "build" / "windows"
     staging.mkdir(parents=True, exist_ok=True)
     from desktop.offline_bundle import prepare_mall_config, collect_licenses
+    from desktop.bundle_policy import (repository_resources, runtime_distributions, driver_data,
+                                       browser_directories, DEVELOPMENT_MODULES)
+    from desktop.bundle_report import write_report
+    reports = ROOT / "artifacts/windows-build-diagnostics"
+    reports.mkdir(parents=True, exist_ok=True)
     prepare_mall_config(ROOT / "desktop/mall-client.public.json", staging / "mall-client.json", args.version)
     browsers = staging / "browsers"
     subprocess.run([sys.executable, "-m", "patchright", "install", "chromium"],
                    env={**os.environ, "PLAYWRIGHT_BROWSERS_PATH": str(browsers)}, check=True)
     if not list(browsers.glob("chromium-*/chrome-win*/chrome.exe")):
         raise SystemExit("Complete Windows Chromium runtime is missing")
-    collect_licenses(staging / "third-party-licenses")
+    runtime = runtime_distributions((ROOT / "requirements.txt").read_text().splitlines() + ["pystray", "pywebview"])
+    license_files = collect_licenses(staging / "third-party-licenses", [*runtime, "pyinstaller"])
     dist_root = (ROOT / args.dist_dir).resolve()
     output = (dist_root / "CreatorHub").resolve()
     if not output.is_relative_to(ROOT.resolve()):
@@ -53,39 +59,75 @@ def main():
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed",
                     "--name", "CreatorHubUpdater", "--paths", str(ROOT), "--distpath", str(helper_dir),
                     "--workpath", str(staging / "updater-work"), "--specpath", str(staging),
+                    *(arg for module in DEVELOPMENT_MODULES for arg in ("--exclude-module", module)),
                     str(ROOT / "desktop" / "update_helper.py")], cwd=ROOT, check=True)
     helper = helper_dir / "CreatorHubUpdater.exe"
     subprocess.run([str(helper), "--self-test"], check=True, timeout=30,
                    creationflags=subprocess.CREATE_NO_WINDOW)
-    command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir", "--windowed",
-               "--name", "CreatorHub", "--icon", str(staging / "CreatorHub.ico"),
-               "--distpath", str(dist_root),
-               "--workpath", str(staging / "work"), "--specpath", str(staging),
-               "--paths", str(ROOT), "--hidden-import", "pystray._win32",
-               "--collect-submodules", "uvicorn"]
-    for package in ("app", "patchright", "xhshow", "curl_cffi", "imageio_ffmpeg", "tzdata", "webview", "clr_loader", "pythonnet", "jwt", "filelock"):
-        command += ["--collect-all", package]
-    if not (ROOT / "desktop" / "web" / "index.html").exists():
-        raise SystemExit("Build the desktop renderer first: npm run build:desktop")
-    for source, destination in ((ROOT / "config.example.yaml", "."),
-                                (staging / "mall-client.json", "."),
-                                (staging / "third-party-licenses", "third-party-licenses"),
-                                (ROOT / "desktop/OFFLINE-INSTALL.md", "."),
-                                (ROOT / "desktop/licenses", "desktop/licenses"),
-                                (ROOT / "node_modules/crypto-js", "node_modules/crypto-js"),
-                                (helper, "desktop"),
-                                (ROOT / "desktop" / "languages" / "ChineseSimplified-LICENSE.txt", "desktop/licenses"),
-                                (ROOT / "desktop" / "web", "desktop/web"),
-                                (staging / "desktop-version.txt", "."),
-                                (staging / "build-runtime.json", "."),
-                                (staging / "desktop-guide", "desktop-guide")):
-        command += ["--add-data", f"{source};{destination}"]
-    command.append(str(ROOT / "desktop" / "launcher.py"))
-    subprocess.run(command, cwd=ROOT, check=True)
-    # Keep the vendor browser tree intact, including its licenses. It is data,
-    # not a set of DLLs for PyInstaller to relocate/collect a second time.
-    shutil.copytree(browsers, output / "_internal/browsers", dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".links"))
+    # Business resources are named individually; never collect app/repository data recursively.
+    inputs = repository_resources(ROOT) + driver_data()
+    for file in license_files:
+        inputs.append((file, "third-party-licenses/" + file.relative_to(staging / "third-party-licenses").as_posix()))
+    from preview.build_preview import GUIDE_IMAGES
+    guide_files = ["index.html", "guide.css", "chaoshu-tokens.css",
+                   *("images/" + name for name in GUIDE_IMAGES),
+                   *(name + "/index.html" for name in ("douyin", "xhs", "kuaishou", "shipinhao"))]
+    inputs += [(staging / "desktop-guide" / name, "desktop-guide/" + name) for name in guide_files]
+    # crypto-js is the sole Node application dependency; omit README/docs/tests.
+    node_module = ROOT / "node_modules/crypto-js"
+    inputs += [(file, "node_modules/crypto-js/" + file.name) for file in sorted(node_module.iterdir())
+               if file.is_file() and (file.suffix == ".js" or file.name in {"package.json", "LICENSE"})]
+    inputs += [(helper, "desktop/CreatorHubUpdater.exe"),
+               (staging / "mall-client.json", "mall-client.json"),
+               (staging / "desktop-version.txt", "desktop-version.txt"),
+               (staging / "build-runtime.json", "build-runtime.json")]
+    if any(not source.is_file() or source.is_symlink() for source, _ in inputs):
+        raise SystemExit("Missing or non-regular whitelist input")
+    resource_file = staging / "release-resources.json"
+    resource_file.write_text(json.dumps([(str(src), dest) for src, dest in inputs]), encoding="utf-8")
+    from desktop.bundle_policy import EXCLUDED_ROOTS
+    (reports / "release-inputs.json").write_text(json.dumps({
+        "included": [{"destination": dest, "bytes": src.stat().st_size} for src, dest in inputs],
+        "excluded_repository_roots": list(EXCLUDED_ROOTS),
+        "excluded_python_modules": list(DEVELOPMENT_MODULES),
+        "excluded_patterns": ["*.db", "*.sqlite*", "*.qcow2", "*.img", "*.vhd*", "*.log", ".env*", "*.map", "*.pdb"],
+        "not_copied": ["development mall-client.json", "config.yaml", "root preview HTML", "test manuals/reports", "historical installers", "browser cache revisions other than the pinned runtime"],
+    }, indent=2), encoding="utf-8")
+    spec = staging / "CreatorHub.spec"
+    spec.write_text(f"""
+from pathlib import Path
+import sys, json
+root = Path({str(ROOT)!r})
+sys.path.insert(0, str(root))
+from PyInstaller.utils.hooks import collect_submodules, collect_dynamic_libs
+from desktop.bundle_policy import audit_analysis, DEVELOPMENT_MODULES, DEVELOPMENT_PARTS
+inputs = json.loads(Path({str(resource_file)!r}).read_text(encoding='utf-8'))
+hidden = ['pystray._win32', 'clr']
+for package in ('app', 'uvicorn', 'xhshow', 'curl_cffi', 'imageio_ffmpeg', 'jwt', 'filelock', 'webview', 'clr_loader', 'pythonnet'):
+    hidden += collect_submodules(package, filter=lambda name: not set(name.split('.')) & DEVELOPMENT_PARTS and
+        (not name.startswith('webview.platforms.') or name.rsplit('.', 1)[-1] in ('winforms', 'edgechromium', 'mshtml')))
+a = Analysis([str(root / 'desktop/launcher.py')], pathex=[str(root)],
+    binaries=collect_dynamic_libs('curl_cffi'),
+    datas=[(src, str(Path(dest).parent)) for src, dest in inputs],
+    hiddenimports=hidden, hookspath=[str(root / 'desktop/hooks')],
+    excludes=list(DEVELOPMENT_MODULES))
+audit_analysis(a, root, inputs, Path({str(reports)!r}))
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='CreatorHub',
+          console=False, strip=False, upx=False, icon={str(staging / 'CreatorHub.ico')!r})
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='CreatorHub')
+""", encoding="utf-8")
+    subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+                    "--distpath", str(dist_root), "--workpath", str(staging / "work"), str(spec)], cwd=ROOT, check=True)
+    from importlib.util import find_spec
+    descriptors = Path(find_spec("patchright").origin).parent / "driver/package/browsers.json"
+    # The two browser executables have different headless/headed behavior. Keep
+    # both; identical runtime contents are merged by the generated Inno manifest.
+    for directory in browser_directories(browsers, descriptors):
+        shutil.copytree(directory, output / "_internal/browsers" / directory.name,
+                        dirs_exist_ok=True, ignore=shutil.ignore_patterns(".links", "*.pdb", "*.zip"))
+    write_report(output, reports, webview=staging / "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+                 inno=staging / "installer-files.iss")
     print("Built:", output / "CreatorHub.exe")
 
 

@@ -3,8 +3,8 @@
 #ifndef AppVersion
   #define AppVersion "0.2.5"
 #endif
-#ifndef AppSourceDir
-  #define AppSourceDir "..\dist\windows\CreatorHub"
+#ifndef AppFilesManifest
+  #define AppFilesManifest "..\build\windows\installer-files.iss"
 #endif
 [Setup]
 AppId={{93FD4B37-6436-4CE0-8249-BC487CC5A062}
@@ -22,6 +22,9 @@ MinVersion=10.0
 OutputDir=..\dist\installer
 OutputBaseFilename=CreatorHub-Setup-{#AppVersion}-windows-x64
 Compression=lzma2/ultra64
+LZMADictionarySize=262144
+LZMAUseSeparateProcess=yes
+MergeDuplicateFiles=yes
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\CreatorHub.exe
@@ -48,7 +51,7 @@ UninstallKeepData=卸载将保留账号资料、配置、下载内容和备份�
 
 [Files]
 Source: "..\build\windows\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dontcopy
-Source: "{#AppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+#include AppFilesManifest
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: checkedonce

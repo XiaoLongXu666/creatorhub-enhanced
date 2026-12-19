@@ -14,10 +14,26 @@ sys.path.insert(0, str(ROOT))
 from preview.build_preview import build_guide
 
 
+def run_logged(command, log_file):
+    """Keep the complete PyInstaller log, including failures before the audit."""
+    with Path(log_file).open("w", encoding="utf-8") as log:
+        with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, encoding="utf-8", errors="replace") as process:
+            for line in process.stdout:
+                log.write(line)
+                log.flush()
+                print(line, end="", flush=True)
+            returncode = process.wait()
+    if returncode:
+        raise subprocess.CalledProcessError(returncode, command)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="0.2.5")
     parser.add_argument("--dist-dir", default="dist/windows", help="Repository-local output directory")
+    parser.add_argument("--analysis-only", action="store_true",
+                        help="Run the real application Analysis and resource audit, without a full installer")
     args = parser.parse_args()
     if sys.platform != "win32":
         raise SystemExit("Windows executable builds must run on Windows.")
@@ -35,12 +51,9 @@ def main():
     from desktop.bundle_paths import relative_resource_path
     reports = ROOT / "artifacts/windows-build-diagnostics"
     reports.mkdir(parents=True, exist_ok=True)
+    (reports / "preflight.json").unlink(missing_ok=True)
     prepare_mall_config(ROOT / "desktop/mall-client.public.json", staging / "mall-client.json", args.version)
     browsers = staging / "browsers"
-    subprocess.run([sys.executable, "-m", "patchright", "install", "chromium"],
-                   env={**os.environ, "PLAYWRIGHT_BROWSERS_PATH": str(browsers)}, check=True)
-    if not list(browsers.glob("chromium-*/chrome-win*/chrome.exe")):
-        raise SystemExit("Complete Windows Chromium runtime is missing")
     runtime = runtime_distributions((ROOT / "requirements.txt").read_text().splitlines() + ["pystray", "pywebview"])
     license_files = collect_licenses(staging / "third-party-licenses", [*runtime, "pyinstaller"])
     dist_root = (ROOT / args.dist_dir).resolve()
@@ -57,11 +70,11 @@ def main():
     }, sort_keys=True), encoding="utf-8")
     # Independent updater survives replacement of the main onedir bundle.
     helper_dir = staging / "updater"
-    subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed",
+    run_logged([sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed", "--log-level", "DEBUG",
                     "--name", "CreatorHubUpdater", "--paths", str(ROOT), "--distpath", str(helper_dir),
                     "--workpath", str(staging / "updater-work"), "--specpath", str(staging),
                     *(arg for module in DEVELOPMENT_MODULES for arg in ("--exclude-module", module)),
-                    str(ROOT / "desktop" / "update_helper.py")], cwd=ROOT, check=True)
+                    str(ROOT / "desktop" / "update_helper.py")], reports / "pyinstaller-updater.log")
     helper = helper_dir / "CreatorHubUpdater.exe"
     subprocess.run([str(helper), "--self-test"], check=True, timeout=30,
                    creationflags=subprocess.CREATE_NO_WINDOW)
@@ -113,14 +126,31 @@ a = Analysis([str(root / 'desktop/launcher.py')], pathex=[str(root)],
     datas=[(src, PurePosixPath(dest).parent.as_posix()) for src, dest in inputs],
     hiddenimports=hidden, hookspath=[str(root / 'desktop/hooks')],
     excludes=list(DEVELOPMENT_MODULES))
+Path({str(reports / 'native-inputs.json')!r}).write_text(json.dumps([
+    {{'destination': dest.replace('\\\\', '/'), 'source': Path(src).as_posix(), 'type': kind}}
+    for dest, src, kind in a.binaries], indent=2), encoding='utf-8')
 audit_analysis(a, root, inputs, Path({str(reports)!r}))
-pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='CreatorHub',
-          console=False, strip=False, upx=False, icon={str(staging / 'CreatorHub.ico')!r})
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='CreatorHub')
+if not {args.analysis_only!r}:
+    pyz = PYZ(a.pure)
+    exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='CreatorHub',
+              console=False, strip=False, upx=False, icon={str(staging / 'CreatorHub.ico')!r})
+    coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='CreatorHub')
 """, encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-                    "--distpath", str(dist_root), "--workpath", str(staging / "work"), str(spec)], cwd=ROOT, check=True)
+    run_logged([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--log-level", "DEBUG",
+                "--distpath", str(dist_root), "--workpath", str(staging / "work"), str(spec)],
+               reports / "pyinstaller-application.log")
+    if args.analysis_only:
+        (reports / "preflight.json").write_text(json.dumps({
+            "version": args.version, "analysis_and_audit": "passed",
+            "full_installer_built": False,
+        }, indent=2), encoding="utf-8")
+        print("Application dependency analysis and resource audit passed; installer not built.")
+        return
+    # Download the large browser payload only after dependency analysis succeeds.
+    subprocess.run([sys.executable, "-m", "patchright", "install", "chromium"],
+                   env={**os.environ, "PLAYWRIGHT_BROWSERS_PATH": str(browsers)}, check=True)
+    if not list(browsers.glob("chromium-*/chrome-win*/chrome.exe")):
+        raise SystemExit("Complete Windows Chromium runtime is missing")
     from importlib.util import find_spec
     descriptors = Path(find_spec("patchright").origin).parent / "driver/package/browsers.json"
     # The two browser executables have different headless/headed behavior. Keep

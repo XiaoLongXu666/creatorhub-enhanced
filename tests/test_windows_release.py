@@ -106,6 +106,60 @@ class WindowsReleaseTests(unittest.TestCase):
         steps = self.jobs['acceptance']['steps']
         self.assertTrue(any('test_installer_offline.ps1' in step.get('run', '') for step in steps))
 
+    def test_real_native_preflight_gates_full_build_without_skipping_release_checks(self):
+        preflight = yaml.load((ROOT / '.github/workflows/windows-preflight.yml').read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(set(preflight['on']), {'workflow_dispatch', 'workflow_call'})
+        self.assertEqual(preflight['permissions'], {'contents': 'read'})
+        self.assertEqual(self.jobs['preflight']['uses'], './.github/workflows/windows-preflight.yml')
+        self.assertEqual(self.jobs['windows']['needs'], 'preflight')
+        self.assertEqual(self.workflow['on']['workflow_dispatch']['inputs']['mode']['default'], 'installer')
+        self.assertIn("inputs.mode != 'preflight'", self.jobs['windows']['if'])
+        self.assertEqual(self.jobs['acceptance']['needs'], 'windows')
+        steps = preflight['jobs']['analysis']['steps']
+        commands = '\n'.join(step.get('run', '') for step in steps)
+        self.assertIn('desktop/build_windows.py --version $env:APP_VERSION --analysis-only', commands)
+        self.assertIn('tests/test_windows_runtime_policy.py', commands)
+        self.assertIn('-c desktop/constraints-windows.txt', commands)
+        self.assertNotIn('prepare_webview2', commands)
+        self.assertNotIn('ISCC', commands)
+        upload = next(step for step in steps if step.get('uses', '').startswith('actions/upload-artifact@'))
+        self.assertEqual(upload['if'], 'always()')
+        self.assertIn('artifacts/windows-build-diagnostics/', upload['with']['path'])
+
+    def test_analysis_only_uses_identical_spec_and_audit_before_omitting_executable(self):
+        # Evaluate the real generated spec template for both modes. This catches
+        # escaping errors on Windows paths without pretending to run PyInstaller.
+        import ast
+        from pathlib import PureWindowsPath
+        from types import SimpleNamespace
+        tree = ast.parse((ROOT / 'desktop/build_windows.py').read_text())
+        template = next(node.args[0] for node in ast.walk(tree)
+                        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                        and isinstance(node.func.value, ast.Name) and node.func.value.id == 'spec'
+                        and node.func.attr == 'write_text')
+        prefix = PureWindowsPath('D:/构建 空间/creatorhub')
+        specifications = []
+        for analysis_only in (False, True):
+            context = {'ROOT': prefix, 'staging': prefix / 'build/windows',
+                       'reports': prefix / 'artifacts/windows-build-diagnostics',
+                       'resource_file': prefix / 'build/windows/release-resources.json',
+                       'args': SimpleNamespace(analysis_only=analysis_only)}
+            spec = eval(compile(ast.Expression(template), '<spec-template>', 'eval'), context)
+            compile(spec, 'CreatorHub.spec', 'exec')
+            specifications.append(spec.split('if not ', 1)[0])
+            self.assertIn('audit_analysis(a, root, inputs', spec)
+            self.assertIn("'desktop/launcher.py'", spec)
+        self.assertEqual(*specifications)
+
+    def test_complete_subprocess_output_is_retained_on_failure(self):
+        import tempfile
+        from desktop.build_windows import run_logged
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / 'pyinstaller.log'
+            with self.assertRaises(subprocess.CalledProcessError):
+                run_logged([sys.executable, '-c', 'import sys; print("collected DLL"); sys.exit(7)'], log)
+            self.assertIn('collected DLL', log.read_text())
+
     def test_runtime_is_verified_and_required(self):
         script = (ROOT / 'desktop/prepare_webview2.ps1').read_text(encoding='utf-8')
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')

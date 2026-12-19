@@ -6,8 +6,7 @@ import os
 import sysconfig
 
 from desktop.bundle_paths import posix_path, relative_resource_path
-from desktop.windows_runtime_policy import (approve_redist_dependencies, installed_redist_roots,
-                                            system_binary_origin)
+from desktop.windows_runtime_policy import approve_collected_runtimes, system_binary_origin
 
 APP_ASSETS = (
     "appearance.js", "mall.js", "workbench-licenses.txt", "appearance.css",
@@ -196,10 +195,14 @@ def audit_analysis(analysis, root, resource_inputs, reports):
                 if kind == "binaries":
                     pending_binaries.append((entry, path, rejected[-1]))
         setattr(analysis, kind, accepted)
-    redist_roots = installed_redist_roots()
-    approved, reasons = approve_redist_dependencies(
-        [path for _, path, _ in pending_binaries],
-        [source for _, source, _ in analysis.binaries if source], redist_roots)
+    # Analysis has already resolved native dependencies using PyInstaller's
+    # Windows resolver. Authenticate external redistributables by publisher,
+    # without duplicating that resolver or assuming an SDK installation layout.
+    # An undeclared repository file can never use this external-runtime rule.
+    approved, reasons = approve_collected_runtimes(
+        [entry for entry, path, _ in pending_binaries
+         if not path.is_relative_to(root) and not excluded_resource(path)
+         and not excluded_resource(entry[0])], reports)
     for entry, source, record in pending_binaries:
         if source in approved:
             rejected.remove(record)
@@ -214,7 +217,7 @@ def audit_analysis(analysis, root, resource_inputs, reports):
         "runtime_distributions": sorted(runtime), "included": included,
         "excluded": rejected, "errors": errors,
         "excluded_repository_roots": list(EXCLUDED_ROOTS),
-        "windows_redist_installations": {name: [p.as_posix() for p in paths] for name, paths in redist_roots.items()},
+        "native_dependency_collector": "PyInstaller.Analysis",
     }, indent=2), encoding="utf-8")
     if errors:
         raise ValueError("Unexpected runtime code outside whitelist: " + ", ".join(errors[:12]))

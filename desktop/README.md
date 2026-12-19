@@ -63,6 +63,17 @@ Inno Setup 许可条件以其官方页面为准。项目使用按用户安装，
 
 当前 `.github/workflows/windows-installer.yml` 仅接受 `workflow_dispatch`，默认候选版本 `0.2.5`，运行于 `windows-latest`。没有 tag 自动触发、GitHub Release 发布任务或商城管理凭据。
 
+在 Actions 的 **Build Windows installer → Run workflow** 中选择构建分支：
+
+- `mode=installer`（默认）：先运行 Windows 原生依赖预检，再执行全部原有测试、完整离线打包和安装验收。512 MiB 限制仍为硬性检查。
+- `mode=preflight`：只安装相同约束的构建依赖、验证真实 Windows DLL 签名，并运行同一份应用 PyInstaller Analysis 和资源审核；不下载 Chromium / WebView2，不生成完整安装包。适合先检查依赖收集失败。
+
+预检使用 `.github/workflows/windows-preflight.yml`，可复用或手动运行。本地 Windows 等价命令为 `python desktop/build_windows.py --version 0.2.5 --analysis-only`（先安装上述依赖与 npm 依赖）。预检通过不代表安装包或桌面功能验收通过。
+
+原生依赖由 PyInstaller 收集；项目资源继续使用逐文件白名单。运行时 wheel、Python 与系统文件分别核对来源，额外 DLL 必须为 x64 PE 且通过 Windows 的有效 Microsoft 签名验证，不根据 JDK / SDK 目录名放行整棵目录。构建不会将签名验证脚本打入客户端。
+
+失败后下载 `CreatorHub-Windows-Preflight-Diagnostics` 或 `CreatorHub-Windows-Build-Diagnostics`。其中保留完整 PyInstaller DEBUG 日志、原始 native TOC、签名与 SHA-256 记录、资源审核及排除原因；无需等到安装器压缩阶段才获得诊断。
+
 确认源码上传范围及目标仓库权限后，将必要代码同步至自己的仓库，再手动触发：
 
 ```bash

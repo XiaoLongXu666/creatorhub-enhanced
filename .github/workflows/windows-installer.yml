@@ -7,6 +7,13 @@ on:
         description: Numeric version, for example 0.2.5
         required: true
         default: "0.2.5"
+      mode:
+        description: Full installer, or dependency analysis only
+        type: choice
+        options:
+          - installer
+          - preflight
+        default: installer
 
 concurrency:
   group: windows-installer-${{ github.ref }}
@@ -16,7 +23,13 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    uses: ./.github/workflows/windows-preflight.yml
+    with:
+      version: ${{ inputs.version }}
   windows:
+    needs: preflight
+    if: ${{ inputs.mode != 'preflight' }}
     runs-on: windows-latest
     timeout-minutes: 90
     env:

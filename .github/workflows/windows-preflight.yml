@@ -1,0 +1,63 @@
+name: Windows packaging preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Numeric application version
+        required: true
+        default: "0.2.5"
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+      APP_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          architecture: x64
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            desktop/requirements-build.txt
+            desktop/constraints-windows.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install the same pinned build environment
+        run: |
+          python -m pip install -r requirements.txt -r desktop/requirements-build.txt pytest -c desktop/constraints-windows.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm ci --omit=dev --ignore-scripts
+      - name: Test runtime boundaries with the installed Windows PE and WinTrust
+        run: python -m pytest tests/test_windows_runtime_policy.py -q
+      - name: Analyze real application dependencies and audit release inputs
+        run: python desktop/build_windows.py --version $env:APP_VERSION --analysis-only
+      - name: Retain native analysis and signature evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CreatorHub-Windows-Preflight-Diagnostics
+          path: |
+            artifacts/windows-build-diagnostics/
+            build/windows/work/**/*.toc
+            build/windows/work/**/warn-*.txt
+            build/windows/updater-work/**/*.toc
+            build/windows/updater-work/**/warn-*.txt
+          if-no-files-found: warn
+          retention-days: 14

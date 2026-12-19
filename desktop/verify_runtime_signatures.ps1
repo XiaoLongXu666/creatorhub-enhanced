@@ -37,7 +37,10 @@ try {
     }
     $command = Get-Command Microsoft.PowerShell.Security\Get-AuthenticodeSignature -CommandType Cmdlet -ErrorAction Stop
     $diagnostics.command = @{ name = $command.Name; module = $command.ModuleName; module_path = $command.Module.Path }
-    $paths = @([IO.File]::ReadAllText($InputFile) | ConvertFrom-Json)
+    # Windows PowerShell 5.1 emits a JSON array as one pipeline object. Wrapping
+    # that in @() nests the array and verifies all files as one record. Assign
+    # directly to string[] so each input produces exactly one signature record.
+    [string[]]$paths = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($InputFile))
     $results = @(
         foreach ($path in $paths) {
             $signature = Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $path -ErrorAction Stop

@@ -231,9 +231,10 @@ if sys.platform == "win32":
             stream.write(bytes([value ^ 1]))
         approved, rejected = native.approve_collected_runtimes([entry(clean), entry(modified)], reports)
         assert dict(os.environ) == original_environment
-        assert set(approved) == {clean}
+        assert set(approved) == {clean}, rejected
         assert modified in rejected
         signatures = json.loads((reports / "runtime-signatures.json").read_text(encoding="utf-8-sig"))
+        assert len(signatures) == 2 and all(isinstance(r["source"], str) for r in signatures)
         assert next(r for r in signatures if Path(r["source"]) == clean)["status"] == "Valid"
         assert next(r for r in signatures if Path(r["source"]) == modified)["status"] == "HashMismatch"
         diagnostics = json.loads((reports / "runtime-signature-environment.json").read_text(encoding="utf-8-sig"))

@@ -32,6 +32,7 @@ def main():
     from desktop.bundle_policy import (repository_resources, runtime_distributions, driver_data,
                                        browser_directories, DEVELOPMENT_MODULES)
     from desktop.bundle_report import write_report
+    from desktop.bundle_paths import relative_resource_path
     reports = ROOT / "artifacts/windows-build-diagnostics"
     reports.mkdir(parents=True, exist_ok=True)
     prepare_mall_config(ROOT / "desktop/mall-client.public.json", staging / "mall-client.json", args.version)
@@ -81,6 +82,7 @@ def main():
                (staging / "mall-client.json", "mall-client.json"),
                (staging / "desktop-version.txt", "desktop-version.txt"),
                (staging / "build-runtime.json", "build-runtime.json")]
+    inputs = [(source, relative_resource_path(dest).as_posix()) for source, dest in inputs]
     if any(not source.is_file() or source.is_symlink() for source, _ in inputs):
         raise SystemExit("Missing or non-regular whitelist input")
     resource_file = staging / "release-resources.json"
@@ -95,7 +97,7 @@ def main():
     }, indent=2), encoding="utf-8")
     spec = staging / "CreatorHub.spec"
     spec.write_text(f"""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import sys, json
 root = Path({str(ROOT)!r})
 sys.path.insert(0, str(root))
@@ -108,7 +110,7 @@ for package in ('app', 'uvicorn', 'xhshow', 'curl_cffi', 'imageio_ffmpeg', 'jwt'
         (not name.startswith('webview.platforms.') or name.rsplit('.', 1)[-1] in ('winforms', 'edgechromium', 'mshtml')))
 a = Analysis([str(root / 'desktop/launcher.py')], pathex=[str(root)],
     binaries=collect_dynamic_libs('curl_cffi'),
-    datas=[(src, str(Path(dest).parent)) for src, dest in inputs],
+    datas=[(src, PurePosixPath(dest).parent.as_posix()) for src, dest in inputs],
     hiddenimports=hidden, hookspath=[str(root / 'desktop/hooks')],
     excludes=list(DEVELOPMENT_MODULES))
 audit_analysis(a, root, inputs, Path({str(reports)!r}))

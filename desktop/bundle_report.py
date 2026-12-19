@@ -2,8 +2,13 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
+
+if __package__:
+    from .bundle_paths import posix_path, relative_resource_path
+else:  # Also run directly as `python desktop/bundle_report.py` in Actions.
+    from bundle_paths import posix_path, relative_resource_path
 
 MAX_BYTES = 512 * 1024 * 1024
 
@@ -14,7 +19,7 @@ def digest(path):
 
 
 def component(name):
-    name = name.replace("\\", "/").removeprefix("_internal/")
+    name = posix_path(name).as_posix().removeprefix("_internal/")
     if name.startswith("browsers/"):
         return "browser/" + name.split("/")[1]
     if name.startswith("patchright/driver/"):
@@ -39,8 +44,9 @@ def component(name):
 def inventory(bundle):
     bundle = Path(bundle)
     files, groups, hashes, forbidden = [], {}, {}, []
-    for path in sorted(bundle.rglob("*")) if bundle.exists() else []:
-        relative = path.relative_to(bundle).as_posix()
+    for path in sorted(bundle.rglob("*"), key=lambda p: p.relative_to(bundle).as_posix()) if bundle.exists() else []:
+        rel = relative_resource_path(path.relative_to(bundle))
+        relative = rel.as_posix()
         if path.is_symlink():
             forbidden.append(relative)
             continue
@@ -52,10 +58,10 @@ def inventory(bundle):
         files.append(record)
         groups[part] = groups.get(part, 0) + size
         hashes.setdefault((size, sha), []).append(relative)
-        pieces = {p.lower() for p in Path(relative).parts}
+        pieces = {p.lower() for p in rel.parts}
         if (pieces & {"tests", "artifacts", "profiles", ".git", "__pycache__", "backups", "logs"} or
             path.suffix.lower() in {".db", ".sqlite", ".sqlite3", ".qcow2", ".img", ".vhd", ".vhdx", ".log", ".pyc", ".map", ".pdb"} or
-            path.name in {"config.yaml", ".env", "cookies.json", "storage_state.json"}):
+            path.name.lower() in {"config.yaml", ".env", "cookies.json", "storage_state.json"}):
             forbidden.append(relative)
     duplicates = [dict(bytes=size, sha256=sha, paths=paths,
                        saved_uncompressed_bytes=size * (len(paths) - 1))
@@ -77,9 +83,9 @@ def write_installer_files(bundle, output, report):
     bundle = Path(bundle).resolve()
     canonical, lines = {}, ["; Generated from audited release files. No recursive wildcards."]
     for item in report["files"]:
-        rel = Path(item["path"])
-        source = canonical.setdefault((item["bytes"], item["sha256"]), bundle / rel)
-        folder = str(rel.parent).replace("/", "\\")
+        rel = relative_resource_path(item["path"])
+        source = canonical.setdefault((item["bytes"], item["sha256"]), bundle.joinpath(*rel.parts))
+        folder = str(PureWindowsPath(rel.parent))
         dest = "{app}" + ("\\" + quote(folder) if folder != "." else "")
         lines.append(f'Source: "{quote(source)}"; DestDir: "{dest}"; '
                      f'DestName: "{quote(rel.name)}"; Flags: ignoreversion')

@@ -58,7 +58,7 @@ def collect_licenses(destination, distribution_names):
                     dest = target / str(len(copied)) / file.name
                     dest.parent.mkdir(exist_ok=True)
                     shutil.copy2(source, dest)
-                    copied.append(str(dest.relative_to(destination)))
+                    copied.append(dest.relative_to(destination).as_posix())
                     sources.append(dest)
         inventory.append(dict(name=name, version=dist.version, license_files=copied))
     (destination / "inventory.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")

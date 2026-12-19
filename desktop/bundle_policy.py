@@ -5,6 +5,8 @@ import json
 import os
 import sysconfig
 
+from desktop.bundle_paths import posix_path, relative_resource_path
+
 APP_ASSETS = (
     "appearance.js", "mall.js", "workbench-licenses.txt", "appearance.css",
     "chaoshu-tokens.css", "workbench.js", "workbench.css", "app.js",
@@ -45,7 +47,7 @@ def repository_resources(root):
             raise ValueError(f"Missing/non-regular release asset: {name}")
         destination = ("desktop/licenses/ChineseSimplified-LICENSE.txt"
                        if name == "desktop/languages/ChineseSimplified-LICENSE.txt" else name)
-        result.append((source, destination))
+        result.append((source, relative_resource_path(destination).as_posix()))
     return result
 
 
@@ -81,7 +83,7 @@ def driver_data():
     dist = metadata.distribution("patchright")
     selected = []
     for file in dist.files or []:
-        rel = Path(str(file))
+        rel = posix_path(file)
         if rel.parts[:2] != ("patchright", "driver"):
             continue
         parts = set(rel.parts)
@@ -93,7 +95,7 @@ def driver_data():
             parts & {"vite", "tools"}):
             source = Path(dist.locate_file(file))
             if source.is_file():
-                selected.append((source, rel.as_posix()))
+                selected.append((source, relative_resource_path(rel).as_posix()))
     return selected
 
 
@@ -112,7 +114,7 @@ def browser_directories(cache, descriptors):
 
 
 def excluded_resource(path):
-    path = Path(path)
+    path = posix_path(path)
     return (bool(set(p.lower() for p in path.parts) & DEVELOPMENT_PARTS) or
             path.suffix.lower() in {".pyc", ".pyo", ".map", ".pdb", ".db", ".sqlite",
                                    ".sqlite3", ".qcow2", ".img", ".vhd", ".vhdx", ".log"} or
@@ -125,6 +127,7 @@ def audit_analysis(analysis, root, resource_inputs, reports):
     Unneeded data is omitted with an audit trail. Unexpected Python/native code
     fails the build rather than silently removing a potentially required module.
     """
+    root = Path(root).resolve()
     reports = Path(reports)
     reports.mkdir(parents=True, exist_ok=True)
     runtime = runtime_distributions((root / "requirements.txt").read_text().splitlines() +
@@ -146,29 +149,30 @@ def audit_analysis(analysis, root, resource_inputs, reports):
         accepted = []
         for entry in getattr(analysis, kind):
             dest, source, _ = entry
+            destination = str(dest) if kind == "pure" else posix_path(dest).as_posix()
             if kind == "pure" and source in {None, "", "-"}:
                 accepted.append(entry)
-                included.append({"path": str(dest), "component": "python-namespace", "bytes": 0, "kind": kind})
+                included.append({"path": destination, "component": "python-namespace", "bytes": 0, "kind": kind})
                 continue
             path = Path(source).resolve()
             distribution = wheel_files.get(path)
             component = None
             if path in explicit:
                 component = "explicit-resource"
-            elif kind == "datas" and dest == "base_library.zip" and path == generated_stdlib:
+            elif kind == "datas" and destination == "base_library.zip" and path == generated_stdlib:
                 component = "generated-python-stdlib"
             elif path.is_relative_to(root / "app") and kind == "pure":
                 component = "business-python"
             elif path.is_relative_to(root / "desktop") and kind == "pure":
-                if path.name not in {"build_windows.py", "bundle_policy.py", "bundle_report.py",
+                if path.name not in {"build_windows.py", "bundle_paths.py", "bundle_policy.py", "bundle_report.py",
                                      "offline_bundle.py", "release.py", "smoke_windows.py",
                                      "smoke_update_windows.py"}:
                     component = "desktop-python"
-            elif distribution and not excluded_resource(dest if kind == "datas" else path.parent):
+            elif distribution and not excluded_resource(destination if kind == "datas" else path.parent):
                 component = distribution
             elif path.is_relative_to(loader):
                 component = "pyinstaller-runtime-support"
-            elif ((path.is_relative_to(stdlib) and "site-packages" not in path.parts) or
+            elif ((path.is_relative_to(stdlib) and "site-packages" not in {p.lower() for p in path.parts}) or
                   path.is_relative_to(prefix / "DLLs") or path.parent == prefix or
                   path.is_relative_to(prefix / "tcl") or
                   path.is_relative_to(winroot)):
@@ -176,9 +180,9 @@ def audit_analysis(analysis, root, resource_inputs, reports):
             # Extra Patchright hook data must also pass the explicit driver list.
             if kind == "datas" and distribution == "patchright" and path not in explicit:
                 component = None
-            if kind == "datas" and excluded_resource(dest) and path not in explicit:
+            if kind == "datas" and excluded_resource(destination) and path not in explicit:
                 component = None
-            record = {"path": str(dest), "component": component,
+            record = {"path": destination, "component": component,
                       "bytes": path.stat().st_size if path.is_file() else 0, "kind": kind}
             if component:
                 accepted.append(entry)
@@ -186,7 +190,7 @@ def audit_analysis(analysis, root, resource_inputs, reports):
             else:
                 rejected.append({**record, "reason": "outside-release-allowlist"})
                 if kind != "datas":
-                    errors.append(str(dest))
+                    errors.append(destination)
         setattr(analysis, kind, accepted)
     (reports / "analysis-policy.json").write_text(json.dumps({
         "runtime_distributions": sorted(runtime), "included": included,

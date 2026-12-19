@@ -266,7 +266,10 @@ def smoke_test() -> int:
                 assert playwright.chromium.executable_path
                 if getattr(sys, "frozen", False):
                     assert Path(playwright.chromium.executable_path).is_file()
-                    browser = playwright.chromium.launch(headless=True)
+                    # Chromium otherwise writes debug.log beside its executable,
+                    # contaminating the audited release tree during this test.
+                    log_file = os.environ.get("CHROME_LOG_FILE", str(Path(temp) / "chromium.log"))
+                    browser = playwright.chromium.launch(headless=True, args=["--log-file=" + log_file])
                     page = browser.new_page()
                     page.set_content("<title>offline-runtime</title>")
                     assert page.title() == "offline-runtime"

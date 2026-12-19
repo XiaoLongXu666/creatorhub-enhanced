@@ -221,7 +221,8 @@ def test_installer_manifest_rejects_absolute_and_parent_paths_on_any_host(tmp_pa
     assert not output.exists()
 
 
-@pytest.mark.parametrize("name", ["_internal/CONFIG.YAML", "_internal/Cookies.JSON", "_internal/Profiles/fixture.txt"])
+@pytest.mark.parametrize("name", ["_internal/CONFIG.YAML", "_internal/Cookies.JSON", "_internal/Profiles/fixture.txt",
+                                  "_internal/browsers/chromium_headless_shell-42/debug.log"])
 def test_private_files_remain_forbidden_with_windows_case_variants(tmp_path, name):
     from desktop.bundle_report import write_report
     bundle = tmp_path / "bundle"

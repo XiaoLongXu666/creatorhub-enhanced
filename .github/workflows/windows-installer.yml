@@ -69,8 +69,6 @@ jobs:
           npm run build:desktop
       - name: Install build dependencies
         run: python -m pip install -r requirements.txt -r desktop/requirements-build.txt pytest -c desktop/constraints-windows.txt
-      - name: Test monitor API and frontend contracts
-        run: python -m pytest tests/test_monitor_accounts.py tests/test_monitor_intervals.py tests/test_automatic_cadence.py tests/test_engine_settings.py tests/test_web_optimizations.py -q
       - name: Test release contract
         run: python -m unittest discover -s tests -p test_windows_release.py
       - name: Test release helper
@@ -109,6 +107,10 @@ jobs:
         run: python desktop/smoke_update_windows.py dist/windows/CreatorHub/_internal/desktop/CreatorHubUpdater.exe --delta
       - name: Smoke-test frozen resources and service lifecycle
         run: python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
+      # Check frozen runtime failures promptly; the complete API suite still
+      # gates compilation and publication of any installer artifact.
+      - name: Test monitor API and frontend contracts
+        run: python -m pytest tests/test_monitor_accounts.py tests/test_monitor_intervals.py tests/test_automatic_cadence.py tests/test_engine_settings.py tests/test_web_optimizations.py -q
       - name: Compile installer
         timeout-minutes: 45
         run: |

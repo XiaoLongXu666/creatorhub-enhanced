@@ -17,6 +17,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="creatorhub-smoke-") as temp:
         home = Path(temp)
         env = {**os.environ, "CREATORHUB_DESKTOP_HOME": temp, "LOCALAPPDATA": temp, "PYTHONUTF8": "1"}
+        (home / "logs").mkdir()
+        env["CHROME_LOG_FILE"] = str(home / "logs" / "chromium.log")
         # The harness can use Python; the installed child must not depend on it,
         # developer Node, user browser caches or build-runner PATH entries.
         windir = os.environ.get("SystemRoot", r"C:\Windows")

@@ -88,7 +88,9 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertLess(render.index('npm run build:ui'), render.index('npm run build:desktop'))
         self.assertIn('if ($LASTEXITCODE -ne 0)', render.split('npm run build:ui')[1])
         self.assertLess(names.index('Build desktop renderer'), names.index('Package Python, application and offline guide'))
-        self.assertLess(names.index('Test monitor API and frontend contracts'), names.index('Package Python, application and offline guide'))
+        self.assertLess(names.index('Smoke-test frozen resources and service lifecycle'),
+                        names.index('Test monitor API and frontend contracts'))
+        self.assertLess(names.index('Test monitor API and frontend contracts'), names.index('Compile installer'))
         dependencies = next(s for s in steps if s.get('name') == 'Install build dependencies')['run']
         self.assertIn(' pytest ', dependencies)
         checks = next(s for s in steps if s.get('name') == 'Test monitor API and frontend contracts')['run']
@@ -105,6 +107,38 @@ class WindowsReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, workflow)
         steps = self.jobs['acceptance']['steps']
         self.assertTrue(any('test_installer_offline.ps1' in step.get('run', '') for step in steps))
+
+    def test_renderer_hook_preserves_real_vendor_loader_lookup(self):
+        import runpy
+        import shutil
+        import tempfile
+        from unittest.mock import patch
+        from webview import util
+
+        # Stage the actual wheel resources selected by our hook, then run the
+        # vendor's lookup against that tree (no dummy DLLs or simulated paths).
+        resources = runpy.run_path(str(ROOT / 'desktop/hooks/hook-webview.py'))['datas']
+        with tempfile.TemporaryDirectory() as directory:
+            stage = Path(directory)
+            for source, destination in resources:
+                folder = stage / destination
+                folder.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, folder)
+            with patch.object(util, '__file__', str(stage / 'webview/util.py')):
+                for rid in ('win-arm64', 'win-x64', 'win-x86'):
+                    loader = Path(util.interop_dll_path(rid)) / 'WebView2Loader.dll'
+                    self.assertTrue(loader.is_file(), rid)
+                    self.assertEqual(loader.read_bytes()[:2], b'MZ')
+                for dll in ('Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll',
+                            'WebBrowserInterop.dll'):
+                    self.assertTrue(Path(util.interop_dll_path(dll)).is_file(), dll)
+            self.assertEqual({p.relative_to(stage / 'webview/lib').as_posix()
+                              for p in (stage / 'webview/lib').rglob('*.dll')}, {
+                'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll',
+                'WebBrowserInterop.x64.dll',
+                *(f'runtimes/{rid}/native/WebView2Loader.dll'
+                  for rid in ('win-arm64', 'win-x64', 'win-x86')),
+            })
 
     def test_real_native_preflight_gates_full_build_without_skipping_release_checks(self):
         preflight = yaml.load((ROOT / '.github/workflows/windows-preflight.yml').read_text(), Loader=yaml.BaseLoader)

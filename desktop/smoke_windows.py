@@ -2,9 +2,10 @@
 import json
 import os
 from pathlib import Path
+import argparse
+import shutil
 import socket
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.request
@@ -12,13 +13,27 @@ import urllib.error
 import uuid
 
 
+def stage_executable(executable, home, isolate=False):
+    executable = Path(executable).resolve()
+    if isolate:
+        # Service startup may make Chromium write next to its own executable.
+        # Exercise identical files without contaminating the release inputs.
+        target = Path(home) / "application"
+        shutil.copytree(executable.parent, target)
+        return target / executable.name
+    return executable
+
+
 def main():
-    executable = Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("executable", type=Path)
+    parser.add_argument("--isolate-bundle", action="store_true",
+                        help="Test a disposable build copy; installed acceptance uses the real installation")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="creatorhub-smoke-") as temp:
         home = Path(temp)
+        executable = stage_executable(args.executable, home, args.isolate_bundle)
         env = {**os.environ, "CREATORHUB_DESKTOP_HOME": temp, "LOCALAPPDATA": temp, "PYTHONUTF8": "1"}
-        (home / "logs").mkdir()
-        env["CHROME_LOG_FILE"] = str(home / "logs" / "chromium.log")
         # The harness can use Python; the installed child must not depend on it,
         # developer Node, user browser caches or build-runner PATH entries.
         windir = os.environ.get("SystemRoot", r"C:\Windows")

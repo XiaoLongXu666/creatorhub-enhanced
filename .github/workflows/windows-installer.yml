@@ -106,11 +106,10 @@ jobs:
       - name: Test frozen file delta and automatic rollback
         run: python desktop/smoke_update_windows.py dist/windows/CreatorHub/_internal/desktop/CreatorHubUpdater.exe --delta
       - name: Smoke-test frozen resources and service lifecycle
-        run: python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
-      # Check frozen runtime failures promptly; the complete API suite still
-      # gates compilation and publication of any installer artifact.
-      - name: Test monitor API and frontend contracts
-        run: python -m pytest tests/test_monitor_accounts.py tests/test_monitor_intervals.py tests/test_automatic_cadence.py tests/test_engine_settings.py tests/test_web_optimizations.py -q
+        run: |
+          python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe --isolate-bundle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop/bundle_report.py
       - name: Compile installer
         timeout-minutes: 45
         run: |
@@ -123,6 +122,10 @@ jobs:
           python desktop/offline_bundle.py "dist/installer/CreatorHub-Setup-$env:APP_VERSION-windows-x64.exe" --version $env:APP_VERSION --commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item build/windows/webview2-runtime.json dist/installer/
+      # Size/native failures are caught before the slow API suite. Every test
+      # still gates candidate upload and the independent installation job.
+      - name: Test monitor API and frontend contracts
+        run: python -m pytest tests/test_monitor_accounts.py tests/test_monitor_intervals.py tests/test_automatic_cadence.py tests/test_engine_settings.py tests/test_web_optimizations.py -q
       - name: Record component sizes and failure diagnostics
         if: always()
         run: |

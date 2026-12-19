@@ -90,7 +90,10 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertLess(names.index('Build desktop renderer'), names.index('Package Python, application and offline guide'))
         self.assertLess(names.index('Smoke-test frozen resources and service lifecycle'),
                         names.index('Test monitor API and frontend contracts'))
-        self.assertLess(names.index('Test monitor API and frontend contracts'), names.index('Compile installer'))
+        self.assertLess(names.index('Compile installer'), names.index('Test monitor API and frontend contracts'))
+        upload_index = next(i for i, step in enumerate(steps)
+                            if step.get('with', {}).get('name') == 'CreatorHub-Windows-Candidate')
+        self.assertLess(names.index('Test monitor API and frontend contracts'), upload_index)
         dependencies = next(s for s in steps if s.get('name') == 'Install build dependencies')['run']
         self.assertIn(' pytest ', dependencies)
         checks = next(s for s in steps if s.get('name') == 'Test monitor API and frontend contracts')['run']
@@ -139,6 +142,33 @@ class WindowsReleaseTests(unittest.TestCase):
                 *(f'runtimes/{rid}/native/WebView2Loader.dll'
                   for rid in ('win-arm64', 'win-x64', 'win-x86')),
             })
+
+    def test_build_smoke_isolated_but_installation_acceptance_uses_installed_files(self):
+        import tempfile
+        from desktop.smoke_windows import stage_executable
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'release'
+            source.mkdir()
+            executable = source / 'CreatorHub.exe'
+            executable.write_bytes(b'fixture executable')
+            browser = source / '_internal/browsers/chromium-42'
+            browser.mkdir(parents=True)
+            (browser / 'chrome.exe').write_bytes(b'fixture browser')
+            copied = stage_executable(executable, root / 'smoke', isolate=True)
+            self.assertEqual(copied.read_bytes(), executable.read_bytes())
+            copied_browser = copied.parent / browser.relative_to(source)
+            self.assertEqual((copied_browser / 'chrome.exe').read_bytes(), b'fixture browser')
+            (copied_browser / 'debug.log').write_text('test runtime log')
+            self.assertFalse((browser / 'debug.log').exists())
+            # The independent install/reinstall check must run the actual install.
+            self.assertEqual(stage_executable(executable, root / 'acceptance'), executable.resolve())
+        build_smoke = next(step for step in self.jobs['windows']['steps']
+                           if step.get('name') == 'Smoke-test frozen resources and service lifecycle')['run']
+        self.assertIn('--isolate-bundle', build_smoke)
+        self.assertIn('desktop/bundle_report.py', build_smoke)
+        self.assertNotIn('--isolate-bundle', (ROOT / 'desktop/test_installer_offline.ps1').read_text())
 
     def test_real_native_preflight_gates_full_build_without_skipping_release_checks(self):
         preflight = yaml.load((ROOT / '.github/workflows/windows-preflight.yml').read_text(), Loader=yaml.BaseLoader)

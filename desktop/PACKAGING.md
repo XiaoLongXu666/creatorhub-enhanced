@@ -35,6 +35,10 @@ Chromium 和 headless shell 分别服务现有有头、无头业务；WebView2 �
 
 资源清单、许可证清单和诊断记录中的相对路径统一使用正斜杠（`as_posix()`）。真实文件读取和目录边界校验仍使用原生 `Path`；Inno 目标路径明确转换为 `PureWindowsPath`，不依赖生成清单的主机系统。资源目标拒绝绝对路径、盘符、UNC 路径及 `..` 越界路径，Windows 大小写变化不应绕过私人数据排除规则。
 
+Windows SDK 的 UCRT 可再分发 DLL 位于 `Redist[/SDK版本]/ucrt/DLLs/x64`，与 Windows 系统目录不同，参见[微软 UCRT 部署说明](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=msvc-170)。构建审核从 HKLM 安装登记及 Program Files 中的标准安装位置识别 SDK、Visual Studio，再检查具体的 x64 Redist 子目录和运行时 DLL 家族。新增允许的 DLL 还必须是有效 AMD64 PE DLL，并由已允许的 Python、扩展模块或厂商运行时通过导入表、延迟导入或转发导出直接或间接引用。仅有相同文件名、搜索路径配置或安装目录外的复制件不会获得许可。
+
+Python 安装根目录和 `DLLs`、Windows `System32`、x64 WinSxS 及 Framework64 使用明确的运行时位置规则；Windows 临时目录、SysWOW64、SDK 开发工具目录和非 x64 版本不作为本发行包的原生运行时来源。合法 wheel 仍按已有文件清单审核，Node 及浏览器仍沿用既有资源与固定版本规则。诊断中的 DLL 条目包含 `source`；SDK/VC++ 条目另有 `required_by`，并记录安装根目录及拒绝原因。
+
 ## 体积与失败诊断
 
 `desktop/bundle_report.py` 按文件实际字节数和 SHA-256 生成组件体积、完整文件清单、相同内容分组及 Inno 文件清单。按内容去重后的字节数是未压缩体积，不是 EXE 的预测体积。Inno 使用 LZMA2、256 MiB 字典和独立压缩进程。

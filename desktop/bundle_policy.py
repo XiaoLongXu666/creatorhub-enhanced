@@ -6,6 +6,8 @@ import os
 import sysconfig
 
 from desktop.bundle_paths import posix_path, relative_resource_path
+from desktop.windows_runtime_policy import (approve_redist_dependencies, installed_redist_roots,
+                                            system_binary_origin)
 
 APP_ASSETS = (
     "appearance.js", "mall.js", "workbench-licenses.txt", "appearance.css",
@@ -144,7 +146,7 @@ def audit_analysis(analysis, root, resource_inputs, reports):
     loader = Path(PyInstaller.__file__).resolve().parent / "loader"
     generated_stdlib = (Path(analysis.tocfilename).parent / "base_library.zip").resolve() if getattr(
         analysis, "tocfilename", None) else None
-    rejected, included, errors = [], [], []
+    rejected, included, pending_binaries = [], [], []
     for kind in ("pure", "binaries", "datas"):
         accepted = []
         for entry in getattr(analysis, kind):
@@ -165,6 +167,7 @@ def audit_analysis(analysis, root, resource_inputs, reports):
                 component = "business-python"
             elif path.is_relative_to(root / "desktop") and kind == "pure":
                 if path.name not in {"build_windows.py", "bundle_paths.py", "bundle_policy.py", "bundle_report.py",
+                                     "windows_runtime_policy.py",
                                      "offline_bundle.py", "release.py", "smoke_windows.py",
                                      "smoke_update_windows.py"}:
                     component = "desktop-python"
@@ -172,30 +175,46 @@ def audit_analysis(analysis, root, resource_inputs, reports):
                 component = distribution
             elif path.is_relative_to(loader):
                 component = "pyinstaller-runtime-support"
+            elif kind == "binaries":
+                component = system_binary_origin(path, prefix, winroot)
             elif ((path.is_relative_to(stdlib) and "site-packages" not in {p.lower() for p in path.parts}) or
                   path.is_relative_to(prefix / "DLLs") or path.parent == prefix or
-                  path.is_relative_to(prefix / "tcl") or
-                  path.is_relative_to(winroot)):
+                  path.is_relative_to(prefix / "tcl")):
                 component = "python-system-runtime"
             # Extra Patchright hook data must also pass the explicit driver list.
             if kind == "datas" and distribution == "patchright" and path not in explicit:
                 component = None
             if kind == "datas" and excluded_resource(destination) and path not in explicit:
                 component = None
-            record = {"path": destination, "component": component,
+            record = {"path": destination, "source": path.as_posix(), "component": component,
                       "bytes": path.stat().st_size if path.is_file() else 0, "kind": kind}
             if component:
                 accepted.append(entry)
                 included.append(record)
             else:
                 rejected.append({**record, "reason": "outside-release-allowlist"})
-                if kind != "datas":
-                    errors.append(destination)
+                if kind == "binaries":
+                    pending_binaries.append((entry, path, rejected[-1]))
         setattr(analysis, kind, accepted)
+    redist_roots = installed_redist_roots()
+    approved, reasons = approve_redist_dependencies(
+        [path for _, path, _ in pending_binaries],
+        [source for _, source, _ in analysis.binaries if source], redist_roots)
+    for entry, source, record in pending_binaries:
+        if source in approved:
+            rejected.remove(record)
+            record.pop("reason", None)
+            record.update(approved[source])
+            included.append(record)
+            analysis.binaries.append(entry)
+        elif source in reasons:
+            record["reason"] = reasons[source]
+    errors = [record["path"] for record in rejected if record["kind"] != "datas"]
     (reports / "analysis-policy.json").write_text(json.dumps({
         "runtime_distributions": sorted(runtime), "included": included,
         "excluded": rejected, "errors": errors,
         "excluded_repository_roots": list(EXCLUDED_ROOTS),
+        "windows_redist_installations": {name: [p.as_posix() for p in paths] for name, paths in redist_roots.items()},
     }, indent=2), encoding="utf-8")
     if errors:
         raise ValueError("Unexpected runtime code outside whitelist: " + ", ".join(errors[:12]))

@@ -24,6 +24,7 @@ jobs:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: "utf-8"
       APP_VERSION: ${{ inputs.version }}
+      CREATORHUB_WINDOWS_TEST_REPORTS: artifacts/windows-build-diagnostics/runtime-tests
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -45,7 +46,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm ci --omit=dev --ignore-scripts
       - name: Test runtime boundaries with the installed Windows PE and WinTrust
-        run: python -m pytest tests/test_windows_runtime_policy.py -q
+        run: python -m pytest tests/test_windows_runtime_policy.py -q --junitxml=artifacts/windows-build-diagnostics/runtime-tests.xml
       - name: Analyze real application dependencies and audit release inputs
         run: python desktop/build_windows.py --version $env:APP_VERSION --analysis-only
       - name: Retain native analysis and signature evidence even on failure

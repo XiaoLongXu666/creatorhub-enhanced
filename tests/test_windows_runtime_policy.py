@@ -2,6 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 import json
+import os
 import sys
 
 import pytest
@@ -141,11 +142,79 @@ def test_analysis_keeps_wheel_runtimes_separate_from_project_assets(tmp_path, mo
     assert any(r["path"] == "private.db" for r in report["excluded"])
 
 
+@pytest.mark.parametrize("module_key", ["PSModulePath", "psmodulepath"])
+def test_verifier_uses_native_executable_and_child_only_module_environment(tmp_path, monkeypatch, module_key):
+    windows = tmp_path / "Windows"
+    executable = windows / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    executable.parent.mkdir(parents=True)
+    executable.touch()
+    monkeypatch.setattr(native, "sys", SimpleNamespace(platform="win32", maxsize=2**63 - 1))
+    monkeypatch.setenv("SystemRoot", str(windows))
+    monkeypatch.setenv(module_key, "PowerShell7/modules;incompatible/modules")
+    monkeypatch.setenv("PSModuleAnalysisCachePath", "PowerShell7/cache")
+    original = dict(os.environ)
+    def run(command, **kwargs):
+        assert command[0] == str(executable)
+        assert "-NoProfile" in command and "-NonInteractive" in command
+        env = kwargs["env"]
+        assert {k: v for k, v in env.items() if k.upper() == "PSMODULEPATH"} == {
+            "PSModulePath": str(executable.parent / "Modules")}
+        assert not any(k.upper() == "PSMODULEANALYSISCACHEPATH" for k in env)
+        assert env.get("PATH") == original.get("PATH")
+        assert kwargs["check"] is True and kwargs["timeout"] == 180
+        output = Path(command[command.index("-OutputFile") + 1])
+        output.write_text(json.dumps([microsoft(tmp_path / "runtime.dll")]))
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(native.subprocess, "run", run)
+    result = native.verify_signatures([tmp_path / "runtime.dll"], tmp_path)
+    assert result[tmp_path / "runtime.dll"]["status"] == "Valid"
+    assert dict(os.environ) == original
+    launch = json.loads((tmp_path / "runtime-signature-launch.json").read_text())
+    assert launch["returncode"] == 0
+    assert next(v for k, v in launch["inherited_module_environment"].items()
+                if k.upper() == "PSMODULEPATH") == "PowerShell7/modules;incompatible/modules"
+
+
+def test_verifier_failure_keeps_diagnostics_and_cannot_reuse_stale_results(tmp_path, monkeypatch):
+    import subprocess
+    executable = tmp_path / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    executable.parent.mkdir(parents=True)
+    executable.touch()
+    monkeypatch.setattr(native, "sys", SimpleNamespace(platform="win32", maxsize=2**63 - 1))
+    monkeypatch.setenv("SystemRoot", str(tmp_path))
+    (tmp_path / "runtime-signatures.json").write_text('[{"status":"Valid"}]')
+    def run(command, **kwargs):
+        kwargs["stdout"].write("Security module failed: CouldNotAutoloadMatchingModule")
+        raise subprocess.CalledProcessError(1, command)
+    monkeypatch.setattr(native.subprocess, "run", run)
+    with pytest.raises(RuntimeError, match="runtime-signature-process.log"):
+        native.verify_signatures([tmp_path / "runtime.dll"], tmp_path)
+    assert not (tmp_path / "runtime-signatures.json").exists()
+    assert "CouldNotAutoloadMatchingModule" in (tmp_path / "runtime-signature-process.log").read_text()
+    assert json.loads((tmp_path / "runtime-signature-launch.json").read_text())["error_type"] == "CalledProcessError"
+
+
 # Native integration cases are defined only on Windows. Linux unit results are
 # never used as evidence that PE loading or WinTrust passed on the CI runner.
 if sys.platform == "win32":
-    def test_real_installed_microsoft_dll_and_modified_copy(tmp_path):
+    @pytest.mark.parametrize("module_environment", ["inherited", "incompatible", "absent"])
+    def test_real_installed_microsoft_dll_and_modified_copy(tmp_path, monkeypatch, module_environment):
         import shutil
+        if module_environment == "incompatible":
+            # Real PowerShell manifests that 5.1 cannot load. The actual DLL and
+            # native signature verifier remain real for every environment case.
+            for name in ("Microsoft.PowerShell.Security", "Microsoft.PowerShell.Utility", "Microsoft.PowerShell.Management"):
+                module = tmp_path / "foreign-modules" / name
+                module.mkdir(parents=True)
+                (module / f"{name}.psd1").write_text("@{ ModuleVersion = '99.0'; PowerShellVersion = '99.0' }")
+            monkeypatch.setenv("PSModulePath", str(tmp_path / "foreign-modules"))
+            monkeypatch.setenv("PSModuleAnalysisCachePath", str(tmp_path / "foreign-cache"))
+        elif module_environment == "absent":
+            monkeypatch.delenv("PSModulePath", raising=False)
+        original_environment = dict(os.environ)
+        # CI artifacts must survive assertions failing before app Analysis starts.
+        reports = Path(os.environ.get("CREATORHUB_WINDOWS_TEST_REPORTS", str(tmp_path))) / module_environment
+        reports.mkdir(parents=True, exist_ok=True)
         source = Path(sys.base_prefix) / "vcruntime140.dll"
         assert source.is_file(), "The pinned Windows x64 CPython runtime must include VC Runtime"
         clean, modified = tmp_path / "clean.dll", tmp_path / "modified.dll"
@@ -160,8 +229,19 @@ if sys.platform == "win32":
             value = stream.read(1)[0]
             stream.seek(offset)
             stream.write(bytes([value ^ 1]))
-        approved, rejected = native.approve_collected_runtimes([entry(clean), entry(modified)], tmp_path)
+        approved, rejected = native.approve_collected_runtimes([entry(clean), entry(modified)], reports)
+        assert dict(os.environ) == original_environment
         assert set(approved) == {clean}
         assert modified in rejected
-        signatures = json.loads((tmp_path / "runtime-signatures.json").read_text(encoding="utf-8-sig"))
-        assert next(r for r in signatures if Path(r["source"]) == modified)["status"] != "Valid"
+        signatures = json.loads((reports / "runtime-signatures.json").read_text(encoding="utf-8-sig"))
+        assert next(r for r in signatures if Path(r["source"]) == clean)["status"] == "Valid"
+        assert next(r for r in signatures if Path(r["source"]) == modified)["status"] == "HashMismatch"
+        diagnostics = json.loads((reports / "runtime-signature-environment.json").read_text(encoding="utf-8-sig"))
+        assert diagnostics["edition"] == "Desktop" and diagnostics["is_64bit"] is True
+        assert diagnostics["error"] is None
+        assert diagnostics["command"]["module"] == "Microsoft.PowerShell.Security"
+        assert all(Path(m["manifest"]).is_relative_to(Path(diagnostics["ps_home"]) / "Modules")
+                   for m in diagnostics["modules"])
+        # Also exercise the single-result JSON contract with the same real file.
+        single = native.verify_signatures([clean], reports / "single")
+        assert len(single) == 1 and single[clean]["status"] == "Valid"

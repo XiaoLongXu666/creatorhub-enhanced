@@ -92,6 +92,8 @@ jobs:
       - name: Test crash recovery and manual startup
         run: python -m unittest discover -s tests -p test_desktop_lifecycle.py
       - name: Test mall authorization and offline packaging
+        env:
+          CREATORHUB_WINDOWS_TEST_REPORTS: artifacts/windows-build-diagnostics/runtime-tests
         run: python -m pytest tests/test_mall_integration.py tests/test_mall_platforms.py tests/test_offline_bundle.py tests/test_windows_runtime_policy.py -q
       - name: Download verified WebView2 offline runtime
         run: ./desktop/prepare_webview2.ps1

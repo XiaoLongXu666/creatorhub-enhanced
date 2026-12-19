@@ -22,7 +22,9 @@ MinVersion=10.0
 OutputDir=..\dist\installer
 OutputBaseFilename=CreatorHub-Setup-{#AppVersion}-windows-x64
 Compression=lzma2/ultra64
-LZMADictionarySize=262144
+; Keep similar browser code within one dictionary without altering any binary.
+LZMADictionarySize=786432
+LZMANumFastBytes=273
 LZMAUseSeparateProcess=yes
 MergeDuplicateFiles=yes
 SolidCompression=yes
@@ -44,13 +46,10 @@ WelcomeFontName=Microsoft YaHei UI
 
 [CustomMessages]
 LaunchCreatorHub=启动 CreatorHub
-InstallingWebView2=正在安装随包提供的 Microsoft WebView2 离线运行环境…
-WebView2StartFailed=WebView2 安装程序启动失败，请重新运行安装包。
-WebView2Required=WebView2 离线运行环境安装未完成，请查看安装日志后重试，原有 CreatorHub 数据保持不变。
+WebView2PermissionsFailed=无法配置离线界面运行环境的读取权限，请查看安装日志后重试。原有 CreatorHub 数据保持不变。
 UninstallKeepData=卸载将保留账号资料、配置、下载内容和备份。%n%n用户数据目录：%1%n%n卸载前请先退出 CreatorHub。如不再需要这些数据，可在卸载完成后自行备份并清理该目录。
 
 [Files]
-Source: "..\build\windows\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dontcopy
 #include AppFilesManifest
 
 [Tasks]
@@ -70,41 +69,20 @@ Type: filesandordirs; Name: "{app}\_internal"
 Type: files; Name: "{app}\CreatorHub.exe"
 
 [Code]
-function HasWebView2(): Boolean;
-var
-  Version: String;
-  Key: String;
-begin
-  Key := 'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
-  Result := RegQueryStringValue(HKLM32, Key, 'pv', Version) and
-    (Version <> '') and (Version <> '0.0.0.0');
-  if not Result then
-    Result := RegQueryStringValue(HKCU, Key, 'pv', Version) and
-      (Version <> '') and (Version <> '0.0.0.0');
-end;
-
-function PrepareToInstall(var NeedsRestart: Boolean): String;
+procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
-  Attempt: Integer;
 begin
-  Result := '';
-  if HasWebView2() then Exit;
-  WizardForm.StatusLabel.Caption := CustomMessage('InstallingWebView2');
-  ExtractTemporaryFile('MicrosoftEdgeWebView2RuntimeInstallerX64.exe');
-  if not Exec(ExpandConstant('{tmp}\MicrosoftEdgeWebView2RuntimeInstallerX64.exe'),
-    '/silent /install', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-  begin
-    Result := CustomMessage('WebView2StartFailed');
-    Exit;
-  end;
-  Log(Format('WebView2 offline runtime exit code: %d', [ResultCode]));
-  for Attempt := 1 to 60 do
-  begin
-    if HasWebView2() then Exit;
-    Sleep(1000);
-  end;
-  Result := CustomMessage('WebView2Required');
+  if CurStep <> ssPostInstall then Exit;
+  { Microsoft's Fixed Version requirements for Windows 10 AppContainer.
+    Grant only read/execute on shipped runtime files; never user data. }
+  if not Exec(ExpandConstant('{sys}\icacls.exe'),
+    '"' + ExpandConstant('{app}\_internal\webview2') +
+    '" /grant *S-1-15-2-2:(OI)(CI)(RX) *S-1-15-2-1:(OI)(CI)(RX) /T',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    RaiseException(CustomMessage('WebView2PermissionsFailed'));
+  if ResultCode <> 0 then
+    RaiseException(CustomMessage('WebView2PermissionsFailed'));
 end;
 
 function InitializeUninstall(): Boolean;

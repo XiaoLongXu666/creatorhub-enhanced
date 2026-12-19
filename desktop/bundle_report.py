@@ -82,7 +82,14 @@ def write_installer_files(bundle, output, report):
         raise ValueError("Release contains forbidden inputs or is empty")
     bundle = Path(bundle).resolve()
     canonical, lines = {}, ["; Generated from audited release files. No recursive wildcards."]
-    for item in report["files"]:
+    # Measured with the real Windows images: keeping shared browser code close
+    # improves solid compression. Only archive order changes, never file bytes.
+    cores = ("chrome-headless-shell.exe", "chrome.dll", "msedge_renderer.dll", "msedge.dll")
+    def order(item):
+        rel = relative_resource_path(item["path"])
+        vendor = rel.parts[:2] in (("_internal", "browsers"), ("_internal", "webview2"))
+        return (cores.index(rel.name) if vendor and rel.name in cores else len(cores), rel.as_posix())
+    for item in sorted(report["files"], key=order):
         rel = relative_resource_path(item["path"])
         source = canonical.setdefault((item["bytes"], item["sha256"]), bundle.joinpath(*rel.parts))
         folder = str(PureWindowsPath(rel.parent))
@@ -97,7 +104,7 @@ def write_report(bundle, output, installer=None, webview=None, *, inno=None):
     output.mkdir(parents=True, exist_ok=True)
     report = inventory(bundle)
     report["installer_limit_bytes"] = MAX_BYTES
-    for label, path in (("installer", installer), ("webview2_offline_installer", webview)):
+    for label, path in (("installer", installer), ("webview2_source_archive", webview)):
         path = Path(path) if path else None
         report[label] = (dict(file_name=path.name, bytes=path.stat().st_size, sha256=digest(path))
                          if path and path.is_file() else None)
@@ -111,10 +118,11 @@ def write_report(bundle, output, installer=None, webview=None, *, inno=None):
              sorted(report["components_bytes"].items(), key=lambda x: -x[1])]
     rows += ["", f"安装目录：{report['total_bytes'] / 1024**2:.2f} MiB；按内容去重后：{report['unique_content_bytes'] / 1024**2:.2f} MiB。",
              "Inno 对相同内容只压缩一次，安装时恢复所有原始路径，保留有头/无头浏览器行为。"]
-    for label in ("webview2_offline_installer", "installer"):
+    for label in ("webview2_source_archive", "installer"):
         item = report[label]
         rows += ["", f"{label}: " + (f"{item['bytes']} bytes，SHA-256 `{item['sha256']}`" if item else "尚未生成")]
-    rows += ["", "完整排除清单见 analysis-policy.json、release-inputs.json；文件及重复内容明细见 bundle-size.json。"]
+    rows += ["", "WebView2 源 CAB 不放入安装包；仅打包经校验的完整解包内容。",
+             "完整排除清单见 analysis-policy.json、release-inputs.json；文件及重复内容明细见 bundle-size.json。"]
     (output / "bundle-size.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
     if inno:
         write_installer_files(bundle, inno, report)
@@ -130,7 +138,7 @@ if __name__ == "__main__":
     parser.add_argument("--bundle", default="dist/windows/CreatorHub")
     parser.add_argument("--output", default="artifacts/windows-build-diagnostics")
     parser.add_argument("--installer")
-    parser.add_argument("--webview", default="build/windows/MicrosoftEdgeWebView2RuntimeInstallerX64.exe")
+    parser.add_argument("--webview", default="build/windows/WebView2-FixedRuntime-x64.cab")
     parser.add_argument("--inno")
     args = parser.parse_args()
     try:

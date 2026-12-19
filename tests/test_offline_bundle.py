@@ -10,6 +10,46 @@ from desktop.offline_bundle import prepare_mall_config, installer_manifest, MAX_
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.parametrize("damage", [None, "modified", "extra", "parent_path", "wrong_package"])
+def test_fixed_webview_copy_is_exact_and_rejects_unverified_files(tmp_path, monkeypatch, damage):
+    from desktop import build_windows as builder
+    root = tmp_path / "repository"
+    (root / "desktop").mkdir(parents=True)
+    spec = {"version": "test-only", "architecture": "x64", "sha256": "0" * 64}
+    (root / "desktop/webview2-fixed.public.json").write_text(json.dumps(spec))
+    monkeypatch.setattr(builder, "ROOT", root)
+    stage = tmp_path / "staging"
+    source = stage / "webview2"
+    records = []
+    for name, data in (("msedgewebview2.exe", b"copy-only fixture"),
+                       ("WidevineCdm/LICENSE", b"fixture license")):
+        path = source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        records.append({"path": name, "size_bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    manifest = {**spec, "files": records}
+    if damage == "modified":
+        (source / "msedgewebview2.exe").write_bytes(b"changed")
+    elif damage == "extra":
+        (source / "unverified.dll").write_bytes(b"unapproved")
+    elif damage == "parent_path":
+        records[0]["path"] = "../outside.exe"
+    elif damage == "wrong_package":
+        manifest["sha256"] = "1" * 64
+    (stage / "webview2-runtime.json").write_text(json.dumps(manifest), encoding="utf-8-sig")
+    destination = tmp_path / "bundle/webview2"
+    if damage:
+        with pytest.raises(ValueError):
+            builder.copy_verified_webview(stage, destination)
+        assert not destination.exists()
+    else:
+        builder.copy_verified_webview(stage, destination)
+        assert {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} == {
+            row["path"] for row in records}
+        for row in records:
+            assert (destination / row["path"]).read_bytes() == (source / row["path"]).read_bytes()
+
+
 def test_public_config_is_versioned_without_developer_state(tmp_path):
     out = tmp_path / "mall-client.json"
     prepare_mall_config(ROOT / "desktop/mall-client.public.json", out, "0.2.5")

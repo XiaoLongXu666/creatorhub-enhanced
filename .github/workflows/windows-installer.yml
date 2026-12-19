@@ -95,10 +95,6 @@ jobs:
         run: python -m pytest tests/test_mall_integration.py tests/test_mall_platforms.py tests/test_offline_bundle.py tests/test_windows_runtime_policy.py -q
       - name: Download verified WebView2 offline runtime
         run: ./desktop/prepare_webview2.ps1
-      - name: Install verified WebView2 on the build runner
-        run: |
-          $runtime = Start-Process -FilePath build/windows/MicrosoftEdgeWebView2RuntimeInstallerX64.exe -ArgumentList '/silent','/install' -Wait -PassThru
-          if ($runtime.ExitCode -ne 0) { throw "WebView2 runtime failed: $($runtime.ExitCode)" }
       - name: Package Python, application and offline guide
         run: python desktop/build_windows.py --version $env:APP_VERSION
       - name: Test frozen updater handoff with disposable fixtures

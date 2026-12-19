@@ -28,6 +28,28 @@ def run_logged(command, log_file):
         raise subprocess.CalledProcessError(returncode, command)
 
 
+def copy_verified_webview(staging, destination):
+    """Copy exactly the manifest produced from the pinned Microsoft archive."""
+    from desktop.bundle_paths import relative_resource_path
+    from desktop.bundle_report import digest
+    spec = json.loads((ROOT / "desktop/webview2-fixed.public.json").read_text(encoding="utf-8"))
+    manifest = json.loads((staging / "webview2-runtime.json").read_text(encoding="utf-8-sig"))
+    if any(manifest.get(key) != spec[key] for key in ("version", "sha256", "architecture")):
+        raise ValueError("WebView2 manifest does not match the pinned distribution")
+    source = staging / "webview2"
+    records = [(relative_resource_path(row["path"]), row) for row in manifest["files"]]
+    actual = {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
+    if actual != {path.as_posix() for path, _ in records} or any(p.is_symlink() for p in source.rglob("*")):
+        raise ValueError("WebView2 directory differs from the verified file manifest")
+    for relative, record in records:
+        path = source.joinpath(*relative.parts)
+        if path.stat().st_size != record["size_bytes"] or digest(path) != record["sha256"]:
+            raise ValueError(f"WebView2 file changed after verification: {relative}")
+    if not (source / "msedgewebview2.exe").is_file():
+        raise ValueError("Complete WebView2 runtime is missing")
+    shutil.copytree(source, destination)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="0.2.5")
@@ -158,7 +180,8 @@ if not {args.analysis_only!r}:
     for directory in browser_directories(browsers, descriptors):
         shutil.copytree(directory, output / "_internal/browsers" / directory.name,
                         dirs_exist_ok=True, ignore=shutil.ignore_patterns(".links", "*.pdb", "*.zip"))
-    write_report(output, reports, webview=staging / "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+    copy_verified_webview(staging, output / "_internal/webview2")
+    write_report(output, reports, webview=staging / "WebView2-FixedRuntime-x64.cab",
                  inno=staging / "installer-files.iss")
     print("Built:", output / "CreatorHub.exe")
 

@@ -9,7 +9,9 @@ def smoke():
     import webview
     from desktop.controller import Controller
     from desktop.launcher import prepare_home
-    from desktop.web_shell import ShellServer
+    from desktop.web_shell import ShellServer, configure_webview_runtime
+
+    configure_webview_runtime(webview)
 
     failures = []
     with tempfile.TemporaryDirectory(prefix="creatorhub-webview-") as temp:
@@ -34,6 +36,21 @@ def smoke():
                 assert "跟随系统" in window.evaluate_js("document.body.innerText")
                 assert "检查更新" in window.evaluate_js("document.body.innerText")
                 assert window.evaluate_js("document.querySelectorAll('main').length") == 1
+                runtime = webview.settings['WEBVIEW2_RUNTIME_PATH']
+                if runtime:
+                    from System import Action
+                    from System.Diagnostics import Process
+                    actual = []
+                    def inspect_runtime():
+                        core = window.native.browser.webview.CoreWebView2
+                        process = Process.GetProcessById(int(core.BrowserProcessId))
+                        try:
+                            actual.append(str(process.MainModule.FileName))
+                        finally:
+                            process.Dispose()
+                    window.native.Invoke(Action(inspect_runtime))
+                    assert Path(actual[0]).resolve() == (Path(runtime) / 'msedgewebview2.exe').resolve(), actual
+                    print('PASS actual bundled WebView2 process:', actual[0])
             except Exception as exc:
                 failures.append(str(exc))
             finally:

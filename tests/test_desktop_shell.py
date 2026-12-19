@@ -15,6 +15,26 @@ from desktop.controller import Controller
 from desktop.web_shell import ShellServer
 
 
+class BundledWebViewTests(unittest.TestCase):
+    def test_frozen_renderer_requires_its_own_runtime_and_development_is_unchanged(self):
+        from types import SimpleNamespace
+        import desktop.web_shell as shell
+        view = SimpleNamespace(settings={"WEBVIEW2_RUNTIME_PATH": None})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(shell, "resources", return_value=root), patch.object(shell.sys, "frozen", True, create=True):
+                with self.assertRaisesRegex(RuntimeError, "运行环境缺失"):
+                    shell.configure_webview_runtime(view)
+                (root / "webview2").mkdir()
+                (root / "webview2/msedgewebview2.exe").touch()
+                shell.configure_webview_runtime(view)
+                self.assertEqual(view.settings["WEBVIEW2_RUNTIME_PATH"], str(root / "webview2"))
+            view.settings["WEBVIEW2_RUNTIME_PATH"] = "existing development choice"
+            with patch.object(shell.sys, "frozen", False, create=True):
+                shell.configure_webview_runtime(view)
+                self.assertEqual(view.settings["WEBVIEW2_RUNTIME_PATH"], "existing development choice")
+
+
 class DesktopShellTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

@@ -230,12 +230,19 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertIn('Get-AuthenticodeSignature', script)
         self.assertIn('Microsoft Corporation', script)
         self.assertIn("$signature.Status -ne 'Valid'", script)
-        self.assertIn('Flags: dontcopy', installer)
-        self.assertIn('function PrepareToInstall', installer)
-        self.assertIn('if HasWebView2() then Exit', installer)
-        self.assertIn("'/silent /install'", installer)
-        self.assertIn('HKLM32', installer)
-        self.assertIn('HKCU', installer)
+        self.assertIn('webview2-fixed.public.json', script)
+        self.assertIn('SHA256', script)
+        self.assertIn('msedge_renderer.dll', script)
+        self.assertIn('System32\\expand.exe', script)
+        self.assertNotIn('MicrosoftEdgeWebView2RuntimeInstaller', installer)
+        self.assertIn('icacls.exe', installer)
+        self.assertIn('*S-1-15-2-2:(OI)(CI)(RX)', installer)
+        self.assertIn('*S-1-15-2-1:(OI)(CI)(RX)', installer)
+        self.assertIn('{app}\\_internal\\webview2', installer)
+        self.assertIn('RaiseException', installer)
+        smoke = (ROOT / 'desktop/webview_smoke.py').read_text()
+        self.assertIn('BrowserProcessId', smoke)
+        self.assertIn('process.MainModule.FileName', smoke)
 
     def test_user_download_entries(self):
         for name in ('README.md', 'desktop/README.md', 'guide/index.html'):
@@ -298,7 +305,7 @@ class WindowsReleaseTests(unittest.TestCase):
 
     def test_custom_installer_messages_and_translation_license_are_wired(self):
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')
-        for key in ('InstallingWebView2', 'WebView2StartFailed', 'WebView2Required', 'UninstallKeepData'):
+        for key in ('WebView2PermissionsFailed', 'UninstallKeepData'):
             self.assertIn(f"CustomMessage('{key}')", installer)
             value = re.search(rf'^{key}=(.+)$', installer, re.M).group(1)
             self.assertRegex(value, r'[\u4e00-\u9fff]')

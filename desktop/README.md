@@ -34,8 +34,9 @@ python -m pip install -r requirements.txt -r desktop/requirements-build.txt -c d
 npm ci
 npm run build:ui
 npm run build:desktop
+& ./desktop/prepare_webview2.ps1
 python desktop/build_windows.py --version 0.2.5
-python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
+python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe --isolate-bundle
 ```
 
 生成 `dist/windows/CreatorHub/CreatorHub.exe`。这是 **onedir 便携运行目录**，分享时必须包含整个 CreatorHub 文件夹，不能只复制 EXE。
@@ -47,11 +48,12 @@ python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
 安装 [Inno Setup 6](https://jrsoftware.org/isdl.php) 后编译安装包：
 
 ```powershell
-& ./desktop/prepare_webview2.ps1
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.2.5 desktop/installer.iss
 ```
 
-第一条命令下载并验证微软签名的 WebView2 x64 完整离线安装器；此文件为安装器的必需构建输入。其检测和安装方式遵循 [微软分发文档](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。
+构建前的 `prepare_webview2.ps1` 从微软下载 `webview2-fixed.public.json` 指定的完整 x64 固定版运行时，核对版本、大小、SHA-256 和核心程序的微软签名。原始 CAB 不重复放入安装包；所有解包文件及许可按校验清单完整打包。启动中心明确加载随包运行时，Windows 冒烟会核对实际浏览器进程路径。安装器按[微软分发文档](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution#the-fixed-version-runtime-distribution-mode)设置 Windows 10 AppContainer 读取权限。
+
+固定版运行时随应用安装包更新，不自动跟随系统 Evergreen 更新。维护版本时，须从微软下载页更新版本和哈希配置，并完成 Windows 原生及断网安装回归。构建冒烟使用临时副本，避免浏览器写入日志污染发行目录；安装验收始终运行实际安装目录。
 
 输出：`dist/installer/CreatorHub-Setup-0.2.5-windows-x64.exe`。
 安装器使用 `desktop/languages/ChineseSimplified.isl`，仅启用简体中文，旧安装器保存的英文语言选择不会沿用；字体与自定义提示位于 `desktop/installer.iss`。升级 Inno Setup 时需检查新增消息是否均有翻译，来源与 MIT 许可见 `desktop/languages/README.md`。

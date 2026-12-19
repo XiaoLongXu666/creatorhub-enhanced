@@ -6,6 +6,7 @@ import json
 import mimetypes
 import os
 import secrets
+import sys
 import threading
 
 from desktop.controller import Controller
@@ -88,10 +89,19 @@ class ShellHandler(BaseHTTPRequestHandler):
             self.json(500, {"error": "操作未完成，请检查本机权限或稍后重试。"})
 
 
+def configure_webview_runtime(webview):
+    if getattr(sys, "frozen", False):
+        runtime = resources() / "webview2"
+        if not (runtime / "msedgewebview2.exe").is_file():
+            raise RuntimeError("离线界面运行环境缺失，请重新安装完整安装包。")
+        webview.settings["WEBVIEW2_RUNTIME_PATH"] = str(runtime)
+
+
 def run_desktop(home, *, autostart=False, install_browser=True):
     import webview
     import pystray
     from desktop.ui import brand_image
+    configure_webview_runtime(webview)
     lock = InstanceLock(home)
     controller = Controller(home, install_browser=install_browser)
     server = ShellServer(controller)

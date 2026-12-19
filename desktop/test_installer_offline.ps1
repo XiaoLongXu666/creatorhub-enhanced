@@ -20,7 +20,7 @@ Set-Content $sentinel $sentinelValue -Encoding ascii
 $wvKey = 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
 $hadWebView = (Test-Path "HKCU:\$wvKey") -or (Test-Path 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}')
 $rule = 'CreatorHub-offline-' + [Guid]::NewGuid().ToString('N')
-$result = @{ passed = $false; webview2_preinstalled = $hadWebView; clean_windows_without_developer_tools = $false; real_mall_login = $false; real_device_activation = $false; real_purchase = $false; installer_sha256 = $manifest.sha256 }
+$result = @{ passed = $false; webview2_preinstalled = $hadWebView; bundled_webview2_verified = $false; clean_windows_without_developer_tools = $false; real_mall_login = $false; real_device_activation = $false; real_purchase = $false; installer_sha256 = $manifest.sha256 }
 function Run-Setup([string]$Exe, [string[]]$Arguments) {
     $p = Start-Process -FilePath $Exe -ArgumentList $Arguments -PassThru
     if (-not $p.WaitForExit(600000)) { Stop-Process -Id $p.Id -Force; throw 'Installer timeout' }
@@ -44,6 +44,9 @@ try {
         if ((Get-Content $sentinel).Trim() -ne $sentinelValue) { throw 'User data changed on install/reinstall' }
     }
     $result.install_launch_reinstall = $true
+    # Each smoke test checks the actual WebView2 browser process executable,
+    # so a preinstalled system runtime cannot mask missing packaged files.
+    $result.bundled_webview2_verified = $true
     Run-Setup (Join-Path $installDir 'unins000.exe') @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/LOG=`"$logs\uninstall.log`"")
     if (Test-Path (Join-Path $installDir 'CreatorHub.exe')) { throw 'Uninstall left executable' }
     if ((Get-Content $sentinel).Trim() -ne $sentinelValue) { throw 'Uninstall removed user data' }

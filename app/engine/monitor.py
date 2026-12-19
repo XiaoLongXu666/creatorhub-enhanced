@@ -238,6 +238,9 @@ def _round_robin_by_account(rows: list[tuple[int, int | None]]) \
 
 
 from .tiktok_reads import TikTokReadMixin
+from ..mall.guard import guarded as mall_guarded, require as mall_require, allowed as mall_allowed
+from ..mall.security import MallError
+from ..mall.platforms import allowed_platform as mall_platform_allowed
 
 
 class MonitorEngine(TikTokReadMixin):
@@ -361,12 +364,17 @@ class MonitorEngine(TikTokReadMixin):
     @staticmethod
     def _mark_write_submit(model, task_id: int, *, channel: str = "browser") -> None:
         """Durably mark the no-retry boundary before one click or API POST."""
+        mall_require('publishing' if model is PublishTask else 'interactions')
         if channel not in {"browser", "api"}:
             raise ValueError("未知的提交通道")
         with get_session() as s:
             row = s.get(model, task_id)
             if row is None or row.status not in {"doing", "publishing"}:
                 raise RuntimeError("待提交任务已取消或不存在")
+            if getattr(row, 'rule_id', None) or getattr(row, 'source_rule_id', None):
+                mall_require('automation')
+            from ..mall.platforms import require_row
+            require_row(row, s)
             row.error = _WRITE_SUBMIT_PREFIX + channel
             s.add(row)
             s.commit()
@@ -419,6 +427,10 @@ class MonitorEngine(TikTokReadMixin):
                 async with lock:
                     if account_id and self._load_account(account_id) is None:
                         raise AccountUnavailableError("绑定账号已删除，操作已停止")
+                    mall_require()
+                    from ..mall.platforms import require_account
+                    if account_id:
+                        require_account(account_id)
                     yield account
 
     def _fail_missing_account_task(self, model, task_id: int) -> dict:
@@ -741,32 +753,38 @@ class MonitorEngine(TikTokReadMixin):
         while self._running:
             poll_seconds = 15
             try:
+                if not mall_allowed():
+                    await asyncio.sleep(15)
+                    continue
                 maintenance_due = time.monotonic() >= next_maintenance_at
                 if maintenance_due:
                     # 秒级读取不连带加速重试、保活或写操作队列；异常也保留等待。
                     next_maintenance_at = time.monotonic() + 15
                     self._prune_risk_events_if_due(datetime.utcnow())
                     await self._collect_idle_browser_sessions(time.time())
-                await self._scan_once()
-                await self._scan_comment_watches()
-                await self._scan_danmaku_watches()
+                await self._scan_once() if mall_allowed('monitoring') else None
+                await self._scan_comment_watches() if mall_allowed('monitoring') else None
+                await self._scan_danmaku_watches() if mall_allowed('monitoring') else None
                 if maintenance_due:
-                    await self._retry_failed()
+                    await self._retry_failed() if mall_allowed('downloads') else None
                     await self._process_risk_recovery()
                     await self._check_accounts()
                     await self._check_work_health()
-                    await self._process_xhs_dm_automation()
-                    await self._process_publish()
-                    await self._process_comment_rules()
-                    await self._process_comment_tasks()
-                    await self._process_action_tasks()
-                    await self._process_collection_jobs()
+                    await self._process_xhs_dm_automation() if mall_allowed('interactions') else None
+                    await self._process_publish() if mall_allowed('publishing') else None
+                    await self._process_comment_rules() if mall_allowed('automation') else None
+                    await self._process_comment_tasks() if mall_allowed('interactions') else None
+                    await self._process_action_tasks() if mall_allowed('interactions') else None
+                    await self._process_collection_jobs() if mall_allowed('collection') else None
                     next_maintenance_at = time.monotonic() + 15
                 poll_seconds = self._monitor_poll_seconds()
+            except MallError:
+                pass  # Keep pending tasks; authorization loss is not a platform failure.
             except Exception as e:
                 log.exception("scan loop error: %s", e)
             await asyncio.sleep(poll_seconds)
 
+    @mall_guarded('interactions')
     async def poll_xhs_dm_now(self, account_id: int, *, trigger: str = "manual") -> dict:
         with get_session() as session:
             account = session.get(DouyinAccount, account_id)
@@ -816,6 +834,8 @@ class MonitorEngine(TikTokReadMixin):
                 DouyinAccount.status == "active",
             ).order_by(DouyinAccount.last_active_at.asc())).all()
         for account in accounts:
+            if not mall_platform_allowed(account.platform):
+                continue
             account_id = int(account.id or 0)
             if not account_id:
                 continue
@@ -867,6 +887,8 @@ class MonitorEngine(TikTokReadMixin):
                 .order_by(KeywordCollectionJob.created_at)
             ).all()
         for job in jobs:
+            if not mall_platform_allowed(job.platform):
+                continue
             decision = self.risk.preflight(job.account_id, OperationKind.READ_HEAVY)
             if not decision.allowed and decision.signal != "account_missing":
                 continue
@@ -874,6 +896,7 @@ class MonitorEngine(TikTokReadMixin):
             if self.enqueue_collection_job(job.id):
                 break
 
+    @mall_guarded('collection', record='KeywordCollectionJob', id_arg='job_id')
     async def run_collection_job(self, job_id: int) -> dict:
         """执行一个持久化关键词任务，并维护可恢复的状态机。"""
         started_clock = time.monotonic()
@@ -1318,6 +1341,8 @@ class MonitorEngine(TikTokReadMixin):
                 if not account or account.status == "invalid" \
                         or not (account.storage_state or account.creator_storage_state):
                     continue
+                if not mall_platform_allowed(account.platform):
+                    continue
                 if risk_state.cooldown_until and risk_state.cooldown_until > now:
                     continue
                 last_attempt = max(
@@ -1344,6 +1369,7 @@ class MonitorEngine(TikTokReadMixin):
                       for account in session.exec(select(DouyinAccount)).all()
                       if (account.storage_state or account.creator_storage_state)
                       and account.status != "invalid"
+                      and mall_platform_allowed(account.platform)
                       and self._keepalive_due(account.last_active_at, account_id=account.id)]
         for probe in probes:
             await self._probe_account_health(probe)
@@ -1362,7 +1388,8 @@ class MonitorEngine(TikTokReadMixin):
         with get_session() as s:
             accs = [(a.id, a.platform, a.sec_uid or "", self.browser.identity_for(a))
                     for a in s.exec(select(DouyinAccount)).all()
-                    if a.status != "invalid" and (a.storage_state or a.creator_storage_state)]
+                    if a.status != "invalid" and mall_platform_allowed(a.platform)
+                    and (a.storage_state or a.creator_storage_state)]
         for aid, platform, uid, identity in accs:
             decision = self.risk.preflight(aid, OperationKind.READ_HEAVY)
             if not decision.allowed:
@@ -1502,12 +1529,13 @@ class MonitorEngine(TikTokReadMixin):
         with get_session() as s:
             targets = s.exec(select(MonitorTarget).where(MonitorTarget.enabled == True)).all()  # noqa: E712
             for t in targets:
-                if self._periodic_due(t, "monitor"):
+                if mall_platform_allowed(t.platform) and self._periodic_due(t, "monitor"):
                     due.append((t.id, t.account_id))
         if due:
             ordered = _round_robin_by_account(due)
             await asyncio.gather(*(self.scan_target(tid) for tid, _ in ordered))
 
+    @mall_guarded('monitoring', record='MonitorTarget', id_arg='target_id')
     async def scan_target(self, target_id: int) -> dict:
         if target_id in self._inflight:
             return {"ok": True, "new": 0, "skipped": "正在抓取中"}
@@ -1555,6 +1583,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._inflight.discard(target_id)
 
+    @mall_guarded('monitoring', record='MonitorTarget', id_arg='target_id')
     async def _scan_target_locked(self, target_id: int) -> dict:
         with get_session() as s:
             t0 = s.get(MonitorTarget, target_id)
@@ -1665,6 +1694,7 @@ class MonitorEngine(TikTokReadMixin):
                 "scanned": len(selected), "filtered": filtered_count}
 
     # ── 快手:创作者作品监控(浏览器拦截 GraphQL,与抖音同范式)──
+    @mall_guarded('monitoring', record='MonitorTarget', id_arg='target_id')
     async def _scan_ks_target_locked(self, target_id: int) -> dict:
         with get_session() as s:
             target = s.get(MonitorTarget, target_id)
@@ -1764,6 +1794,7 @@ class MonitorEngine(TikTokReadMixin):
         return {"ok": False, "new": 0, "error": msg, "skipped": True}
 
     # ── 小红书:创作者笔记 / 关键词 监控 ──
+    @mall_guarded('monitoring', record='MonitorTarget', id_arg='target_id')
     async def _scan_xhs_target_locked(self, target_id: int) -> dict:
         with get_session() as s:
             target = s.get(MonitorTarget, target_id)
@@ -2047,11 +2078,12 @@ class MonitorEngine(TikTokReadMixin):
             watches = s.exec(select(DanmakuWatch).where(
                 DanmakuWatch.enabled == True)).all()  # noqa: E712
             for watch in watches:
-                if self._periodic_due(watch, "danmaku"):
+                if mall_platform_allowed(watch.platform) and self._periodic_due(watch, "danmaku"):
                     due.append(watch.id)
         for watch_id in due:
             await self.scan_danmaku_watch(watch_id)
 
+    @mall_guarded('monitoring')
     async def sync_work_danmaku(self, account_id: int, platform: str,
                                 item_id: str) -> dict:
         """抓取本账号某条作品的弹幕，watch_id=0 表示账号管理入口。"""
@@ -2165,6 +2197,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._inflight.discard(key)
 
+    @mall_guarded('monitoring', record='DanmakuWatch', id_arg='watch_id')
     async def scan_danmaku_watch(self, watch_id: int) -> dict:
         key = f"dw:{watch_id}"
         if key in self._inflight:
@@ -2180,6 +2213,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._inflight.discard(key)
 
+    @mall_guarded('monitoring', record='DanmakuWatch', id_arg='watch_id')
     async def _scan_danmaku_watch_locked(self, watch_id: int) -> dict:
         with get_session() as s:
             watch = s.get(DanmakuWatch, watch_id)
@@ -2556,11 +2590,12 @@ class MonitorEngine(TikTokReadMixin):
         with get_session() as s:
             ws = s.exec(select(CommentWatch).where(CommentWatch.enabled == True)).all()  # noqa: E712
             for w in ws:
-                if self._periodic_due(w, "comment_watch"):
+                if mall_platform_allowed(w.platform) and self._periodic_due(w, "comment_watch"):
                     due.append(w.id)
         for wid in due:
             await self.scan_comment_watch(wid)
 
+    @mall_guarded('monitoring')
     async def sync_work_comments(self, account_id: int, platform: str, item_id: str,
                                  xsec_token: str = "") -> dict:
         """抓「本账号某作品」的评论并落库(watch_id=0 标记本账号来源)。
@@ -2764,6 +2799,7 @@ class MonitorEngine(TikTokReadMixin):
                 "added": added, "error": error, "source": source,
                 "configured_mode": configured_mode, "complete": complete}
 
+    @mall_guarded('collection')
     async def fetch_douyin_follows_direct(self, account_id: int, direction: str):
         return await self.guarded_read_pair(
             account_id, OperationKind.READ_HEAVY,
@@ -2825,6 +2861,7 @@ class MonitorEngine(TikTokReadMixin):
         # 保留 DouyinClient 的分类，让上层决定是否回退浏览器且不清空旧快照。
         return out, (client.last_error or ("" if out else "empty"))
 
+    @mall_guarded('monitoring', record='CommentWatch', id_arg='watch_id')
     async def scan_comment_watch(self, watch_id: int) -> dict:
         key = f"cw:{watch_id}"
         if key in self._inflight:
@@ -2840,6 +2877,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._inflight.discard(key)
 
+    @mall_guarded('monitoring', record='CommentWatch', id_arg='watch_id')
     async def _scan_comment_watch_locked(self, watch_id: int) -> dict:
         with get_session() as s:
             w = s.get(CommentWatch, watch_id)
@@ -3403,17 +3441,20 @@ class MonitorEngine(TikTokReadMixin):
             tasks = s.exec(select(PublishTask)
                            .where(PublishTask.status == "pending")).all()
             for t in tasks:
+                if not mall_platform_allowed(t.platform):
+                    continue
                 if t.scheduled_at and not t.scheduled_at_is_utc:
                     t.status = "draft"
                     t.error = "旧预约未记录时区，请编辑并确认发布时间后再入队"
                     s.add(t)
                     continue
-                if self._task_due(t, now):
+                if mall_platform_allowed(t.platform) and self._task_due(t, now):
                     due.append(t.id)
             s.commit()
         for tid in due:
             await self.publish_task(tid)
 
+    @mall_guarded('publishing', record='PublishTask', id_arg='task_id')
     async def publish_task(self, task_id: int) -> dict:
         if task_id in self._publishing:
             return {"ok": False, "error": "正在发布中"}
@@ -3433,6 +3474,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._publishing.discard(task_id)
 
+    @mall_guarded('publishing', record='PublishTask', id_arg='task_id')
     async def _publish_task_locked(self, task_id: int) -> dict:
         with get_session() as s:
             t = s.get(PublishTask, task_id)
@@ -3733,7 +3775,7 @@ class MonitorEngine(TikTokReadMixin):
         with get_session() as s:
             rules = s.exec(select(CommentRule).where(CommentRule.enabled == True)).all()  # noqa: E712
             for r in rules:
-                if self._periodic_due(r, "comment_rule"):
+                if mall_platform_allowed(r.platform) and self._periodic_due(r, "comment_rule"):
                     due.append(r.id)
         for rid in due:
             try:
@@ -3762,6 +3804,7 @@ class MonitorEngine(TikTokReadMixin):
                 r.last_error = error
                 s.add(r); s.commit()
 
+    @mall_guarded('automation', record='CommentRule', id_arg='rule_id')
     async def run_comment_rule(self, rule_id: int) -> dict:
         """跑一轮规则:发现目标 -> 去重/过滤 -> 生成 CommentTask(错峰排期)。"""
         with get_session() as s:
@@ -4200,7 +4243,7 @@ class MonitorEngine(TikTokReadMixin):
         with get_session() as s:
             tasks = s.exec(select(CommentTask).where(CommentTask.status == "pending")).all()
             for t in tasks:
-                if self._task_due(t, now):
+                if mall_platform_allowed(t.platform) and self._task_due(t, now):
                     due.append((t.id, t.account_id))
         seen_acct = set()
         for tid, aid in due:
@@ -4274,7 +4317,7 @@ class MonitorEngine(TikTokReadMixin):
             tasks = s.exec(select(AccountActionTask).where(
                 AccountActionTask.status == "pending")).all()
             for t in tasks:
-                if self._task_due(t, now):
+                if mall_platform_allowed(t.platform) and self._task_due(t, now):
                     due.append((t.id, t.account_id, t.min_gap_seconds))
         seen_acct = set()
         for tid, aid, gap in due:
@@ -4289,6 +4332,7 @@ class MonitorEngine(TikTokReadMixin):
             except Exception as e:
                 log.warning("写操作任务 %s 执行异常: %s", tid, e)
 
+    @mall_guarded('interactions', record='AccountActionTask', id_arg='task_id')
     async def execute_action_task(self, task_id: int) -> dict:
         if task_id in self._actioning:
             return {"ok": False, "error": "正在执行中"}
@@ -4311,11 +4355,14 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._actioning.discard(task_id)
 
+    @mall_guarded('interactions', record='AccountActionTask', id_arg='task_id')
     async def _execute_action_task_locked(self, task_id: int) -> dict:
         with get_session() as s:
             t = s.get(AccountActionTask, task_id)
             if not t or t.status != "pending":
                 return {"ok": False, "error": "任务不可执行"}
+            if t.source_rule_id:
+                mall_require('automation')
             deferred = self._task_deferral(t)
             if deferred:
                 return deferred
@@ -4731,6 +4778,7 @@ class MonitorEngine(TikTokReadMixin):
             self.risk.record_success(account_id, kind)
         return {"ok": ok, "error": "" if ok else err, "method": method}
 
+    @mall_guarded('interactions', record='CommentTask', id_arg='task_id')
     async def execute_comment_task(self, task_id: int) -> dict:
         if task_id in self._commenting:
             return {"ok": False, "error": "正在执行中"}
@@ -4752,6 +4800,7 @@ class MonitorEngine(TikTokReadMixin):
         finally:
             self._commenting.discard(task_id)
 
+    @mall_guarded('interactions', record='CommentTask', id_arg='task_id')
     async def _execute_comment_task_locked(self, task_id: int) -> dict:
         with get_session() as s:
             t = s.get(CommentTask, task_id)
@@ -4759,6 +4808,8 @@ class MonitorEngine(TikTokReadMixin):
                 return {"ok": False, "error": "任务不存在"}
             if t.status not in ("pending",):
                 return {"ok": False, "error": f"任务状态为 {t.status}"}
+            if t.rule_id:
+                mall_require('automation')
             deferred = self._task_deferral(t)
             if deferred:
                 return deferred
@@ -5058,6 +5109,7 @@ class MonitorEngine(TikTokReadMixin):
         except Exception as e:
             log.warning("通知发送失败: %s", e)
 
+    @mall_guarded('downloads', record='ContentRecord', id_arg='record_id')
     async def _download(self, record_id: int, aweme, base_dir: str = "", proxy: str = ""):
         async with self._sem:
             with get_session() as s:
@@ -5085,6 +5137,7 @@ class MonitorEngine(TikTokReadMixin):
                                        ext=m.get("ext", "mp4"), index=m.get("index", 0)))
         return aw
 
+    @mall_guarded('downloads', record='ContentRecord', id_arg='record_id')
     async def retry_download(self, record_id: int) -> dict:
         """重新下载某条作品(用入库时存下的媒体直链;直链可能过期则需重抓目标)。
         小红书:若当初连详情都没拿到(无媒体快照),这里会用 xsec_token 重新拉一次详情。"""
@@ -5223,7 +5276,7 @@ class MonitorEngine(TikTokReadMixin):
             ids = []
             for rid in rows:
                 record = s.get(ContentRecord, rid)
-                if record is None:
+                if record is None or not mall_platform_allowed(record.platform):
                     continue
                 if record.platform == "xhs":
                     media = _loads(record.media_json)

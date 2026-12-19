@@ -34,6 +34,7 @@ class DesktopLifecycleTests(unittest.TestCase):
             finally:
                 first.close(); window.close()
 
+    @unittest.skipUnless(os.name == "nt", "Windows watcher accepts an independent parent PID fixture")
     def test_parent_loss_stops_child_and_duplicate_service_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp); prepare_home(home)

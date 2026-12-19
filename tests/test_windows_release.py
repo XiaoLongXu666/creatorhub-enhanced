@@ -22,14 +22,10 @@ class WindowsReleaseTests(unittest.TestCase):
         cls.jobs = cls.workflow['jobs']
 
     def test_triggers_and_permissions(self):
-        self.assertEqual(self.workflow['on']['push']['tags'], ['v*'])
-        self.assertIn('workflow_dispatch', self.workflow['on'])
+        self.assertEqual(set(self.workflow['on']), {'workflow_dispatch'})
         self.assertEqual(self.workflow['permissions'], {'contents': 'read'})
-        release = self.jobs['release']
-        self.assertEqual(release['needs'], 'windows')
-        self.assertEqual(release['permissions'], {'contents': 'write'})
-        self.assertIn("github.event_name == 'push'", release['if'])
-        self.assertIn("'refs/tags/v'", release['if'])
+        self.assertNotIn('release', self.jobs)
+        self.assertEqual(self.jobs['acceptance']['needs'], 'windows')
         self.assertEqual(self.workflow['concurrency']['cancel-in-progress'], 'false')
 
     def test_version_validation(self):
@@ -39,7 +35,6 @@ class WindowsReleaseTests(unittest.TestCase):
             self.assertRegex(value, pattern)
         for value in ('', 'v0.3.0', '1.2', '1.2.3-rc1', '../1.2.3', '1.2.3;echo bad'):
             self.assertIsNone(re.fullmatch(pattern, value))
-        self.assertIn('GITHUB_REF_NAME.Substring(1)', step['run'])
         self.assertIn('GITHUB_OUTPUT', step['run'])
 
     def test_chinese_notes_are_validated_before_build_and_used_for_release(self):
@@ -50,13 +45,10 @@ class WindowsReleaseTests(unittest.TestCase):
         notes = next(s for s in steps if s.get('name') == 'Prepare Chinese release notes')
         self.assertIn('--notes-output dist/installer/RELEASE_NOTES.md', notes['run'])
         self.assertIn('Test release helper', names)
-        script = self.jobs['release']['steps'][-1]['run']
-        self.assertIn('--notes-file RELEASE_NOTES.md', script)
-        self.assertNotIn('--generate-notes', script)
         self.assertIn('每天最多一次', release_notes(ROOT, '0.2.0'))
 
     def test_initial_version_defaults_are_consistent(self):
-        version = '0.2.0'
+        version = '0.2.5'
         self.assertEqual(self.workflow['on']['workflow_dispatch']['inputs']['version']['default'], version)
         builder = (ROOT / 'desktop/build_windows.py').read_text(encoding='utf-8')
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')
@@ -80,13 +72,12 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertLess(names.index('Test database upgrades and large follow lists'),
                         names.index('Package Python, application and offline guide'))
         self.assertLess(names.index('Smoke-test frozen resources and service lifecycle'), names.index('Compile installer'))
-        self.assertLess(names.index('Download verified WebView2 bootstrapper'), names.index('Compile installer'))
+        self.assertLess(names.index('Download verified WebView2 offline runtime'), names.index('Compile installer'))
         compile_step = next(s for s in steps if s.get('name') == 'Compile installer')
-        self.assertIn('-Algorithm SHA256', compile_step['run'])
-        self.assertIn('-Encoding ascii', compile_step['run'])
+        self.assertIn('desktop/offline_bundle.py', compile_step['run'])
         self.assertIn('desktop/check_installer_language.py --compiler', compile_step['run'])
         upload = next(s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@'))
-        download = self.jobs['release']['steps'][0]
+        download = next(s for s in self.jobs['acceptance']['steps'] if s.get('uses', '').startswith('actions/download-artifact@'))
         self.assertEqual(upload['with']['name'], download['with']['name'])
 
     def test_monitor_changes_reach_the_frozen_client(self):
@@ -106,16 +97,14 @@ class WindowsReleaseTests(unittest.TestCase):
         smoke = (ROOT / 'desktop/smoke_windows.py').read_text(encoding='utf-8')
         for asset in ('app.js', 'engine-settings.js', 'workbench.js', 'workbench.css'):
             self.assertIn(f'"{asset}"', smoke)
-        self.assertIn('response.read() ==', smoke)
+        self.assertIn('assert data ==', smoke)
 
-    def test_draft_upload_publish_and_rerun_guard(self):
-        script = self.jobs['release']['steps'][-1]['run']
-        self.assertLess(script.index('sha256sum --check'), script.index('gh release create'))
-        self.assertLess(script.index("'.isDraft == true'"), script.index('gh release upload'))
-        self.assertLess(script.index('gh release upload'), script.index('gh release edit'))
-        self.assertIn('--verify-tag --draft', script)
-        self.assertIn('--draft=false', script)
-        self.assertIn('CreatorHub-Setup-$APP_VERSION-windows-x64.exe', script)
+    def test_no_release_or_cloud_publication_from_ci(self):
+        workflow = (ROOT / '.github/workflows/windows-installer.yml').read_text()
+        for forbidden in ('gh release', 'contents: write', '/api/admin/', 'upload-link'):
+            self.assertNotIn(forbidden, workflow)
+        steps = self.jobs['acceptance']['steps']
+        self.assertTrue(any('test_installer_offline.ps1' in step.get('run', '') for step in steps))
 
     def test_runtime_is_verified_and_required(self):
         script = (ROOT / 'desktop/prepare_webview2.ps1').read_text(encoding='utf-8')
@@ -150,19 +139,6 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertIn('#ifndef AppSourceDir', installer)
         self.assertIn('Source: "{#AppSourceDir}\\*"', installer)
         self.assertIn('#define AppSourceDir "..\\dist\\windows\\CreatorHub"', installer)
-
-    def test_delta_inventory_is_built_after_setup_and_published_with_checksums(self):
-        steps = self.jobs['windows']['steps']
-        names = [s.get('name', s.get('uses')) for s in steps]
-        self.assertLess(names.index('Compile installer'), names.index('Build file delta and release inventory'))
-        self.assertLess(names.index('Fetch verified previous release inventory'), names.index('Build file delta and release inventory'))
-        self.assertIn('Test frozen file delta and automatic rollback', names)
-        script = self.jobs['release']['steps'][-1]['run']
-        self.assertIn('CreatorHub-Update-$APP_VERSION-windows-x64.json', script)
-        self.assertIn('CreatorHub-Delta-*-to-', script)
-        self.assertIn('"${assets[@]}"', script)
-        dependencies = next(step for step in steps if step.get('name') == 'Install build dependencies')
-        self.assertIn('-c desktop/constraints-windows.txt', dependencies['run'])
 
     def test_installer_defaults_to_vendored_simplified_chinese(self):
         installer = (ROOT / 'desktop/installer.iss').read_text(encoding='utf-8')

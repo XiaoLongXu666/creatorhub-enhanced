@@ -377,8 +377,10 @@ class Controller:
             return {"ok": True, "message": "已忽略此版本，仍可在偏好设置中手动更新。" if name == "skip_update" else
                     "明天再提醒，此前仍可在偏好设置中继续更新。"}
         elif name == "open_releases":
-            if not webbrowser.open(RELEASES_URL):
-                raise ValueError("浏览器未能打开，请手动访问 GitHub 项目发布页。")
+            from desktop.updates import mall_distribution
+            url = "https://mall.chaoshuzhineng.cn/?software=creatorhub" if mall_distribution() else RELEASES_URL
+            if not webbrowser.open(url):
+                raise ValueError("浏览器未能打开，请手动访问软件发布页。")
         elif name == "download_update":
             if data.get("confirmed") is not True:
                 raise ValueError("请先阅读安装提醒并确认下载。")

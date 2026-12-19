@@ -11,6 +11,9 @@ from ..submissions import (claim_platform_write, finish_platform_write,
 
 
 async def execute_interaction_task(engine, task_id, request, adapter, *, validate=None):
+    from ..mall.platforms import require_platform, require_account
+    require_platform(request.platform)
+    require_account(request.account_id)
     comment = request.operation == 'comments.reply_exact'
     if not comment and request.operation not in {'dm.ensure_conversation', 'dm.send_existing', 'dm.send_first'}:
         raise ValueError('not a task write operation')
@@ -93,10 +96,16 @@ async def execute_interaction_task(engine, task_id, request, adapter, *, validat
             if not claimed:
                 return previous
         def before_submit():
+            from ..mall.guard import require
+            require("interactions")
+            require_platform(request.platform)
+            require_account(request.account_id)
             with get_session() as check:
                 current = check.get(model, task_id)
                 if current is None or current.status != 'doing' or current.account_id != request.account_id or current.platform != request.platform:
                     raise ValueError('task_canceled_or_binding_changed')
+                if getattr(current, 'rule_id', None) or getattr(current, 'source_rule_id', None):
+                    require('automation')
                 if validate is not None:
                     validate(check, current)
                 if engine._task_deferral(current):

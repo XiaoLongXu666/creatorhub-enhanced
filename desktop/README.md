@@ -7,17 +7,17 @@
 安装向导默认使用简体中文，包含路径选择、快捷方式、安装/卸载按钮与 WebView2 错误提示。语言资源随仓库固定保存，不依赖构建机是否装有中文语言包。
 
 1. 安装已发布的 `CreatorHub-Setup-版本-windows-x64.exe`，通过桌面快捷方式启动。
-2. 无需自行安装 Python。安装器检测 Microsoft Edge WebView2 Runtime，缺少时自动通过随包附带的微软引导程序联网安装；失败会提示重试，不继续启动应用。首次点击“启动本地服务”会自动下载 Patchright Chromium；小红书建议安装系统 Chrome。
+2. 无需自行安装 Python 或 Node。商城构建随附 Chromium、Node 依赖及 WebView2 x64 离线安装器；缺少 WebView2 时离线安装，失败会提示重试。冻结程序不会在线下载缺失的浏览器组件。
 3. 打开桌面版只显示启动中心，不启动后台服务、不下载浏览器、不执行任务。点击“启动本地服务”后再等待就绪；是否自动打开工作台由偏好设置控制。端口 8000 被占用时自动换用空闲端口。
 4. 使用“新手向导”选择平台，按登录 → 第一个任务完成操作。
 5. 可最小化到托盘；关闭网页不停止任务。“停止并退出”或关闭管理窗口会确认并停止服务。
 
-从 [最新正式版](https://github.com/3441293738/creatorhub/releases/latest) 的 Assets 下载安装包。仓库 ZIP 是源码，不是安装包。
+商城版候选安装包由本仓库手动 Actions 生成，尚未正式上架。上游 [正式版](https://github.com/3441293738/creatorhub/releases/latest) 仅供来源参考，不能替代商城授权版本。仓库 ZIP 是源码，不是安装包。
 
 数据位于 `%LOCALAPPDATA%\CreatorHub\user-data`，与安装目录分开：
 
 - `config.yaml`、`data/`：配置、账号 Profile、数据库与媒体。
-- `browsers/`：浏览器组件，不打进安装包，首次启动自动下载。
+- 源码模式的 `browsers/` 可用于开发下载；商城冻结版本使用安装目录 `_internal/browsers/` 内的浏览器组件。
 - `logs/`：本机诊断日志，可能含敏感信息，不要直接公开。
 - `backups/`：版本变化时启动前自动备份配置和数据库，不包含媒体与 Profile；原始用户数据不会被安装器删除。
 
@@ -34,7 +34,7 @@ python -m pip install -r requirements.txt -r desktop/requirements-build.txt -c d
 npm ci
 npm run build:ui
 npm run build:desktop
-python desktop/build_windows.py --version 0.2.0
+python desktop/build_windows.py --version 0.2.5
 python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
 ```
 
@@ -48,12 +48,12 @@ python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
 
 ```powershell
 & ./desktop/prepare_webview2.ps1
-& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.2.0 desktop/installer.iss
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.2.5 desktop/installer.iss
 ```
 
-第一条命令下载并验证微软签名的 WebView2 引导程序；此文件为安装器的必需构建输入。其检测和安装方式遵循 [微软分发文档](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。
+第一条命令下载并验证微软签名的 WebView2 x64 完整离线安装器；此文件为安装器的必需构建输入。其检测和安装方式遵循 [微软分发文档](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。
 
-输出：`dist/installer/CreatorHub-Setup-0.2.0-windows-x64.exe`。
+输出：`dist/installer/CreatorHub-Setup-0.2.5-windows-x64.exe`。
 安装器使用 `desktop/languages/ChineseSimplified.isl`，仅启用简体中文，旧安装器保存的英文语言选择不会沿用；字体与自定义提示位于 `desktop/installer.iss`。升级 Inno Setup 时需检查新增消息是否均有翻译，来源与 MIT 许可见 `desktop/languages/README.md`。
 Inno Setup 许可条件以其官方页面为准。项目使用按用户安装，无需管理员权限，依据 [PrivilegesRequired 文档](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm)。
 
@@ -61,34 +61,21 @@ Inno Setup 许可条件以其官方页面为准。项目使用按用户安装，
 
 ## GitHub Actions
 
-### 正式发布（开发者自用）
+当前 `.github/workflows/windows-installer.yml` 仅接受 `workflow_dispatch`，默认候选版本 `0.2.5`，运行于 `windows-latest`。没有 tag 自动触发、GitHub Release 发布任务或商城管理凭据。
 
-本节是开发者自用的发布备忘，普通用户无需操作。推送版本标签后，由 Actions 自动完成测试、构建和发布，无需其他维护者参与。
+确认源码上传范围及目标仓库权限后，将必要代码同步至自己的仓库，再手动触发：
 
-日常只维护一份根目录的 [`CHANGELOG.md`](../CHANGELOG.md)：在文件顶部增加 `## [本次版本号]`，写明用户看得懂的中文变化。完成下方发布前验收，并提交代码与更新日志后，在项目根目录运行：
-
-```powershell
-python desktop/release.py 0.2.0
+```bash
+gh workflow run windows-installer.yml --repo XiaoLongXu666/creatorhub-enhanced --ref <已审核分支> -f version=0.2.5
+gh run list --repo XiaoLongXu666/creatorhub-enhanced --workflow windows-installer.yml
+gh run download <成功的运行ID> --repo XiaoLongXu666/creatorhub-enhanced --name CreatorHub-Windows-Installer --dir dist/installer
 ```
 
-助手会检查工作区是否干净、更新说明是否齐全、版本是否递增、标签是否重复，显示本次提交与说明，再要求输入 `v0.2.0` 确认。确认前不修改 Git；确认后只创建并推送这个标签，不自动提交代码、不推送其他分支、不覆盖旧标签。推送失败保留本地标签，可运行同一命令重试。远端标签已存在时，到 Actions 重跑失败任务；已发布版本的修复使用新版本号。
+构建产物先作为 Candidate 保存；第二台 Windows runner 禁用外网，执行安装、冻结程序启动、商城未授权拦截、覆盖安装和卸载保留数据检查。测试子进程 PATH 不含开发 Python/Node，商用账号、设备激活和交易不由 CI 执行。runner 预装 WebView2 的情况会记录，不能视为无运行时干净桌面验收。
 
-只想检查时用 `python desktop/release.py 0.2.0 --check`，不会创建或推送标签。发布助手只依赖 Python 标准库和已经能连接 `origin` 的 Git，不要求本机安装编译器或配置新的访问令牌。CI 继续负责完整测试和打包。支持 `1.2.3` / `1.2.3.4`；日常将命令参数与更新日志标题换成下一个版本即可，无需逐处修改构建器的本地预览默认值。
+最终产物为 `CreatorHub-Windows-Installer` artifact，包含 EXE、`SHA256.txt`、`installer-manifest.json`、`acceptance.json` 及 WebView2 元数据，保留 7 天。安装器大于 536870912 字节直接使任务失败。下载后重新核对文件长度和 SHA-256。
 
-手动 `git tag` / `git push` 的原有流程仍保留，CI 同样要求有对应版本的更新日志。推送标签即表示发布该版本：
-
-1. Actions 的 **Build Windows installer** 对标签对应代码运行测试、打包及冻结冒烟检查。
-2. 下载并校验微软 WebView2 引导程序，编译 Setup，生成标准 `SHA256.txt`，保留 Actions artifact。
-3. 仅在构建成功后，以独立的 `contents: write` 发布任务创建 Release 草稿、上传安装包与摘要，再公开发布。本版中文说明从 `CHANGELOG.md` 自动提取到 `RELEASE_NOTES.md`，同时用于 Release 正文与客户端展示，不再让用户阅读自动生成的英文提交列表。发布调用采用 [GitHub CLI](https://cli.github.com/manual/gh_release_create)。
-4. 用户从 README 的最新正式版入口下载；客户端“检查更新”也使用同一 Releases 通道。GitHub 自动判断 latest，补发旧版本不强制顶替新版。
-
-在仓库 Actions 查看运行结果。构建失败不发布；草稿上传失败可重跑失败任务。已公开的同标签版本不会被覆盖，需要修复时发布新版本号。若发布权限被组织策略限制，请允许该发布任务使用 `contents: write`。
-
-### 仅构建测试包
-
-在 Actions 中手动运行 **Build Windows installer**，选择分支并填入数字版本（如 `0.2.0`），该提交的 `CHANGELOG.md` 应有对应段落。手动运行只上传安装包、更新清单、可用的增量包、中文说明与 SHA256 artifact，不公开发布。适合先下载测试包进行干净机器验收，再对同一提交打正式标签。构建不上传本地配置或账号数据。
-
-构建机需要 Inno Setup 6；工作流缺少编译器时明确失败，不静默跳过安装包生成。
+商城 public 配置来自 `desktop/mall-client.public.json`，构建时写入版本号；不读取开发机 `mall-client.json`、账号会话、数据库、设备私钥或交接文档。真实 Windows 登录与授权步骤见 [OFFLINE-INSTALL.md](OFFLINE-INSTALL.md)。正式发布仍需验收与分发许可确认。
 
 ## 发布前验收
 
@@ -108,7 +95,9 @@ python desktop/release.py 0.2.0
 
 父进程监视使用 Windows 进程句柄，避免仅按 PID 轮询；参考 [OpenProcess](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess) 和 [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)。`tests/test_desktop_lifecycle.py` 在临时数据目录覆盖手动启动、重复服务拒绝、运行中丢失启动中心和启动卡住时的回收。
 
-### 在线检查与一键更新
+### 原上游更新模块（商城构建不启用）
+
+以下为保留的上游模块说明。商城冻结版本禁用其自动检查和下载，发布页入口改为商城，避免用上游二进制覆盖授权适配；当前 workflow 不自动发布 GitHub Release。
 
 #### v0.2.0 是新更新协议的起点
 
@@ -129,7 +118,7 @@ python desktop/release.py 0.2.0
 维护者可用两版构建验证变化文件大小；初次 v0.2.0 不传基线：
 
 ```powershell
-python desktop/build_update.py --app-dir dist/windows/CreatorHub --version 0.2.0
+python desktop/build_update.py --app-dir dist/windows/CreatorHub --version 0.2.5
 # 下一版（已先构建 0.2.1 并编译相应 Setup）：
 python desktop/build_update.py --app-dir dist/windows/CreatorHub --version 0.2.1 --base-manifest path/to/CreatorHub-Update-0.2.0-windows-x64.json
 ```
@@ -155,7 +144,7 @@ python desktop/build_update.py --app-dir dist/windows/CreatorHub --version 0.2.1
 
 从 **v0.2.0** 开始支持文件级增量更新与断点续传，完整安装包继续保留。源码预览保留浏览器手动下载入口，一键安装仅在已打包的 Windows 桌面客户端中开放。尚未带此更新器的旧版用户，需要先手动覆盖安装一次新版；仅更新仓库代码不会改变已安装客户端。
 
-维护者发布约定：推送 `v0.2.0` 等三/四段数字标签，工作流自动发布正式版及 `CreatorHub-Setup-0.2.0-windows-x64.exe`，生成更新说明。draft/prerelease 不进入客户端更新通道。只有 Git tag、Actions artifact 或源码 ZIP 不等于桌面安装包，必须等待发布任务成功。
+原上游维护者发布约定（当前分支不执行）：推送 `v0.2.0` 等三/四段数字标签，工作流自动发布正式版及 `CreatorHub-Setup-0.2.5-windows-x64.exe`，生成更新说明。draft/prerelease 不进入客户端更新通道。只有 Git tag、Actions artifact 或源码 ZIP 不等于桌面安装包，必须等待发布任务成功。
 
 版本号按数字比较，不把 `0.10.0` 当作早于 `0.9.0`。仅接受项目 release 中名称、路径匹配的 Windows x64 安装包（上限 2 GiB）；HTTPS 跳转仅允许 GitHub 及其资产 CDN。校验依据为同一发布的 `SHA256.txt` 或 GitHub 资产 `digest`，二者均存在时必须一致；校验信息缺失时保留手动下载，不执行一键安装。SHA-256 验证与发布记录一致，不等同于发布者代码签名；当前代码签名仍需维护者配置证书。
 
@@ -187,4 +176,4 @@ python tests/desktop_browser.py
 
 仅预览桌面界面：`python -m desktop.dev_server --port 8082 --home build/desktop-preview-data --skip-browser-install`。本地预览不是主 Web 端。紧急排障时可显式运行 `python desktop/launcher.py --legacy-ui` 使用旧窗口。
 
-本地构建不代表已公开发布；正式发布以 GitHub Release 中的 Setup 及校验文件为准。托盘、系统保存对话框、干净机器首次安装仍需按发布前清单人工验收。
+本地构建不代表已公开发布；商城版正式交付以商城版本记录、安装器及校验文件为准。托盘、系统保存对话框、干净机器首次安装仍需按发布前清单人工验收。

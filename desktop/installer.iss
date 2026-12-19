@@ -1,7 +1,7 @@
 ; Compile after desktop/build_windows.py. The data directory is NEVER installed
 ; into, overwritten, or deleted by the installer/uninstaller.
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.2.5"
 #endif
 #ifndef AppSourceDir
   #define AppSourceDir "..\dist\windows\CreatorHub"
@@ -21,7 +21,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=..\dist\installer
 OutputBaseFilename=CreatorHub-Setup-{#AppVersion}-windows-x64
-Compression=lzma2
+Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\CreatorHub.exe
@@ -41,13 +41,13 @@ WelcomeFontName=Microsoft YaHei UI
 
 [CustomMessages]
 LaunchCreatorHub=启动 CreatorHub
-InstallingWebView2=正在安装 Microsoft WebView2 运行环境，请保持网络连接…
+InstallingWebView2=正在安装随包提供的 Microsoft WebView2 离线运行环境…
 WebView2StartFailed=WebView2 安装程序启动失败，请重新运行安装包。
-WebView2Required=需要安装 Microsoft WebView2 运行环境才能继续。请检查网络连接后重试，原有 CreatorHub 数据保持不变。
+WebView2Required=WebView2 离线运行环境安装未完成，请查看安装日志后重试，原有 CreatorHub 数据保持不变。
 UninstallKeepData=卸载将保留账号资料、配置、下载内容和备份。%n%n用户数据目录：%1%n%n卸载前请先退出 CreatorHub。如不再需要这些数据，可在卸载完成后自行备份并清理该目录。
 
 [Files]
-Source: "..\build\windows\MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
+Source: "..\build\windows\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"; Flags: dontcopy
 Source: "{#AppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Tasks]
@@ -88,14 +88,14 @@ begin
   Result := '';
   if HasWebView2() then Exit;
   WizardForm.StatusLabel.Caption := CustomMessage('InstallingWebView2');
-  ExtractTemporaryFile('MicrosoftEdgeWebview2Setup.exe');
-  if not Exec(ExpandConstant('{tmp}\MicrosoftEdgeWebview2Setup.exe'),
+  ExtractTemporaryFile('MicrosoftEdgeWebView2RuntimeInstallerX64.exe');
+  if not Exec(ExpandConstant('{tmp}\MicrosoftEdgeWebView2RuntimeInstallerX64.exe'),
     '/silent /install', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
   begin
     Result := CustomMessage('WebView2StartFailed');
     Exit;
   end;
-  Log(Format('WebView2 bootstrapper exit code: %d', [ResultCode]));
+  Log(Format('WebView2 offline runtime exit code: %d', [ResultCode]));
   for Attempt := 1 to 60 do
   begin
     if HasWebView2() then Exit;

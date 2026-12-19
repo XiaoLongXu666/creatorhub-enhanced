@@ -10,6 +10,7 @@ from sqlmodel import select
 
 from .db import get_session
 from .models import WebhookEvent, WebhookSubscription
+from .mall.guard import guarded as mall_guarded, require as mall_require
 
 
 def emit_event(event_type: str, payload: dict, *, aggregate_type: str = "",
@@ -35,6 +36,7 @@ def _subscribed(subscription: WebhookSubscription, event_type: str) -> bool:
     return isinstance(values, list) and ("*" in values or event_type in values)
 
 
+@mall_guarded('workspace_use')
 async def dispatch_event(event_id: int) -> dict:
     import httpx
 

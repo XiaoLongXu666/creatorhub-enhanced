@@ -1,6 +1,7 @@
 import asyncio
 import tempfile
 import unittest
+import pytest
 from contextlib import asynccontextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -55,6 +56,7 @@ class _Engine:
         return await operation()
 
 
+@pytest.mark.usefixtures("signed_mall_license")
 class FollowSyncTests(unittest.TestCase):
     def setUp(self):
         self.previous_db_engine = db._engine

@@ -80,6 +80,11 @@ _DEFAULT_AI_PROMPT = (
 async def generate(ctx: dict, ai: dict) -> str:
     """调用大模型 API 生成一条文案。ai 配置不全或请求失败时抛错(引擎会回退模板)。
     ai: {base_url, api_key, model, prompt, temperature, timeout}"""
+    from ..mall.guard import require
+    require("ai_copy")
+    if ctx.get("platform"):
+        from ..mall.platforms import require_platform
+        require_platform(ctx["platform"])
     import httpx
     base = (ai.get("base_url") or "").rstrip("/")
     key = ai.get("api_key") or ""

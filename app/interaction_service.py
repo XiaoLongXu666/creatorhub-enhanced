@@ -146,10 +146,15 @@ def legacy_task(session, account_id, operation, item):
 
 
 def create_batch(body, request):
+    from .mall.guard import require
+    require("interactions", len(body["targets"]))
+    from .mall.platforms import require_platform
+    require_platform(body['platform'])
     def create(session):
         if body['operation'] == 'comments.reply_exact' and len(body['content'].strip()) > 200:
             raise HTTPException(422, 'content_exceeds_200')
         account = sender(session, body['account_id'], body['platform'])
+        require_platform(account.platform)
         batch = InteractionBatch(account_id=account.id, platform=account.platform,
             operation=body['operation'], request_key=_identity(request, 'interaction-batch', body)[0])
         session.add(batch); session.flush()
@@ -409,6 +414,8 @@ async def generate(body, request, engine=None):
     A process death leaves a durable in-progress receipt, never an implicit retry.
     A user may edit or explicitly regenerate using a new key and current version.
     """
+    from .mall.guard import require
+    require('ai_copy')
     scope = 'interaction-generate'
     identity = _identity(request, scope, body)
     digest = identity[0]
@@ -418,6 +425,8 @@ async def generate(body, request, engine=None):
             for selected in body['items']:
                 intent = required(session, InteractionIntent, selected['id'])
                 task, _ = editable(session, intent, selected['version'])
+                from .mall.platforms import require_row
+                require_row(task, session)
                 invalidate(intent)
                 intent.version += 1
                 intent.generation_error = 'generation_in_progress_or_interrupted'

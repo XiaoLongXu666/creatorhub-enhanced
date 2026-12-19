@@ -22,6 +22,10 @@ from app.submissions import submit_once
 from test_project_optimizations import local_project, store
 
 
+# Business regressions run under an explicitly signed test entitlement.
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
+
+
 def client(*, peer="127.0.0.1", base="http://127.0.0.1"):
     return httpx.AsyncClient(transport=httpx.ASGITransport(
         app=main.app, client=(peer, 1234)), base_url=base)

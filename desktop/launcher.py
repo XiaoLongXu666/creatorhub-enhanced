@@ -32,6 +32,22 @@ def resources() -> Path:
     return Path(getattr(sys, "_MEIPASS", ROOT))
 
 
+def configure_bundled_runtime(home: Path) -> None:
+    """Frozen builds use only the browser and Node supplied by this build."""
+    if getattr(sys, "frozen", False):
+        browsers = resources() / "browsers"
+        if not browsers.is_dir():
+            raise RuntimeError("安装包缺少浏览器组件，请重新安装完整离线安装包。")
+        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(browsers)
+        from patchright._impl._driver import compute_driver_executable
+        node, _ = compute_driver_executable()
+        os.environ["PATH"] = str(Path(node).parent) + os.pathsep + os.environ.get("PATH", "")
+        os.environ["NODE_PATH"] = str(resources() / "node_modules")
+        os.environ["CREATORHUB_MALL_CONFIG"] = str(resources() / "mall-client.json")
+    else:
+        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(home / "browsers")
+
+
 def user_directory() -> Path:
     override = os.environ.get("CREATORHUB_DESKTOP_HOME")
     if override:
@@ -165,7 +181,7 @@ def _serve(home: Path, session: str, install_browser: bool) -> int:
     os.chdir(home)
     os.environ["CREATORHUB_CONFIG_PATH"] = str(home / "config.yaml")
     os.environ.pop("DY_CONFIG_PATH", None)
-    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(home / "browsers")
+    configure_bundled_runtime(home)
     docs = resources() / "desktop-guide"
     if docs.is_dir():
         os.environ["CREATORHUB_DESKTOP"] = "1"
@@ -176,6 +192,8 @@ def _serve(home: Path, session: str, install_browser: bool) -> int:
         with sync_playwright() as playwright:
             available = Path(playwright.chromium.executable_path).is_file()
         if not available:
+            if getattr(sys, "frozen", False):
+                raise RuntimeError("随包浏览器组件不完整，请重新安装；不会在线下载替代组件。")
             print("首次启动：下载浏览器组件，请保持联网。完成后会自动打开面板。", flush=True)
             from patchright._impl._driver import compute_driver_executable, get_driver_env
             node, cli = compute_driver_executable()
@@ -225,6 +243,7 @@ def smoke_test() -> int:
     with tempfile.TemporaryDirectory() as temp:
         try:
             os.chdir(temp)
+            configure_bundled_runtime(Path(temp))
             os.environ["CREATORHUB_CONFIG_PATH"] = str(Path(temp) / "absent.yaml")
             from app.main import app, WEB_DIR
             from patchright._impl._driver import compute_driver_executable
@@ -245,6 +264,27 @@ def smoke_test() -> int:
             assert Path(get_ffmpeg_exe()).is_file()
             with sync_playwright() as playwright:
                 assert playwright.chromium.executable_path
+                if getattr(sys, "frozen", False):
+                    assert Path(playwright.chromium.executable_path).is_file()
+                    browser = playwright.chromium.launch(headless=True)
+                    page = browser.new_page()
+                    page.set_content("<title>offline-runtime</title>")
+                    assert page.title() == "offline-runtime"
+                    browser.close()
+            if getattr(sys, "frozen", False):
+                from app.mall.config import MallConfig
+                assert not MallConfig.load().missing()
+                from app.mall.security import SecureStore
+                # Disposable credential-store roundtrip, no account or authorization.
+                store = SecureStore("creatorhub-smoke-" + uuid.uuid4().hex)
+                try:
+                    store.write({"probe": "dpapi-roundtrip"})
+                    assert store.read() == {"probe": "dpapi-roundtrip"}
+                finally:
+                    store.path.unlink(missing_ok=True)
+                    store.close()
+                import execjs
+                assert execjs.eval("require.resolve('crypto-js')")
             ui = tk.Tk()
             ui.withdraw()
             from types import SimpleNamespace

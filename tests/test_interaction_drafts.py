@@ -9,6 +9,8 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
 from fastapi import HTTPException, Request
 from sqlalchemy import inspect, text
 from sqlmodel import Session, select, create_engine
@@ -232,7 +234,14 @@ def test_batch_review_is_atomic_on_stale_version(project):
 @pytest.mark.parametrize('platform,operation',[('douyin','comments.reply_exact'),('xhs','dm.send_first'),
     ('kuaishou','comments.reply_exact'),('shipinhao','comments.reply_exact'),('bilibili','comments.reply_exact')])
 def test_unverified_restricted_unsupported_capabilities_cannot_approve(project,platform,operation):
-    body=sources(platform=platform);body['operation']=operation;iid=create(body)['intent_ids'][0]
+    body=sources(platform=platform);body['operation']=operation
+    if platform == 'bilibili':
+        # Unregistered platforms now fail the mall policy before draft creation.
+        from app.mall.security import MallError
+        with pytest.raises(MallError):
+            create(body)
+        return
+    iid=create(body)['intent_ids'][0]
     with pytest.raises(HTTPException):approve([iid],project)
     assert details(iid)['task_status']=='draft'
 

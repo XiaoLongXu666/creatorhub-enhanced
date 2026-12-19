@@ -80,6 +80,7 @@ const api = async (path, opts) => {
   let timeout = null, timedOut = false;
   try {
     opts = { ...(opts || {}) };
+    globalThis.CreatorHubMall?.beforeRequest?.(path, opts);
     if (typeof navigator !== "undefined" && !navigator.onLine && opts.method && opts.method.toUpperCase() !== "GET") {
       throw new Error("当前离线，内容已保留；连接恢复后请手动提交");
     }
@@ -1108,6 +1109,7 @@ function switchPlatform(pf) {
   globalThis.CreatorHubWorkbench?.platformChanging?.(pf);
   globalThis.CreatorHubInteractions?.contextChanged?.();
   PLATFORM = pf;
+  globalThis.CreatorHubMall?.platformChanged?.();
   VIEW_REQUESTS.clear();
   CONTENT_PAGE = COMMENT_PAGE = 1;
   selContent.clear(); selComment.clear();

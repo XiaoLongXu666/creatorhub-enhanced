@@ -2,6 +2,10 @@ import asyncio
 import json
 import tempfile
 import unittest
+
+import pytest
+
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
 from contextlib import asynccontextmanager
 from io import BytesIO
 from pathlib import Path

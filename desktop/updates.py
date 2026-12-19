@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 import threading
 import time
 import urllib.error
@@ -23,6 +24,12 @@ API_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 MAX_INSTALLER_SIZE = 2 * 1024 ** 3
 MAX_CHECKSUM_SIZE = 64 * 1024
 BUSY_STATES = {"checking", "downloading", "verifying", "preparing", "installing"}
+
+
+def mall_distribution():
+    # Never replace the authorized derivative with an upstream GitHub binary.
+    return bool(getattr(sys, "frozen", False) and
+                (Path(getattr(sys, "_MEIPASS", "")) / "mall-client.json").is_file())
 
 
 def allowed_download_url(url):
@@ -208,6 +215,8 @@ class UpdateChecker:
 
     def start_monitor(self):
         """Native packaged app only. Loading/reloading the UI never duplicates timers."""
+        if mall_distribution():
+            return
         with self.lock:
             if (not self.install_dir or numeric_version(self.current) is None
                     or self.monitor_stop.is_set() or (self.monitor and self.monitor.is_alive())):
@@ -230,6 +239,9 @@ class UpdateChecker:
 
     def check(self, *, automatic=False):
         with self.lock:
+            if mall_distribution():
+                self.result = {"status": "unavailable", "message": "此版本通过潮枢商城提供完整安装包，请到商城查看更新。"}
+                return False
             if automatic and (self.monitor_stop.is_set() or not self.install_dir
                     or numeric_version(self.current) is None or not self.policy.due(time.time())
                     or self.artifact
@@ -292,6 +304,8 @@ class UpdateChecker:
 
     def download_url(self, tag):
         with self.lock:
+            if mall_distribution():
+                raise ValueError("请从潮枢商城下载本软件的完整安装包。")
             if self.result.get("tag") != tag or self.result.get("status") not in {"available", "development", "download_error", "cancelled", "downloaded", "install_error"} or not self.result.get("download_url"):
                 raise ValueError("版本信息已变化或安装包尚未就绪，请重新检查更新。")
             return self.result["download_url"]

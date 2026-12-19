@@ -1,0 +1,9 @@
+{
+  "trusted_keys": {
+    "license-v1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAK6dDnQkq6wUf/M4LS7JC0JnYJwL5JfHAtqasx3x4vQI=\n-----END PUBLIC KEY-----\n"
+  },
+  "client_code": "creatorhub-desktop",
+  "software_id": "f094f71c-e992-45a5-bedd-c7489d34f5f1",
+  "software_code": "creatorhub",
+  "app_version": "build-time"
+}

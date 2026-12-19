@@ -6,6 +6,9 @@ from unittest.mock import AsyncMock, Mock
 
 import httpx
 import pytest
+
+# Existing business regressions execute under an isolated signed test license.
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
 from sqlmodel import select
 
 import app.db as db

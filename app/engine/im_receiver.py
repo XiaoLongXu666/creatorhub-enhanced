@@ -16,6 +16,8 @@ from ..platforms.douyin.client import cookie_from_state
 from ..browser.douyin_im_ws import receive_messages
 from ..db import get_session
 from ..models import DmConversation, DmMessage, DouyinAccount
+from ..mall.guard import guarded as mall_guarded, allowed as mall_allowed
+from ..mall.platforms import allowed_platform
 
 # 非聊天正文的消息类型(已读回执等),不入库/不推
 _SKIP_MSG_TYPES = {50001, 50002}
@@ -26,6 +28,7 @@ class ImReceiverManager:
         self.browser = browser
         self._accts: Dict[int, dict] = {}   # account_id -> {task, queues:set, uid}
 
+    @mall_guarded('interactions')
     async def subscribe(self, account_id: int) -> asyncio.Queue:
         st = self._accts.get(account_id)
         if not st:
@@ -103,12 +106,14 @@ class ImReceiverManager:
 
         def should_stop():
             st = self._accts.get(account_id)
-            return not st or not st["queues"]
+            return not st or not st["queues"] or (not mall_allowed('interactions') or not allowed_platform('douyin'))
 
         await receive_messages(cookie, uid, on_msg, self_uid=uid,
                                should_stop=should_stop)
 
     def _handle(self, account_id: int, m: dict):
+        if (not mall_allowed('interactions') or not allowed_platform('douyin')):
+            return
         if m.get("msg_type") in _SKIP_MSG_TYPES or not m.get("text"):
             return
         conv_id = m.get("conv_id") or ""

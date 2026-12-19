@@ -11,6 +11,7 @@ from weakref import WeakValueDictionary
 import httpx
 
 from ..platforms.douyin.extract import Aweme, safe_title
+from ..mall.guard import guarded as mall_guarded, require as mall_require
 
 
 class Downloader:
@@ -34,6 +35,7 @@ class Downloader:
             return f"{aweme.aweme_id}_{title}_{m.index}.{m.ext}"
         return f"{aweme.aweme_id}_{title}.{m.ext}"
 
+    @mall_guarded('downloads')
     async def download_aweme(self, aweme: Aweme, base_dir: str = "",
                              proxy: str = "") -> Tuple[bool, str, str]:
         """下载一条作品的全部媒体(并发)。返回 (ok, local_path, error)。
@@ -104,6 +106,7 @@ class Downloader:
                     total = self._expected_total(r, resuming)
                     with open(tmp, mode) as f:
                         async for chunk in r.aiter_bytes(64 * 1024):
+                            mall_require("downloads")
                             f.write(chunk)
                             written += len(chunk)
                     if total and written < total:      # 仍不完整,保留 .part 续传

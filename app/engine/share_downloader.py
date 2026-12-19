@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 from urllib.parse import parse_qsl, quote, unquote, urlsplit, urlunsplit
+from ..mall.guard import guarded as mall_guarded, require as mall_require
 
 
 class ShareLinkError(ValueError):
@@ -594,6 +595,10 @@ class ShareDownloader:
         proxy: str = "",
         cookie_file: str = "",
     ) -> dict[str, Any]:
+        from ..mall.platforms import require_platform
+        mall_require('downloads')
+        for link in require_share_urls(url, limit=1):
+            require_platform(link.platform)
         self._check_url(url)
         yt_dlp = self._load_yt_dlp()
         logger = _YDLLogger()
@@ -615,6 +620,7 @@ class ShareDownloader:
             "warnings": logger.warnings[-10:],
         }
 
+    @mall_guarded("downloads")
     async def inspect(
         self,
         url: str,
@@ -638,6 +644,10 @@ class ShareDownloader:
         cookie_file: str = "",
         max_filesize_mb: int = 0,
     ) -> dict[str, Any]:
+        from ..mall.platforms import require_platform
+        mall_require('downloads')
+        for link in require_share_urls(url, limit=1):
+            require_platform(link.platform)
         self._check_url(url)
         yt_dlp = self._load_yt_dlp()
         logger = _YDLLogger()
@@ -655,6 +665,9 @@ class ShareDownloader:
         has_ffmpeg = bool(ffmpeg_location)
 
         def hook(data: dict[str, Any]) -> None:
+            mall_require("downloads")
+            for link in require_share_urls(url, limit=1):
+                require_platform(link.platform)
             status = str(data.get("status") or "")
             progress["status"] = status
             for key in (
@@ -739,6 +752,7 @@ class ShareDownloader:
             "warnings": warnings,
         }
 
+    @mall_guarded('downloads')
     async def download(
         self,
         url: str,

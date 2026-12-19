@@ -25,6 +25,7 @@ from ..models import (
     DmMonitorState,
     DouyinAccount,
 )
+from ..mall.guard import guarded as mall_guarded, require as mall_require, allowed as mall_allowed
 
 
 def _json_dict(value: str) -> dict:
@@ -215,6 +216,7 @@ class XhsDmAutomation:
 
         self._wake_tasks[account_id] = asyncio.create_task(run())
 
+    @mall_guarded('interactions')
     async def ensure_realtime(
             self, account: DouyinAccount, *, force: bool = False) -> bool:
         """Attach to the page's native account-wide push socket once."""
@@ -333,6 +335,7 @@ class XhsDmAutomation:
         self._observer_pages.clear()
         self._observer_callbacks.clear()
 
+    @mall_guarded('interactions')
     async def poll(self, account: DouyinAccount, *, trigger: str = "scheduled") -> dict:
         account_id = int(account.id or 0)
         identity = self.browser.identity_for(account)
@@ -419,6 +422,7 @@ class XhsDmAutomation:
             message_count = queued = drafts = 0
             events: list[dict] = []
             for item, old_max, _ in updates:
+                mall_require('interactions')
                 meta = _json_dict(str(item.get("raw_json") or ""))
                 new_max = int(meta.get("max_store_id") or 0)
                 parsed, hist_error = await fetch_history_in_page(
@@ -511,6 +515,9 @@ class XhsDmAutomation:
                 "realtime": self.realtime_status(account_id)}
 
     def _evaluate_message(self, account_id: int, conv_id: str, msg_id: str) -> str:
+        from ..mall.platforms import allowed_platform
+        if not mall_allowed('automation') or not mall_allowed('interactions') or not allowed_platform('xhs'):
+            return 'license_required'
         if not bool(self.cfg.engine.xhs_dm_auto_reply_enabled):
             return "disabled"
         now = datetime.utcnow()

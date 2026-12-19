@@ -6,6 +6,9 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+
+# Existing business regressions execute under an isolated signed test license.
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
 from sqlmodel import select
 
 import app.db as db
@@ -171,7 +174,8 @@ def test_douyin_account_validation_is_preserved(local_project, monkeypatch, acco
         platform="xhs" if account_kind == "wrong_platform" else "douyin",
         status="expired" if account_kind == "expired" else "active"))
     result = request("POST", json={"url_or_secuid": "TARGET", "account_id": account})
-    assert result.status_code == 400
+    # The shared authorization guard resolves persistent identities first.
+    assert result.status_code == (404 if account_kind == "missing" else 400)
     with db.get_session() as session:
         assert not session.exec(select(MonitorTarget)).all()
 

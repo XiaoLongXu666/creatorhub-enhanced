@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
+
 import app.engine.downloader as downloads
 from app.platforms.douyin.extract import Aweme, MediaItem
 

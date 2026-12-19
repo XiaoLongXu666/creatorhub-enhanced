@@ -57,3 +57,7 @@ profiles/
 # Local databases
 *.sqlite
 *.sqlite3
+
+# Mall deployment configuration and internal handover (may contain credentials)
+mall-client.json
+已有本地软件接入潮枢商城.md

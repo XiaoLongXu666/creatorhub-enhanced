@@ -1,6 +1,10 @@
 import json
 import tempfile
 import unittest
+
+import pytest
+
+pytestmark = pytest.mark.usefixtures("signed_mall_license")
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -131,7 +135,7 @@ class DmAutomationTests(unittest.TestCase):
         async def scenario():
             browser = Browser()
             automation = XhsDmAutomation(cfg, browser)
-            account = SimpleNamespace(id=7)
+            account = SimpleNamespace(id=7, platform="xhs")
             self.assertFalse(await automation.ensure_realtime(account))
             self.assertEqual(automation.realtime_status(7)["state"], "logged_out")
             browser.close_context.assert_awaited_once_with(7)

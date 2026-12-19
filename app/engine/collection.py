@@ -182,7 +182,12 @@ class KeywordCollector:
 
     @staticmethod
     def _cancel_requested(job_id: int) -> bool:
+        from ..mall.guard import require
+        require("collection")
         job = KeywordCollector._job(job_id)
+        if job:
+            from ..mall.platforms import require_row
+            require_row(job)
         return not job or job.cancel_requested or job.status == "canceled"
 
     @staticmethod
@@ -734,7 +739,11 @@ class KeywordCollector:
         return added
 
     async def run(self, job_id: int, account) -> dict:
+        from ..mall.guard import require
+        require("collection")
         job = self._job(job_id)
+        from ..mall.platforms import require_row
+        require_row(job)
         if not job:
             raise RuntimeError("采集任务不存在")
         if job.platform == "tiktok":

@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import pytest
 import asyncio
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -40,6 +41,7 @@ class _BrowserStub:
         return self._locks.setdefault(key, asyncio.Lock())
 
 
+@pytest.mark.usefixtures("signed_mall_license")
 class RiskControlTests(unittest.TestCase):
     def setUp(self):
         self.previous_engine = db._engine

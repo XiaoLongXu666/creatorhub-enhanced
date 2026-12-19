@@ -301,11 +301,16 @@ async def publish_douyin(mgr: BrowserManager, identity: Identity,
             await btn.scroll_into_view_if_needed(timeout=3000)
         except Exception:
             pass
+        from ...mall.guard import require
+        require('publishing')
+        from ...mall.platforms import require_platform
+        require_platform('douyin')
         try:
             await btn.click(timeout=5000)
             _log("已点击发布按钮")
         except Exception:
             # 兜底:用文本选择器再点一次
+            require('publishing')
             if not await _click_first(page, _PUBLISH_BTN, timeout=4000):
                 await _dump(page, "clickfail")
                 return False, "", "发布按钮点击失败(可能被弹层遮挡/需补封面)。已存诊断截图。"

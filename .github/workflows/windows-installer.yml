@@ -1,15 +1,12 @@
 name: Build Windows installer
 
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
     inputs:
       version:
-        description: Numeric version, for example 0.2.0
+        description: Numeric version, for example 0.2.5
         required: true
-        default: "0.2.0"
+        default: "0.2.5"
 
 concurrency:
   group: windows-installer-${{ github.ref }}
@@ -21,7 +18,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       # 确保英文 Windows 构建机也能输出中文说明，并保持子进程编码一致。
       PYTHONUTF8: "1"
@@ -37,7 +34,6 @@ jobs:
           INPUT_VERSION: ${{ inputs.version }}
         run: |
           $version = $env:INPUT_VERSION
-          if ($env:GITHUB_EVENT_NAME -eq 'push') { $version = $env:GITHUB_REF_NAME.Substring(1) }
           if ($version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$') { throw 'Use a numeric version such as v0.1.0; preview tags are not supported' }
           "APP_VERSION=$version" >> $env:GITHUB_ENV
           "value=$version" >> $env:GITHUB_OUTPUT
@@ -82,6 +78,14 @@ jobs:
         run: python -m pytest tests/test_douyin_client.py tests/test_follow_sync.py -q
       - name: Test crash recovery and manual startup
         run: python -m unittest discover -s tests -p test_desktop_lifecycle.py
+      - name: Test mall authorization and offline packaging
+        run: python -m pytest tests/test_mall_integration.py tests/test_mall_platforms.py tests/test_offline_bundle.py -q
+      - name: Download verified WebView2 offline runtime
+        run: ./desktop/prepare_webview2.ps1
+      - name: Install verified WebView2 on the build runner
+        run: |
+          $runtime = Start-Process -FilePath build/windows/MicrosoftEdgeWebView2RuntimeInstallerX64.exe -ArgumentList '/silent','/install' -Wait -PassThru
+          if ($runtime.ExitCode -ne 0) { throw "WebView2 runtime failed: $($runtime.ExitCode)" }
       - name: Package Python, application and offline guide
         run: python desktop/build_windows.py --version $env:APP_VERSION
       - name: Test frozen updater handoff with disposable fixtures
@@ -90,8 +94,6 @@ jobs:
         run: python desktop/smoke_update_windows.py dist/windows/CreatorHub/_internal/desktop/CreatorHubUpdater.exe --delta
       - name: Smoke-test frozen resources and service lifecycle
         run: python desktop/smoke_windows.py dist/windows/CreatorHub/CreatorHub.exe
-      - name: Download verified WebView2 bootstrapper
-        run: ./desktop/prepare_webview2.ps1
       - name: Compile installer
         run: |
           $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -100,52 +102,45 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $compiler "/DAppVersion=$env:APP_VERSION" desktop/installer.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $file = Get-Item "dist/installer/CreatorHub-Setup-$env:APP_VERSION-windows-x64.exe"
-          "$((Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower())  $($file.Name)" | Set-Content dist/installer/SHA256.txt -Encoding ascii
-      - name: Fetch verified previous release inventory
-        run: python desktop/fetch_update_base.py --version $env:APP_VERSION
-      - name: Build file delta and release inventory
-        run: python desktop/build_update.py --version $env:APP_VERSION --base-manifest build/windows/update-base.json
+          python desktop/offline_bundle.py "dist/installer/CreatorHub-Setup-$env:APP_VERSION-windows-x64.exe" --version $env:APP_VERSION --commit $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item build/windows/webview2-runtime.json dist/installer/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CreatorHub-Windows-Candidate
+          path: dist/installer/*
+          if-no-files-found: error
+          retention-days: 7
+
+  acceptance:
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          architecture: x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: CreatorHub-Windows-Candidate
+          path: dist/installer
+      - name: Install, launch, reinstall and uninstall offline
+        run: ./desktop/test_installer_offline.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: CreatorHub-Windows-Installer
           path: dist/installer/*
           if-no-files-found: error
-
-  release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: windows
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: CreatorHub-Windows-Installer
-          path: installer
-      - name: Publish installer and checksum
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-          APP_VERSION: ${{ needs.windows.outputs.version }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd installer
-          sha256sum --check SHA256.txt
-          # Published releases are immutable here: reruns never replace user downloads.
-          if gh release view "$TAG" --json isDraft > release.json; then
-            if ! jq -e '.isDraft == true' release.json > /dev/null; then
-              echo "Release already published; no assets were changed."
-              exit 0
-            fi
-          else
-            gh release create "$TAG" --verify-tag --draft --title "CreatorHub $TAG" --notes-file RELEASE_NOTES.md
-          fi
-          assets=("CreatorHub-Setup-$APP_VERSION-windows-x64.exe" "CreatorHub-Update-$APP_VERSION-windows-x64.json" SHA256.txt)
-          for delta in CreatorHub-Delta-*-to-"$APP_VERSION"-windows-x64.zip; do
-            [ ! -f "$delta" ] || assets+=("$delta")
-          done
-          gh release upload "$TAG" "${assets[@]}" --clobber
-          gh release edit "$TAG" --notes-file RELEASE_NOTES.md --draft=false --prerelease=false
+          name: CreatorHub-Windows-Acceptance-Logs
+          path: artifacts/windows-acceptance/*
+          if-no-files-found: warn
+          retention-days: 7

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import urllib.error
 import uuid
 
 
@@ -15,7 +16,13 @@ def main():
     executable = Path(sys.argv[1]).resolve()
     with tempfile.TemporaryDirectory(prefix="creatorhub-smoke-") as temp:
         home = Path(temp)
-        env = {**os.environ, "CREATORHUB_DESKTOP_HOME": temp, "PYTHONUTF8": "1"}
+        env = {**os.environ, "CREATORHUB_DESKTOP_HOME": temp, "LOCALAPPDATA": temp, "PYTHONUTF8": "1"}
+        # The harness can use Python; the installed child must not depend on it,
+        # developer Node, user browser caches or build-runner PATH entries.
+        windir = os.environ.get("SystemRoot", r"C:\Windows")
+        env["PATH"] = os.pathsep.join((str(Path(windir) / "System32"), windir))
+        env.pop("PLAYWRIGHT_BROWSERS_PATH", None)
+        env.pop("CREATORHUB_MALL_CONFIG", None)
         try:
             subprocess.run([str(executable), "--smoke-test"], env=env, check=True, timeout=120)
             subprocess.run([str(executable), "--shell-smoke-test"], env=env, check=True, timeout=120)
@@ -32,7 +39,7 @@ def main():
             occupied.close()
             occupied = None
         session = uuid.uuid4().hex
-        child = subprocess.Popen([str(executable), "--serve", "--session", session, "--skip-browser-install"], env=env)
+        child = subprocess.Popen([str(executable), "--serve", "--session", session], env=env)
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         try:
             deadline = time.monotonic() + 120
@@ -58,7 +65,7 @@ def main():
                                         "--skip-browser-install"], env=env, timeout=15)
             assert duplicate.returncode != 0, "A duplicate frozen service used the same data directory"
             web = Path(__file__).resolve().parents[1] / "app" / "web"
-            assets = ("app.js", "engine-settings.js", "workbench.js", "workbench.css")
+            assets = ("app.js", "engine-settings.js", "workbench.js", "workbench.css", "mall.js")
             for path in ("/", "/health", "/guide/", "/guide/xhs/", "/guide/douyin/",
                          *(f"/static/{name}" for name in assets)):
                 with opener.open(url + path, timeout=5) as response:
@@ -66,8 +73,24 @@ def main():
                     if path == "/":
                         assert b'data-guide-base="/guide/"' in response.read()
                     elif path.startswith("/static/"):
-                        assert response.read() == (web / path.rsplit("/", 1)[1]).read_bytes(), \
-                            f"Frozen workbench asset differs from the current build: {path}"
+                        data = response.read()
+                        # Built React assets differ from checked-in sources in the
+                        # fresh acceptance runner; validate exact hashes in the build job.
+                        if not os.environ.get("CREATORHUB_INSTALLED_ACCEPTANCE"):
+                            assert data == (web / path.rsplit("/", 1)[1]).read_bytes(), \
+                                f"Frozen workbench asset differs from the current build: {path}"
+                        assert data, path
+            with opener.open(url + "/api/mall/status", timeout=5) as response:
+                mall = json.load(response)
+                assert mall["configured"] and not mall["authorized"]
+                assert mall["activation_supported"] and not mall["account"]["id"]
+            try:
+                opener.open(urllib.request.Request(url + "/api/publish", data=b"{}",
+                    headers={"Content-Type": "application/json"}), timeout=5)
+            except urllib.error.HTTPError as error:
+                assert error.code == 403
+            else:
+                raise AssertionError("Unlicensed mutation was not denied")
             (home / "runtime" / f"{session}.stop").touch()
             assert child.wait(timeout=35) == 0, "Service shutdown failed"
             assert (home / "data" / "creatorhub.db").is_file()

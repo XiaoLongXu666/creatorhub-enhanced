@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from datetime import date, datetime, time, timedelta, timezone
 import uuid as _uuid
 
-from fastapi import Body, FastAPI, HTTPException, Request, UploadFile, File
+from fastapi import Body, Depends, FastAPI, HTTPException, Request, UploadFile, File
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field as PydanticField, StrictInt, ValidationError
@@ -491,6 +491,8 @@ def _seed_browser_runtimes() -> list[dict]:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global browser, engine, im_receiver, _webhook_delivery_task
+    from .mall.manager import get_manager
+    get_manager().start()
     init_db(cfg.db_path)
     try:
         with get_session() as session:
@@ -578,7 +580,9 @@ async def lifespan(app: FastAPI):
     async def webhook_delivery_loop():
         while True:
             try:
-                await dispatch_pending(20)
+                from .mall.guard import allowed
+                if allowed():
+                    await dispatch_pending(20)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -586,6 +590,7 @@ async def lifespan(app: FastAPI):
             await asyncio.sleep(15)
     _webhook_delivery_task = asyncio.create_task(webhook_delivery_loop())
     yield
+    await asyncio.to_thread(get_manager().close)
     if _webhook_delivery_task:
         _webhook_delivery_task.cancel()
         await asyncio.gather(_webhook_delivery_task, return_exceptions=True)
@@ -604,10 +609,22 @@ async def lifespan(app: FastAPI):
         await browser.stop()
 
 
-app = FastAPI(title="CreatorHub", lifespan=lifespan)
+from .mall.platforms import request_platform_guard
+app = FastAPI(title="CreatorHub", lifespan=lifespan,
+              dependencies=[Depends(request_platform_guard)])
 from .platforms.tiktok.gates import TikTokGateMiddleware
 app.add_middleware(TikTokGateMiddleware, enabled=lambda: cfg.engine.tiktok_web_enabled)
+from .mall.guard import MallAccessMiddleware
+from .mall.api import router as mall_router
+from .mall.security import MallError
+app.add_middleware(MallAccessMiddleware)
 app.add_middleware(LocalAccessMiddleware)
+app.include_router(mall_router)
+
+@app.exception_handler(MallError)
+async def mall_error_handler(request, exc):
+    from fastapi.responses import JSONResponse
+    return JSONResponse({"detail": str(exc), "code": exc.code}, status_code=exc.status)
 from .interaction_api import router as interaction_router
 app.include_router(interaction_router)
 WEB_DIR = Path(__file__).parent / "web"
@@ -975,6 +992,12 @@ async def _run_login(task_id: str, creator: bool = False, account_id: int | None
     """扫码登录。多账号隔离模型:一账号=一持久 profile。
     - 传 account_id:登录进该账号自己的 profile(重新登录/补创作者登录)。
     - 不传:用「临时 profile」登录,**只有登录成功才建账号**;关窗/超时/取消都不留残号。"""
+    from .mall.platforms import require_platform, require_new_account, require_account
+    require_platform(platform)
+    if account_id:
+        require_account(account_id)
+    else:
+        require_new_account(platform)
     if platform == "tiktok" and (creator or not cfg.engine.tiktok_web_enabled):
         login_tasks[task_id] = _login_task_state(
             status="error", platform=platform, creator=creator,
@@ -1243,6 +1266,7 @@ async def _run_login(task_id: str, creator: bool = False, account_id: int | None
                         fp_extra_args=new_fields.get("fp_extra_args", ""),
                         geo_lat=new_fields.get("geo_lat", 0.0),
                         geo_lon=new_fields.get("geo_lon", 0.0))
+                    require_new_account(platform)
                     s.add(acc); s.commit(); s.refresh(acc); acc_id = acc.id
                 if creator:
                     acc.creator_storage_state = state_json
@@ -1795,6 +1819,8 @@ class CookieIn(BaseModel):
 @app.post("/api/login/cookie")
 async def login_cookie(body: CookieIn):
     """Cookie 粘贴兜底登录:转成浏览器登录态。"""
+    from .mall.platforms import require_new_account
+    require_new_account(body.platform)
     platform = body.platform if body.platform in ("douyin", "xhs", "kuaishou") else "douyin"
     state = cookie_string_to_state(body.cookie, platform)
     with get_session() as s:
@@ -3873,6 +3899,10 @@ def _replace_follow_snapshot(account_id: int, platform: str, direction: str,
 
 async def _sync_follows_impl(account_id: int, direction: str = "following",
                              progress=None):
+    from .mall.guard import require
+    from .mall.platforms import require_account
+    require('collection')
+    require_account(account_id)
     if direction not in ("following", "fan"):
         raise HTTPException(400, "direction 仅支持 following | fan")
     await _handoff_browser_for_sync(account_id)
@@ -3972,6 +4002,8 @@ async def _sync_follows_impl(account_id: int, direction: str = "following",
         raise HTTPException(502, f"{label}同步未取得有效列表，已保留原数据：{err}")
     now = datetime.utcnow()
     report(phase="saving", fetched=len(users), saved=0)
+    require('collection')
+    require_account(account_id)
     added, stored = await asyncio.to_thread(
         _replace_follow_snapshot, account_id, platform, direction,
         users, now, progress)
@@ -5820,7 +5852,7 @@ async def ai_test(body: AiTestIn):
     if not (ai["base_url"] and ai["api_key"] and ai["model"]):
         raise HTTPException(400, "请先填写 Base URL / 模型,并保存或填入 API Key")
     ctx = {"source_text": "这条视频拍得太治愈了,期待更新!", "nick": "测试用户",
-           "kw": "", "platform": "douyin", "mode": "auto_reply"}
+           "kw": "", "platform": "", "mode": "auto_reply"}
     try:
         text = await compose.generate(ctx, ai)
         return {"ok": True, "sample": text}
@@ -11368,7 +11400,7 @@ async def index():
     except Exception:
         pass
     # Independently loaded interaction/settings scripts need cache versions too.
-    for asset in ("interactions.js", "engine-settings.js", "tiktok-login-scroll.js"):
+    for asset in ("interactions.js", "engine-settings.js", "tiktok-login-scroll.js", "mall.js"):
         try:
             ver = (WEB_DIR / asset).stat().st_mtime_ns
         except OSError:

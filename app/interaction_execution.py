@@ -93,8 +93,12 @@ def qualify(iid, body, request, engine, actor):
 
 def release_one(session, iid, body, engine, actor, *, batch_id=None):
     """No browser I/O here. The existing executor checks the actual webpage."""
+    from .mall.guard import require
+    require("interactions")
     intent = drafts.required(session, InteractionIntent, iid)
     task, account = drafts.editable(session, intent, body['version'])
+    from .mall.platforms import require_row
+    require_row(task, session)
     binding = drafts.binding_hash(intent, task, account)
     if not body['authorized_target'] or intent.approved_version != intent.version or intent.approved_hash != binding:
         raise HTTPException(409, 'current_version_approval_and_explicit_authorization_required')
@@ -178,6 +182,8 @@ def retry_not_submitted(iid, body, request, engine, actor):
 
 
 def release_batch(batch_id, body, request, engine, actor):
+    from .mall.guard import require
+    require("interactions", len(body["items"]))
     # One short transaction contains per-row savepoints and the retry receipt.
     # A rejected row cannot undo independent releases; a crash rolls back all.
     with drafts.transaction() as session:

@@ -86,7 +86,9 @@ try {
     foreach ($protocol in 'TCP','UDP') {
         New-NetFirewallRule -DisplayName "$group-dns-$protocol" -Group $group -Direction Outbound -Action Allow -Profile Any -Program "$env:SystemRoot\System32\svchost.exe" -Service Dnscache -Protocol $protocol -RemotePort 53 | Out-Null
     }
-    New-NetFirewallRule -DisplayName "$group-loopback" -Group $group -Direction Outbound -Action Allow -Profile Any -RemoteAddress @('127.0.0.0/8','::1') | Out-Null
+    # NetSecurity rejects an explicit IPv6 loopback address. The installed
+    # service and smoke harness use IPv4 loopback; external IPv6 stays denied.
+    New-NetFirewallRule -DisplayName "$group-loopback" -Group $group -Direction Outbound -Action Allow -Profile Any -RemoteAddress '127.0.0.0/8' | Out-Null
     $allowed | Disable-NetFirewallRule | Out-Null
     Set-NetFirewallProfile -Name Domain,Private,Public -DefaultOutboundAction Block
     Assert-OfflinePolicy

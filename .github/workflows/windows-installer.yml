@@ -13,7 +13,12 @@ on:
         options:
           - installer
           - preflight
+          - acceptance
         default: installer
+      candidate_run_id:
+        description: For acceptance only, reuse a successful build from this branch
+        required: false
+        default: ""
 
 concurrency:
   group: windows-installer-${{ github.ref }}
@@ -29,7 +34,7 @@ jobs:
       version: ${{ inputs.version }}
   windows:
     needs: preflight
-    if: ${{ inputs.mode != 'preflight' }}
+    if: ${{ inputs.mode != 'preflight' && inputs.mode != 'acceptance' }}
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -150,7 +155,11 @@ jobs:
           retention-days: 7
 
   acceptance:
-    needs: windows
+    needs: [preflight, windows]
+    if: ${{ !cancelled() && needs.preflight.result == 'success' && (needs.windows.result == 'success' || inputs.mode == 'acceptance') }}
+    permissions:
+      contents: read
+      actions: read
     runs-on: windows-latest
     timeout-minutes: 30
     env:
@@ -162,12 +171,49 @@ jobs:
         with:
           python-version: "3.11"
           architecture: x64
+      - name: Resolve verified candidate build
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_MODE: ${{ inputs.mode }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+        run: |
+          $source = if ($env:BUILD_MODE -eq 'acceptance') { $env:CANDIDATE_RUN_ID } else { $env:GITHUB_RUN_ID }
+          if ($source -cnotmatch '^[0-9]+$') { throw 'A numeric candidate run ID is required' }
+          $base = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions"
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $run = Invoke-RestMethod "$base/runs/$source" -Headers $headers
+          $jobs = Invoke-RestMethod "$base/runs/$source/jobs?per_page=100&filter=latest" -Headers $headers
+          if ($run.head_repository.full_name -ne $env:GITHUB_REPOSITORY -or $run.head_branch -ne $env:GITHUB_REF_NAME -or $run.path -ne '.github/workflows/windows-installer.yml') { throw 'Candidate must come from this repository, workflow and branch' }
+          if (@($jobs.jobs | Where-Object { $_.name -eq 'windows' -and $_.conclusion -eq 'success' }).Count -ne 1) { throw 'Candidate full build and tests must have passed' }
+          if ($run.head_sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid source commit' }
+          "run_id=$source" >> $env:GITHUB_OUTPUT
+          "source_commit=$($run.head_sha)" >> $env:GITHUB_OUTPUT
       - uses: actions/download-artifact@v4
         with:
           name: CreatorHub-Windows-Candidate
           path: dist/installer
+          run-id: ${{ steps.candidate.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify candidate source and version
+        env:
+          SOURCE_COMMIT: ${{ steps.candidate.outputs.source_commit }}
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          git fetch --no-tags --depth=1 origin $env:SOURCE_COMMIT
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $changed = @(git diff --name-only $env:SOURCE_COMMIT $env:GITHUB_SHA)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $harnessOnly = @('.github/workflows/windows-installer.yml', 'desktop/test_installer_offline.ps1', 'desktop/smoke_windows.py', 'tests/test_windows_release.py', 'desktop/README.md')
+          if (@($changed | Where-Object { $_ -notin $harnessOnly }).Count) { throw 'Application or packaging changed: a new full build is required' }
+          $manifest = Get-Content dist/installer/installer-manifest.json -Raw | ConvertFrom-Json
+          if ($manifest.source_commit -ne $env:SOURCE_COMMIT -or $manifest.version -ne $env:EXPECTED_VERSION -or $manifest.arch -ne 'x64' -or $manifest.platform -ne 'windows') { throw 'Candidate source/version mismatch' }
       - name: Install, launch, reinstall and uninstall offline
+        timeout-minutes: 24
         run: ./desktop/test_installer_offline.ps1
+      - name: Restore runner network even after cancellation
+        if: always()
+        run: ./desktop/test_installer_offline.ps1 -RestoreNetwork
       - uses: actions/upload-artifact@v4
         with:
           name: CreatorHub-Windows-Installer

@@ -25,7 +25,7 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertEqual(set(self.workflow['on']), {'workflow_dispatch'})
         self.assertEqual(self.workflow['permissions'], {'contents': 'read'})
         self.assertNotIn('release', self.jobs)
-        self.assertEqual(self.jobs['acceptance']['needs'], 'windows')
+        self.assertEqual(self.jobs['acceptance']['needs'], ['preflight', 'windows'])
         self.assertEqual(self.workflow['concurrency']['cancel-in-progress'], 'false')
 
     def test_version_validation(self):
@@ -178,7 +178,7 @@ class WindowsReleaseTests(unittest.TestCase):
         self.assertEqual(self.jobs['windows']['needs'], 'preflight')
         self.assertEqual(self.workflow['on']['workflow_dispatch']['inputs']['mode']['default'], 'installer')
         self.assertIn("inputs.mode != 'preflight'", self.jobs['windows']['if'])
-        self.assertEqual(self.jobs['acceptance']['needs'], 'windows')
+        self.assertEqual(self.jobs['acceptance']['needs'], ['preflight', 'windows'])
         steps = preflight['jobs']['analysis']['steps']
         commands = '\n'.join(step.get('run', '') for step in steps)
         self.assertIn('desktop/build_windows.py --version $env:APP_VERSION --analysis-only', commands)
@@ -189,6 +189,39 @@ class WindowsReleaseTests(unittest.TestCase):
         upload = next(step for step in steps if step.get('uses', '').startswith('actions/upload-artifact@'))
         self.assertEqual(upload['if'], 'always()')
         self.assertIn('artifacts/windows-build-diagnostics/', upload['with']['path'])
+
+    def test_candidate_reuse_requires_a_successful_unchanged_build(self):
+        acceptance = self.jobs['acceptance']
+        self.assertEqual(acceptance['permissions'], {'contents': 'read', 'actions': 'read'})
+        self.assertIn("needs.preflight.result == 'success'", acceptance['if'])
+        steps = acceptance['steps']
+        resolve = next(s for s in steps if s.get('id') == 'candidate')['run']
+        for condition in ("$_.conclusion -eq 'success'", '$run.head_repository.full_name',
+                          '$run.head_branch', '$run.path'):
+            self.assertIn(condition, resolve)
+        validate = next(s for s in steps if s.get('name') == 'Verify candidate source and version')['run']
+        self.assertIn('git diff --name-only', validate)
+        self.assertIn('$manifest.source_commit -ne $env:SOURCE_COMMIT', validate)
+        self.assertIn('$manifest.version -ne $env:EXPECTED_VERSION', validate)
+        allowed = re.search(r'\$harnessOnly = @\(([^\n]+)\)', validate).group(1)
+        self.assertNotIn('app/', allowed)
+        self.assertNotIn('installer.iss', allowed)
+        self.assertNotIn('build_windows.py', allowed)
+
+    def test_offline_acceptance_restores_network_before_artifact_upload(self):
+        steps = self.jobs['acceptance']['steps']
+        restore = next(i for i, s in enumerate(steps) if s.get('name') == 'Restore runner network even after cancellation')
+        self.assertEqual(steps[restore]['if'], 'always()')
+        self.assertIn('-RestoreNetwork', steps[restore]['run'])
+        for i, step in enumerate(steps):
+            if step.get('uses', '').startswith('actions/upload-artifact@'):
+                self.assertLess(restore, i)
+        script = (ROOT / 'desktop/test_installer_offline.ps1').read_text()
+        self.assertIn("$env:RUNNER_ENVIRONMENT -ne 'github-hosted'", script)
+        self.assertIn('-DefaultOutboundAction Block', script)
+        self.assertIn('$allowed | Disable-NetFirewallRule', script)
+        self.assertIn('Assert-OfflinePolicy', script)
+        self.assertIn("'Runner.Listener','Runner.Worker'", script)
 
     def test_analysis_only_uses_identical_spec_and_audit_before_omitting_executable(self):
         # Evaluate the real generated spec template for both modes. This catches

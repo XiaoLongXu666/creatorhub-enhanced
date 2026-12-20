@@ -69,6 +69,7 @@ Inno Setup 许可条件以其官方页面为准。项目使用按用户安装，
 
 - `mode=installer`（默认）：先运行 Windows 原生依赖预检，再执行全部原有测试、完整离线打包和安装验收。512 MiB 限制仍为硬性检查。
 - `mode=preflight`：只安装相同约束的构建依赖、验证真实 Windows DLL 签名，并运行同一份应用 PyInstaller Analysis 和资源审核；不下载 Chromium / WebView2，不生成完整安装包。适合先检查依赖收集失败。
+- `mode=acceptance`：填写 `candidate_run_id`，重新验收同分支已通过完整构建和测试的 Candidate。仍执行原生预检，并核对原构建、提交、版本和哈希；仅允许验收脚本、工作流及说明变化，业务或打包代码改变时必须重新完整构建。记录安装包源码提交与验收脚本提交，避免把旧包当成新代码产物。
 
 预检使用 `.github/workflows/windows-preflight.yml`，可复用或手动运行。本地 Windows 等价命令为 `python desktop/build_windows.py --version 0.2.5 --analysis-only`（先安装上述依赖与 npm 依赖）。预检通过不代表安装包或桌面功能验收通过。
 
@@ -84,7 +85,7 @@ gh run list --repo XiaoLongXu666/creatorhub-enhanced --workflow windows-installe
 gh run download <成功的运行ID> --repo XiaoLongXu666/creatorhub-enhanced --name CreatorHub-Windows-Installer --dir dist/installer
 ```
 
-构建产物先作为 Candidate 保存；第二台 Windows runner 禁用外网，执行安装、冻结程序启动、商城未授权拦截、覆盖安装和卸载保留数据检查。测试子进程 PATH 不含开发 Python/Node，商用账号、设备激活和交易不由 CI 执行。runner 预装 WebView2 的情况会记录，不能视为无运行时干净桌面验收。
+构建产物先作为 Candidate 保存；第二台 Windows runner 默认阻断外联，仅为 runner 控制进程和系统 DNS 保留例外，避免整机断网导致心跳和诊断丢失。安装器及应用（包括子进程）无外网访问权限，执行安装、冻结程序启动、商城未授权拦截、覆盖安装和卸载保留数据检查。每个阶段复核防火墙策略和 TCP 阻断，保存阶段日志；正常退出和工作流清理步骤均恢复网络。测试子进程 PATH 不含开发 Python/Node，商用账号、设备激活和交易不由 CI 执行。runner 预装 WebView2 的情况会记录，不能视为无运行时干净桌面验收。
 
 最终产物为 `CreatorHub-Windows-Installer` artifact，包含 EXE、`SHA256.txt`、`installer-manifest.json`、`acceptance.json` 及 WebView2 元数据，保留 7 天。安装器大于 536870912 字节直接使任务失败。下载后重新核对文件长度和 SHA-256。
 
@@ -95,7 +96,7 @@ gh run download <成功的运行ID> --repo XiaoLongXu666/creatorhub-enhanced --n
 ## 发布前验收
 
 - 在没有 Python/Node 的干净 Windows 10/11 x64 测试机上断网安装、首次启动、打开 GUI 与托盘菜单，浏览器直接使用随包组件。
-- 分别验证已安装 WebView2 时跳过引导安装、缺少时离线安装，以及安装失败后的重试；构建机签名下载验证和静态测试不替代干净机器安装验收。
+- 在有、无系统 WebView2 的 Windows 桌面上核对实际使用随包固定版运行时，并验证离线安装和失败重试；构建机签名下载验证和静态测试不替代干净机器安装验收。
 - 测试断网、下载中断重试、8000 端口占用、重复启动以及正常退出。
 - 用测试账号人工验证各平台登录与最小任务；自动冒烟测试不登录、不采集、不发布。
 - 测试覆盖升级时数据保留、升级前数据库备份、卸载后数据仍存在。
